@@ -1,0 +1,422 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{coursestyle}
+\setcourse{[COURSE CODE]}{Systemic Risk}
+\setdocument{Week 9}{Lecture notes}
+\InputIfFileExists{numbers.tex}{}{}
+\InputIfFileExists{theory_numbers.tex}{}{}
+
+\title{\textbf{Week 9: Macroprudential regulation}\\[4pt]\large Lecture notes}
+\author{Mathis Mourey\thanks{The Hague University of Applied Sciences (THUAS), The Hague, The Netherlands; Universit\'e Grenoble Alpes, Grenoble, France.}}
+\date{[ACADEMIC YEAR]}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{objectives}
+By the end of this week, you will be able to:
+\begin{enumerate}[label={W9.\arabic*},leftmargin=3.8em]
+  \item explain which market failure each macroprudential instrument addresses (Bloom: Understand; serves CLO1);
+  \item derive a systemic capital surcharge from the principle of equal expected impact (Bloom: Analyse; serves CLO6);
+  \item evaluate the credit-to-GDP gap as a guide for the countercyclical buffer (Bloom: Evaluate; serves CLO6).
+\end{enumerate}
+\end{objectives}
+
+\paragraph{Prerequisites.}
+The earlier weeks identified four failures: an externality (week 1), runs (weeks 2 and 3), fire sales (week 4) and network contagion (weeks 5 and 6). This week assigns instruments to them. Chapter 1 continues the planner problem of week 1 (week 1, eq.~(4.5)). Chapter 2 uses the conditional default probability (week 1, eq.~(3.7)), and chapter 3 the normal default probability (week 1, eq.~(3.5)). Chapter 4 returns to the liquidity requirement of week 3 (week 3, eq.~(4.1)).
+
+\paragraph{Notation.}
+\Cref{tab:notation} lists the symbols of the week. From chapter 2 on, capital ratios $k$ are relative to risk-weighted assets.
+
+\begin{table}[H]
+\centering\small
+\caption{Notation introduced in week 9.}\label{tab:notation}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Symbol & Meaning & Unit or domain \\
+\midrule
+$\tau$ & Corrective charge per unit of default probability & as $H^x$ \\
+$k^*$ & Required capital ratio & share \\
+$EAD,\ LGD$ & Exposure at default, loss given default & currency; share \\
+$K$ & Capital requirement per unit of exposure & share \\
+$RWA,\ X$ & Risk-weighted assets, total exposure of the leverage ratio & currency \\
+$\kappa_R,\ \kappa_L$ & Required Tier 1 ratios: risk-weighted and leverage & share \\
+$s_G,\ s_C$ & Surcharge for a systemic bank, countercyclical buffer & share of $RWA$ \\
+$H_S,\ H_R$ & Systemic impact of the failure of a systemic and of a reference bank & currency \\
+$x_t,\ g_t$ & Credit-to-GDP ratio and its trend & percent \\
+$\lambda_{HP}$ & Smoothing parameter of the trend & $400{,}000$ \\
+$h$ & Horizon of the regression filter & quarters \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{Why regulate the system and not only the bank?}\label{sec:ch1}
+Regulation can be directed at the soundness of each bank or at that of the system. This chapter shows that the two objectives lead to different requirements.
+
+\subsection{Two objectives}
+\begin{definition}[Microprudential and macroprudential objective]\label{def:macro}
+Microprudential regulation limits the probability that an individual bank fails. Macroprudential regulation limits the probability and the cost of a failure of the financial system.
+\end{definition}
+
+The macroprudential objective has two dimensions. The cross-sectional dimension concerns the distribution of risk between institutions at one moment: common exposures, networks and the size of individual banks. The time dimension concerns the build-up of risk over the credit cycle. Chapters 2 and 3 treat the first dimension, and chapter 4 the second.
+
+\subsection{The corrective charge}
+In week 1, a bank chooses its capital ratio by comparing the cost of capital $c$ with its private cost of default $H^p$ and ignores the external cost $H^x$. Suppose that a regulator introduces a charge of $\tau$ per unit of default probability. The bank then solves
+\begin{equation}\label{eq:tax}
+  \min_k\ c\,k+PD(k)\left(H^p+\tau\right)\quad\Rightarrow\quad c=-PD'(k)\left(H^p+\tau\right).
+\end{equation}
+The planner's condition is $c=-PD'(k^s)(H^p+H^x)$. The two conditions coincide if and only if
+\begin{equation}\label{eq:taustar}
+  \tau^*=H^x .
+\end{equation}
+The charge makes the bank pay the expected external cost that it creates. A second method reaches the same result: the regulator requires $k\ge k^s$. The private choice $k^p$ is below $k^s$, so the requirement binds and the bank chooses $k^s$.
+
+\begin{assumption}[Information]\label{ass:info}
+The regulator knows $H^x$, $H^p$, $c$ and the function $PD(k)$.
+\end{assumption}
+
+Under this assumption, both methods are equivalent. Without it, they differ in the variable that is uncertain. A requirement fixes the capital ratio and leaves its cost open. A charge fixes the price and leaves the capital ratio open. If too little capital causes much larger losses than too much capital, a regulator prefers to control the ratio. This is one reason for the use of quantities in banking regulation. Another is that $PD(k)$ cannot be observed and would have to be measured before it could be charged.
+
+\subsection{The fallacy of composition}
+A requirement that improves each bank can harm the system. Consider a bank with assets $A$ and equity $E$ below the required ratio $k^*$, so that $E<k^*A$. It can restore the ratio in two ways:
+\begin{equation}\label{eq:restore}
+  \Delta E=k^*A-E\quad\text{(new equity)},\qquad\Delta A=A-\frac E{k^*}=\frac{\Delta E}{k^*}\quad\text{(sale of assets)}.
+\end{equation}
+The amount of assets sold is $1/k^*$ times the amount of equity that would be necessary. Both options satisfy the microprudential objective. If many banks sell assets at the same time, prices fall as in week 4 and lending declines. \citet{hanson2011} therefore argue that regulators should require banks to raise a given \emph{amount} of new equity in a crisis, and not only to reach a given ratio.
+
+\subsection{One instrument is not sufficient}
+A single requirement cannot correct several failures. Suppose that a bank fails if its loss exceeds its capital ratio $k$ or if withdrawals exceed its liquid assets $C$. Let $p_k$ and $p_C$ be the probabilities of the two events. The probability of failure is at least $\max\{p_k,p_C\}$. More capital lowers $p_k$, but the probability of failure cannot fall below $p_C$. A large increase in capital then has little effect, and a moderate liquidity requirement has a large one. The two events are not independent, because a well-capitalised bank is less likely to face a run (week 3), but the lower limit remains. The same argument applies to networks: capital in all banks lowers the frequency of cascades, whereas a limit on exposures changes their propagation (week 6). An evaluation of regulation should therefore start from the failure to be corrected and not from the instrument.
+
+\begin{keyresult}[Key result 1: macroprudential correction]
+A charge $\tau^*=H^x$ per unit of default probability, or a requirement $k\ge k^s$, implements the socially optimal capital ratio. A bank with a capital deficit $\Delta E$ that sells assets to restore the ratio sells $\Delta E/k^*$.
+\end{keyresult}
+
+\paragraph{Reading the formula.}
+The optimal charge does not depend on the private cost of default or on the cost of capital. It depends only on what the bank ignores. A bank whose failure has no effect on others pays nothing. In the second formula, the factor $1/k^*$ is large because required ratios are small. A lower requirement makes a given deficit more dangerous for asset markets, because each unit of missing equity supports more assets.
+
+\begin{illustration}\label{ill:tax}
+Let $PD(k)=e^{-50k}$, $c=0.02$, $H^p=0.1$ and $H^x=0.3$, all relative to assets. By week 1, eq.~(4.7), $k^p=\frac1{50}\ln\frac{50\times0.1}{0.02}=\ToyKp\%$ and $k^s=\ToyKs\%$. The default probability falls from \ToyPDp\% to \ToyPDs\%. With $\tau^*=0.3$, the bank chooses $k^s$ by itself. For the second formula, let $A=98$, $E=4$ and $k^*=6\%$. The bank needs $0.06\times98-4=1.88$ of new equity, or it must sell assets of $1.88/0.06=31.3$, almost a third of its balance sheet.
+\end{illustration}
+
+\begin{checkpoint}
+Why do regulators use quantities (capital ratios) more often than prices? Which banks would prefer to restore their ratio by a sale of assets, and why is this choice costly for others?
+\end{checkpoint}
+
+% =====================================================================
+\section{Risk-weighted capital requirements}\label{sec:ch2}
+The capital that a bank must hold depends on the risk of its assets. This chapter derives the formula behind the internal ratings approach of the Basel framework and presents the resulting requirements.
+
+\subsection{Portfolio loss in the one-factor model}
+Consider a portfolio of many loans with the same default probability $PD$, the same loss given default $LGD$ and the asset correlation $\rho$. Week 1 derived the default probability of a borrower for a given value of the common factor $F$:
+\begin{equation}\label{eq:cond}
+  PD(F)=\Phi\!\left(\frac{\Phi^{-1}(PD)-\sqrt\rho\,F}{\sqrt{1-\rho}}\right).
+\end{equation}
+
+\begin{assumption}[Granularity and one factor]\label{ass:gran}
+The portfolio consists of a very large number of small loans, and $F$ is the only source of dependence between borrowers. $LGD$ is constant.
+\end{assumption}
+
+Given $F$, defaults are independent. By the law of large numbers, the share of defaulting loans equals $PD(F)$, and the loss per unit of exposure is $LGD\cdot PD(F)$. All uncertainty that remains comes from $F$.
+
+\subsection{The capital formula}
+The regulator requires capital to cover losses with a probability of 99.9\%. Because $PD(F)$ decreases in $F$, the loss exceeded with a probability of 0.1\% occurs at the 0.1\% quantile of $F$, which is $-\Phi^{-1}(0.999)$. Inserting this value in \eqref{eq:cond} gives the loss in the adverse state. The expected loss $LGD\cdot PD$ is covered by interest margins and provisions, so it is subtracted:
+\begin{equation}\label{eq:irb}
+  K=LGD\left[\Phi\!\left(\frac{\Phi^{-1}(PD)+\sqrt\rho\,\Phi^{-1}(0.999)}{\sqrt{1-\rho}}\right)-PD\right].
+\end{equation}
+
+The formula applies to portfolios with different loans as well. Each loan contributes its own loss in the adverse state, and the contributions are added:
+\begin{equation}\label{eq:add}
+  \text{Capital}=\sum_jEAD_j\,K_j .
+\end{equation}
+\citet{gordy2003} shows that this simple addition is correct only under Assumption~\ref{ass:gran}. With one factor, all losses reach their 99.9\% quantile in the same state. With several factors, the adverse states differ, and the requirement of a loan would depend on the rest of the portfolio. The Basel formula also includes an adjustment for maturity, which we omit.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.66\linewidth]{figures/theory_capital.pdf}
+\caption{Capital per unit of exposure from \eqref{eq:irb} for $LGD=45\%$.}\label{fig:capital}
+\end{figure}
+
+\subsection{The role of granularity}
+The assumption of small loans can be checked with the variance of a share of defaults. In the adverse state, $N$ equal loans default independently with probability $p=PD(F)$. The standard deviation of the loss per unit of exposure is $LGD\sqrt{p(1-p)/N}$. For $PD=1\%$, $\rho=0.2$ and $LGD=45\%$, $p$ is \ToyCond\%. With $N=10{,}000$ loans, the standard deviation is \ToyGranLarge\% of exposure, which is negligible relative to $K=\ToyK\%$. With $N=100$ loans, it is \ToyGranSmall\%, and the formula understates the necessary capital. The error is largest for portfolios with a few large exposures, such as claims on other banks. Limits on single exposures complement the formula at this point. They address the contagious defaults of week 5, which a one-factor formula does not contain.
+
+\subsection{Risk-weighted assets and ratios}
+\begin{definition}[Risk-weighted assets]\label{def:rwa}
+Risk-weighted assets are the capital requirement divided by 8\%: $RWA=12.5\sum_jEAD_j\,K_j$. The risk weight of loan $j$ is $12.5\,K_j$.
+\end{definition}
+
+The factor 12.5 expresses the traditional total capital ratio of 8\%. Requirements are then stated as shares of $RWA$. For the highest quality of capital, Common Equity Tier 1 (CET1), the minimum of 4.5\% and the capital conservation buffer of 2.5\% apply to all banks. A surcharge $s_G$ for systemically important banks and a countercyclical buffer $s_C$ are added:
+\begin{equation}\label{eq:cet1}
+  \frac{CET1}{RWA}\ge4.5\%+2.5\%+s_G+s_C .
+\end{equation}
+Tier 1 capital also includes some hybrid instruments and has a minimum of 6\% instead of 4.5\%. A second requirement ignores risk weights. The leverage ratio relates Tier 1 capital to total exposure $X$:
+\begin{equation}\label{eq:lev}
+  \frac{\text{Tier 1}}X\ge\kappa_L=3\%+\tfrac12s_G .
+\end{equation}
+
+A bank must satisfy both. Let $\kappa_R=6\%+2.5\%+s_G+s_C$ be the risk-weighted Tier 1 requirement. The required Tier 1 capital is $\max\{\kappa_R\,RWA,\ \kappa_L\,X\}$, and the leverage ratio is the binding constraint if
+\begin{equation}\label{eq:binding}
+  \frac{RWA}X<\frac{\kappa_L}{\kappa_R}.
+\end{equation}
+The ratio $RWA/X$ is the average risk weight of the bank, also called its density. The leverage ratio binds for banks with many assets of low measured risk. It limits the consequences of errors in the risk weights.
+
+\begin{keyresult}[Key result 2: capital for credit risk]
+With a granular portfolio and one common factor, the capital per unit of exposure that covers unexpected losses with a probability of 99.9\% is
+\begin{equation*}
+  K=LGD\left[\Phi\!\left(\frac{\Phi^{-1}(PD)+\sqrt\rho\,\Phi^{-1}(0.999)}{\sqrt{1-\rho}}\right)-PD\right].
+\end{equation*}
+\end{keyresult}
+
+\paragraph{Reading the formula.}
+The first term in the bracket is the default probability in a very bad state, and the second is the average default probability. If $\rho=0$, both are equal and $K=0$: a large portfolio of independent loans has no unexpected loss. Capital is therefore required for the common component of risk only, which is the systemic component of week 1. The formula nevertheless describes a single bank. It does not contain the size of the bank, the exposures of other banks to the same factor, its links to other banks, its funding or the prices at which it could sell assets. Finally, $K$ increases with $PD$. If estimated default probabilities rise in a recession, requirements rise when capital is scarce. This procyclical effect is one reason for the buffer of chapter 4.
+
+\begin{illustration}\label{ill:irb}
+Let $PD=1\%$, $\rho=0.2$ and $LGD=45\%$. In the adverse state, the default probability is \ToyCond\%, and $K=0.45\times(\ToyCond\%-1\%)=\ToyK\%$. The risk weight is \ToyRW\%, and the expected loss is \ToyEL\%. If $PD$ doubles to 2\%, $K$ rises to \ToyKtwo\%, by \ToyKrel\%. With $\rho=0.1$ and $PD=1\%$, $K$ would be only \ToyKrho\%. For \eqref{eq:binding}, take $s_G=1\%$ and $s_C=0.5\%$. Then $\kappa_R=10\%$ and $\kappa_L=3.5\%$, and the leverage ratio binds if the density is below 35\%.
+\end{illustration}
+
+\begin{checkpoint}
+Which sources of systemic risk are absent from a one-factor formula? A bank replaces corporate loans by government bonds with a risk weight of zero. Which of its two requirements changes?
+\end{checkpoint}
+
+% =====================================================================
+\section{Systemic surcharges}\label{sec:ch3}
+The failure of a large, connected bank costs more than that of a small one. This chapter derives how much more capital it should hold.
+
+\subsection{Equal expected impact}
+\begin{definition}[Systemic impact and reference bank]\label{def:impact}
+The systemic impact $H$ is the cost that the failure of a bank imposes on the rest of the economy. The reference bank is a bank whose failure is just not systemic. It holds the standard requirement $k_R$ and has the impact $H_R$.
+\end{definition}
+
+The principle of equal expected impact requires that a systemic bank with impact $H_S>H_R$ creates the same expected cost as the reference bank:
+\begin{equation}\label{eq:equal}
+  PD(k_S)\,H_S=PD(k_R)\,H_R .
+\end{equation}
+The default probability of the systemic bank must be lower by the factor $H_R/H_S$.
+
+\begin{assumption}[Normal returns, constant impact]\label{ass:normal}
+The return on risk-weighted assets is normal with mean $\mu$ and standard deviation $\sigma$ for both banks, so that $PD(k)=\Phi(-(k+\mu)/\sigma)$. The impact $H$ does not depend on $k$.
+\end{assumption}
+
+Inserting the default probability in \eqref{eq:equal} and solving for $k_S$,
+\begin{equation}\label{eq:gsib}
+  k_S=-\mu-\sigma\,\Phi^{-1}\!\left(\frac{H_R}{H_S}\,\Phi\!\left(-\frac{k_R+\mu}\sigma\right)\right).
+\end{equation}
+The surcharge is $s_G=k_S-k_R$. It is zero for $H_S=H_R$ and increases with $H_S/H_R$, because a smaller argument lowers $\Phi^{-1}$. It increases at a decreasing rate: each doubling of the impact halves the required default probability, which needs less and less additional capital in the thin tail of the normal distribution (\cref{fig:surcharge}, left panel).
+
+For the exponential default probability $PD(k)=e^{-ak}$ of week 1, \eqref{eq:equal} has the explicit solution
+\begin{equation}\label{eq:expsur}
+  k_S-k_R=\frac1a\ln\frac{H_S}{H_R}.
+\end{equation}
+This has the same form as the gap between the social and the private capital ratio (week 1, eq.~(4.8)). In this case, the surcharge does not depend on $k_R$.
+
+\subsection{How precise is the surcharge?}
+The three inputs of \eqref{eq:gsib} are uncertain. The parameters $\mu$ and $\sigma$ can be estimated from past returns of banks, but the estimates depend on the period and on the crises that it contains. The relative impact $H_S/H_R$ is a judgement. With $k_R=7\%$ and $\mu=1\%$, the surcharge is \ToySurLow{} percentage points for $\sigma=2\%$ and $H_S=2H_R$, and \ToySurHigh{} points for $\sigma=4\%$ and $H_S=8H_R$. The principle of equal expected impact therefore gives the form of the relation and a range, not a single value. The assumption of normal returns is a further source of error. With heavier tails, additional capital reduces the default probability more slowly, and the required surcharge is higher.
+
+\subsection{The score of systemic importance}
+$H_S$ cannot be observed. The Basel Committee replaces it with a score. Indicators are grouped into five categories of equal weight: size, cross-jurisdictional activity, interconnectedness, substitutability and complexity. For each indicator, the bank's value is divided by the total of a sample of large banks. The score is the average over the categories, in basis points. The category of substitutability is limited to 500 basis points. Banks are then assigned to buckets \citep{bcbsrbc40}:
+
+\begin{table}[H]
+\centering\small
+\caption{Buckets for global systemically important banks and surcharges in percent of $RWA$ \citep{bcbsrbc40}.}\label{tab:buckets}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Score & below 130 & 130--229 & 230--329 & 330--429 & 430--529 & 530--629 \\
+\midrule
+Surcharge $s_G$ (\%) & 0 & 1.0 & 1.5 & 2.0 & 2.5 & 3.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The highest bucket is normally empty. It discourages banks from growing further, because the surcharge rises by a full percentage point.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\linewidth]{figures/theory_surcharge.pdf}
+\caption{Left: surcharge under equal expected impact \eqref{eq:gsib} for $k_R=7\%$ and $\mu=1\%$. Right: surcharge as a function of the score.}\label{fig:surcharge}
+\end{figure}
+
+\subsection{Incentives}
+The step function has two effects. Between two thresholds, a higher score costs nothing. At a threshold, one additional point raises the requirement for all risk-weighted assets by 0.5 or 1 percentage point. A bank slightly above a threshold has a strong incentive to reduce its score, and the cheapest way may be a temporary reduction at the reporting date. A continuous function as in \eqref{eq:gsib} would avoid the jump, but it would require a precise score. The score is also relative: if all banks grow at the same rate, no score changes, although the impact of each failure is higher.
+
+\begin{keyresult}[Key result 3: surcharge from equal expected impact]
+If the return on risk-weighted assets is normal, a systemic bank has the same expected impact as the reference bank with
+\begin{equation*}
+  k_S=-\mu-\sigma\,\Phi^{-1}\!\left(\frac{H_R}{H_S}\,\Phi\!\left(-\frac{k_R+\mu}\sigma\right)\right).
+\end{equation*}
+\end{keyresult}
+
+\paragraph{Reading the formula.}
+The inner function is the default probability of the reference bank. Multiplying it by $H_R/H_S$ gives the default probability that the systemic bank may have. The outer function translates this probability into capital. The surcharge depends on the \emph{ratio} of the impacts, so no absolute estimate of the cost of a crisis is necessary. The method makes the expected impact equal. It does not minimise total cost, because it takes the standard requirement $k_R$ as correct. If $k_R$ is too low, $k_S$ is too low as well.
+
+\begin{illustration}\label{ill:gsib}
+Let $k_R=7\%$, $\mu=1\%$ and $\sigma=3\%$. The reference bank fails with probability $\Phi(-8/3)=\ToyPDr\%$. If $H_S=2H_R$, the systemic bank may fail with probability \ToyPDsys\%, and the surcharge is \ToySur{} percentage points. For $H_S=4H_R$ it is \ToySurFour, less than twice as much. With $\sigma=4\%$ and $H_S=2H_R$, it is \ToySurVol. For the score, consider a bank with shares of 3\%, 2\%, 4\%, 6\% and 3\% in the five categories, where the fourth is substitutability. The fourth value is limited to 500 basis points, and the score is $(300+200+400+500+300)/5=340$. The surcharge is 2\%.
+\end{illustration}
+
+\begin{checkpoint}
+Which incentive does a step function of the score create near a threshold? Why does the surcharge increase by less than twice as much if the relative impact rises from 2 to 4?
+\end{checkpoint}
+
+% =====================================================================
+\section{Time-varying buffers and liquidity rules}\label{sec:ch4}
+Risk builds up during a credit boom and appears afterwards. This chapter presents a buffer that follows the credit cycle and the filter that guides it.
+
+\subsection{Trend and gap}
+The countercyclical buffer should be raised when credit grows faster than its long-run trend and released when losses occur. The guidance of the \citet{bcbs187} measures this with the ratio $x_t$ of credit to the private non-financial sector to GDP. The trend is computed with the filter of Hodrick and Prescott. It minimises the sum of two terms:
+\begin{equation}\label{eq:hp}
+  \min_{g_1,\dots,g_T}\ \sum_{t=1}^T(x_t-g_t)^2+\lambda_{HP}\sum_{t=2}^{T-1}\left[(g_{t+1}-g_t)-(g_t-g_{t-1})\right]^2 .
+\end{equation}
+The first term penalises deviations of the trend from the data. The second penalises changes in the slope of the trend. If $\lambda_{HP}=0$, the trend equals the data. If $\lambda_{HP}$ tends to infinity, the slope cannot change and the trend is a straight line.
+
+To solve the problem, collect the second differences in $\bm D\bm g$, where $\bm D$ has the rows $(\dots,1,-2,1,\dots)$. The objective is $(\bm x-\bm g)'(\bm x-\bm g)+\lambda_{HP}\,\bm g'\bm D'\bm D\bm g$. Setting its gradient $-2(\bm x-\bm g)+2\lambda_{HP}\bm D'\bm D\bm g$ to zero gives a linear system:
+\begin{equation}\label{eq:hpsol}
+  \bm g=\left(\bm I+\lambda_{HP}\,\bm D'\bm D\right)^{-1}\bm x .
+\end{equation}
+Every element of $\bm g$ depends on all observations, including later ones.
+
+\begin{definition}[One-sided trend and credit gap]\label{def:gap}
+The one-sided trend at $t$ is the last element of the trend computed from the data up to $t$ only:
+\begin{equation}\label{eq:onesided}
+  g_{t|t}=\left[\left(\bm I+\lambda_{HP}\,\bm D'\bm D\right)^{-1}(x_1,\dots,x_t)'\right]_t .
+\end{equation}
+The credit gap is $x_t-g_{t|t}$.
+\end{definition}
+
+A regulator who decides at $t$ does not know the future, so only the one-sided trend can guide decisions. The guidance uses $\lambda_{HP}=400{,}000$ for quarterly data. The common value for business cycles is 1,600. If a cycle is four times as long, the parameter is multiplied by about $4^4=256$, and $1{,}600\times256\approx410{,}000$.
+
+\subsection{The buffer guide}
+The guide is zero for a gap of up to 2 percentage points, increases linearly, and reaches 2.5\% of $RWA$ at a gap of 10 points:
+\begin{equation}\label{eq:ccyb}
+  s_{C,t}=\min\left\{2.5,\ \max\left[0,\ \tfrac{2.5}8\left(x_t-g_{t|t}-2\right)\right]\right\}\%.
+\end{equation}
+
+\subsection{Weaknesses of the gap}
+\Cref{fig:gap} applies the filter to an artificial credit cycle. During the boom, the one-sided trend follows the ratio upwards, so the gap stops growing at \ToyGapPeak{} points although the ratio continues to rise. After the boom, the trend continues to rise while the ratio falls. The gap becomes strongly negative (minimum $\ToyGapLow$ points) and stays so for \ToyGapNeg{} of the 60 quarters after the peak. A new boom that starts in this period would remain undetected. Two-sided values show a much larger gap at the peak, \ToyGapTwoPeak{} points, but they were not available at the time.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/theory_gap.pdf}
+\caption{Artificial credit cycle with one-sided and two-sided trend ($\lambda_{HP}=400{,}000$). The ratio rises faster from quarter 60 to 100, falls until quarter 130 and then returns to its former growth.}\label{fig:gap}
+\end{figure}
+
+\citet{hamilton2018} criticises the filter more generally. It can create cycles that do not exist in the data, and its values at the end of the sample differ from those in the middle. He proposes a regression instead. The value of the series is predicted from its four most recent values $h$ periods earlier, and the gap is the prediction error:
+\begin{equation}\label{eq:reg}
+  x_t=b_0+b_1x_{t-h}+b_2x_{t-h-1}+b_3x_{t-h-2}+b_4x_{t-h-3}+u_t .
+\end{equation}
+This gap asks whether credit is higher than could have been expected $h$ quarters ago. For slow credit cycles, we use $h=20$, that is, five years. The method has its own weakness: a fall in credit lowers later predictions, and a mere stabilisation can then appear as a positive gap.
+
+\subsection{The effect of a release}
+The benefit of the buffer appears when it is released. Consider a bank that holds exactly the required ratio $k^*$, including the buffer $s_C$, and suffers a loss. If the requirement does not change, the bank has a deficit $\Delta E$ and may sell assets of $\Delta E/k^*$, by \eqref{eq:restore}. If the authority reduces the buffer to zero, the requirement falls by $s_C\,RWA$ and the deficit disappears for losses up to
+\begin{equation}\label{eq:release}
+  \text{Loss}\le s_C\,RWA .
+\end{equation}
+The bank absorbs the loss without any sale. This calculation neglects the small change of $RWA$ caused by the loss. The release does not create capital. It removes the obligation to restore the ratio at the moment at which restoration would do most harm to others. The effect depends on expectations: if creditors regard a lower ratio as a sign of weakness, the bank may prefer to sell assets despite the release.
+
+\subsection{Liquidity requirements}
+Capital does not prevent a run by itself. Week 3 showed that a bank is safe from pure illiquidity if its cash covers possible withdrawals, $C\ge(1-g)D$. The liquidity coverage ratio (LCR) applies this idea with standard outflow rates $\omega_j$ for each type of funding $D_j$:
+\begin{equation}\label{eq:lcr}
+  LCR=\frac{\text{high-quality liquid assets}}{\sum_j\omega_jD_j-\text{inflows}}\ge100\%,
+\end{equation}
+where the denominator is the net outflow in a stress of 30 days. The rate $\omega_j$ replaces the share $1-g$ of creditors who withdraw. It is low for insured deposits of households and high for short-term wholesale funding. Requirements of this kind have a common difficulty. If a bank must hold the liquid assets at all times, it cannot use them in a run. The same is true for capital: a buffer increases resilience only if the authority permits its use.
+
+\begin{keyresult}[Key result 4: guide for the countercyclical buffer]
+With the credit gap $x_t-g_{t|t}$ from a one-sided trend, the guide is
+\begin{equation*}
+  s_{C,t}=\min\left\{2.5,\ \max\left[0,\ \tfrac{2.5}8\left(x_t-g_{t|t}-2\right)\right]\right\}\%.
+\end{equation*}
+\end{keyresult}
+
+\paragraph{Reading the formula.}
+Between the two thresholds, one additional point of the gap raises the guide by about 0.31 percentage points. The guide depends on the level of credit relative to its own past in the same country, and not on its absolute level. A country with a very high but stable ratio has a gap of zero. The guide uses domestic credit only. Losses that banks incur abroad are not included. It is a starting point for a decision, and the guidance asks authorities to use other information as well, in particular for the release of the buffer.
+
+\begin{illustration}\label{ill:ccyb}
+A gap of 6 points gives a guide of $2.5/8\times(6-2)=1.25\%$. For a bank with $RWA$ of 400 billion, this is 5 billion of additional CET1. After a loss of 5 billion, a release of the buffer avoids any deficit. Without a release and with a leverage of assets to required equity of 20, the bank would have to sell assets of about 100 billion. For the LCR, take a bank with insured deposits of 500 and an outflow rate of 5\%, wholesale funding of 100 with a rate of 40\%, and inflows of 15. The net outflow is $25+40-15=50$. With liquid assets of 60, the ratio is 120\%. If all outflow rates doubled, the net outflow would be 115 and the liquid assets would cover only about half of it.
+\end{illustration}
+
+\begin{checkpoint}
+Why does the filter have to be one-sided? After a long boom, credit falls for five years and then starts to grow quickly. What does the guide recommend?
+\end{checkpoint}
+
+\begin{summarybox}
+\begin{tabularx}{\linewidth}{@{}Xl@{}}
+Corrective charge and restoration of a capital ratio & \eqref{eq:taustar}, \eqref{eq:restore} \\
+Capital per unit of exposure & \eqref{eq:irb} \\
+Risk-weighted requirement, leverage ratio, binding constraint & \eqref{eq:cet1}, \eqref{eq:lev}, \eqref{eq:binding} \\
+Equal expected impact and surcharge & \eqref{eq:equal}, \eqref{eq:gsib}, \eqref{eq:expsur} \\
+Trend and one-sided trend & \eqref{eq:hpsol}, \eqref{eq:onesided} \\
+Buffer guide and effect of a release & \eqref{eq:ccyb}, \eqref{eq:release} \\
+Regression filter & \eqref{eq:reg} \\
+Liquidity coverage ratio & \eqref{eq:lcr} \\
+\end{tabularx}
+\end{summarybox}
+
+% =====================================================================
+\section{Study case: the credit gap as a policy guide}\label{sec:case}
+
+\subsection{The question}
+A macroprudential authority prepares its quarterly decision on the countercyclical buffer. It asks: would the credit-to-GDP gap have called for capital buffers in France, Germany, the Netherlands and Spain before the crisis of 2007 to 2009, and what does it recommend today?
+
+\subsection{Data}
+All data are real. Sheet \sheet{Case} of \texttt{week09\_data.xlsx} contains quarterly credit-to-GDP ratios and published gaps of the \citet{bisgaps}, from the 1960s to \CaseLast. The start of the crisis in each country is taken from the database of \citet{loduca2017}. Sheet \sheet{Case\_buffers} contains the buffer rates in force at the end of 2026, as notified to the \citet{esrbccyb}. The ratios are the values published today. They include revisions that were not known at the time, so the calculation is not a complete reconstruction of a decision in real time.
+
+\subsection{Method}
+\textbf{Step 1: trend and gap.} We compute the one-sided trend \eqref{eq:onesided} from the ratio, starting after 40 quarters, and compare our gap with the published one.
+
+\textbf{Step 2: guide.} We convert the gap into a buffer with \eqref{eq:ccyb}. The lead time is the number of consecutive quarters with a positive guide that end in the quarter before the crisis.
+
+\textbf{Step 3: alternatives.} We repeat the calculation with the regression filter \eqref{eq:reg}, estimated in each quarter from past data, and with the two-sided trend. The thresholds of \eqref{eq:ccyb} were chosen for the one-sided trend, so their use for other gaps is only illustrative.
+
+\textbf{Step 4: today.} We compare the present guide with the rates in force. We also compute the rise of the ratio within one quarter that would activate the guide.
+
+\subsection{Results}
+Our gap agrees with the published one in all quarters. The largest difference is \CaseMaxDiff{} percentage points, the rounding of the published values. \Cref{fig:trend} shows ratios and trends, and \cref{tab:lead,fig:guide} show the guide.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\linewidth]{figures/case_trend.pdf}
+\caption{Credit-to-GDP ratio and one-sided trend since 1980. The dotted line marks the start of the crisis.}\label{fig:trend}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Gap (percentage points) and buffer guide in the quarter before the crisis, and lead time in quarters.}\label{tab:lead}
+\input{tables/case_lead.tex}
+\end{table}
+
+For Spain, the guide was at its maximum and had been positive for \CaseSpainLead{} quarters. For France, it was positive for \CaseFranceLead{} quarters, at a low level (\CaseFranceGuide\% in the last quarter). For Germany and the Netherlands, the gap was negative ($\CaseGermanyGap$ and $\CaseNetherlandsGap$ points) and the guide was zero. The regression filter gives an earlier signal for France but none for Spain in the last quarter, because five years of rapid growth had raised the prediction.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\linewidth]{figures/case_guide.pdf}
+\caption{Buffer guide since 1990 from the one-sided trend (area) and from the regression filter (line). The dotted line marks the start of the crisis.}\label{fig:guide}
+\end{figure}
+
+\Cref{tab:today} shows the present situation. All four gaps are negative, and the guide is zero. Nevertheless, all four authorities have set positive rates, from \CaseGermanyRate\% in Germany to \CaseNetherlandsRate\% in the Netherlands.
+
+\begin{table}[H]
+\centering\small
+\caption{Credit ratio, gaps and guide in \CaseLast, and countercyclical buffer rate in force on 27 December 2026.}\label{tab:today}
+\input{tables/case_today.tex}
+\end{table}
+
+\subsection{Interpretation}
+\textbf{The guide detected one of four cases clearly.} Spain had the domestic credit boom that the gap is designed to detect. In Germany and the Netherlands, no such boom preceded the crisis, and the guide was silent. The measure uses domestic credit and does not include the foreign assets of banks. A crisis that is imported through such assets or through funding markets, as in weeks 3 to 5, is outside its scope. This is a limit of the indicator and not an error of calculation.
+
+\textbf{The guide does not indicate the time of release.} In Spain, it remained positive until \CaseSpainSince, more than two years after the start of the crisis. In France and the Netherlands, it increased during the crisis (\cref{fig:guide}). The ratio rises when GDP falls, even if credit does not grow. A mechanical rule would have raised requirements in a recession. The release needs other indicators, such as losses, spreads and lending conditions.
+
+\textbf{After a boom, the guide can be inactive for a long time.} The Dutch ratio has fallen from \CaseNetherlandsPeak\% in \CaseNetherlandsPeakQ{} to \CaseNetherlandsRatio\%, and the gap is $\CaseNetherlandsNow$ points. The ratio would have to rise by about \CaseNetherlandsRise{} points within one quarter to activate the guide. In Germany, about \CaseGermanyRise{} points would be sufficient. The guide thus says little about new risks in countries where credit was recently much higher.
+
+\textbf{The authorities do not follow the guide mechanically.} Positive rates with negative gaps show that they use other reasons. One is the wish to have a buffer that can be released before a boom is visible, called a positive neutral rate. The present rates are therefore a policy choice that cannot be justified with the credit gap.
+
+\textbf{Earlier crises and false alarms change the picture.} The database also records systemic crises that start in France in 1991 and in Germany in 2001. In the quarter before, the guide was \CaseEarlyFranceGuide\% in France and \CaseEarlyGermanyGuide\% in Germany, with lead times of \CaseEarlyFranceLead{} and \CaseEarlyGermanyLead{} quarters. In both cases, domestic credit had grown strongly. The guide was also positive in periods without a later systemic crisis, for example in the Netherlands from 2010 to 2015. An evaluation that looks only at 2008, or only at the crises, would be misleading in one direction or the other.
+
+Four countries and few crises do not permit a general statement about predictive power. The comparison of filters depends on common thresholds that were chosen for one of them.
+
+\subsection{Questions for discussion}
+\begin{enumerate}
+  \item Which discretion would you add to the rule, and how would you prevent it from being used to delay decisions?
+  \item Should the buffer be positive in normal times? Consider the lead times in \cref{tab:lead} and the cost of capital.
+  \item Which indicator could have signalled the risks of German and Dutch banks before 2007? Refer to one of the earlier weeks.
+\end{enumerate}
+
+\bibliography{references}
+\end{document}

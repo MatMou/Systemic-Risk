@@ -1,0 +1,94 @@
+\problem{Existence of a clearing vector}{Chapter 2}{W5.1}{40 min}
+Let $F(\bm p)=\min(\bar{\bm p},\ \bm e+\bm\Pi'\bm p)$ with $\bm e\ge\bm0$ and $\bm\Pi\ge\bm0$.
+\begin{parts}
+  \item Show that $\bm0\le F(\bm p)\le\bar{\bm p}$ whenever $\bm0\le\bm p\le\bar{\bm p}$, and that $F$ is monotone. Conclude that a clearing vector exists.
+  \item Define $\bm p^{(0)}=\bar{\bm p}$ and $\bm p^{(r+1)}=F(\bm p^{(r)})$. Show by induction that the sequence is decreasing and that every element is at least as large as any clearing vector. What does this imply for its limit?
+  \item Assume that every bank has outside debt. Use the conservation of value to show that the clearing vector is unique.
+  \item Two banks owe 10 to each other, have no outside debt and no external assets. Find all clearing vectors, and explain which assumption fails.
+\end{parts}
+\begin{solution}
+\begin{parts}
+  \item For $\bm p\ge\bm0$, $\bm e+\bm\Pi'\bm p\ge\bm0$ and $\bar{\bm p}\ge\bm0$, so the minimum is not negative. It does not exceed $\bar{\bm p}$ by construction. If $\bm p\le\bm q$, then $\bm\Pi'\bm p\le\bm\Pi'\bm q$ because $\bm\Pi\ge\bm0$, and the minimum with $\bar{\bm p}$ preserves the order, so $F(\bm p)\le F(\bm q)$. By Tarski's theorem \citep{tarski1955}, $F$ has a fixed point, which is a clearing vector by \EqEn.
+  \item \emph{Decreasing.} $\bm p^{(1)}=F(\bar{\bm p})\le\bar{\bm p}=\bm p^{(0)}$. If $\bm p^{(r)}\le\bm p^{(r-1)}$, monotonicity gives $\bm p^{(r+1)}\le\bm p^{(r)}$. \emph{Bounded.} Let $\bm q$ be a clearing vector. Then $\bm p^{(0)}\ge\bm q$, and if $\bm p^{(r)}\ge\bm q$, then $\bm p^{(r+1)}=F(\bm p^{(r)})\ge F(\bm q)=\bm q$. A decreasing sequence with a lower bound converges. Since $F$ is continuous, the limit is a clearing vector, and it is at least as large as every other one. The iteration from full payment finds the \textbf{greatest clearing vector}.
+  \item Let $\bm p^+\ge\bm p^-$ be the greatest and the least clearing vector. The equity of each bank and each payment $\Pi_{j0}p_j$ to outside creditors are at least as high under $\bm p^+$. By \EqConserveTwo, their total is $\sum_ie_i$ in both cases, so each term is equal. From $\Pi_{j0}p^+_j=\Pi_{j0}p^-_j$ and $\Pi_{j0}>0$ it follows that $\bm p^+=\bm p^-$.
+  \item The conditions are $p_1=\min(10,p_2)$ and $p_2=\min(10,p_1)$. Every pair $\boxed{p_1=p_2=t,\ 0\le t\le10}$ is a solution. The banks have no outside debt, so the argument of part (c) fails: no value leaves the network and the level of payments is not determined.
+\end{parts}
+\end{solution}
+
+\problem{Clearing three banks}{Chapter 3}{W5.2}{40 min}
+Three banks have liabilities $L_{12}=12$, $L_{23}=6$ and $L_{31}=4$, outside debts $(6,12,8)$ and external assets $\bm e=(6,8,7)$.
+\begin{parts}
+  \item Compute $\bar{\bm p}$, the relevant elements of $\bm\Pi$ and the equity of each bank if everyone pays. Which banks can default by contagion according to the bound?
+  \item Run the fictitious default algorithm. Report the default set, the payments and the assets at each step.
+  \item Classify each default as fundamental or contagious.
+  \item Compute the payments to outside creditors and verify the conservation of value.
+\end{parts}
+\begin{solution}
+\begin{parts}
+  \item $\bar{\bm p}=(18,18,12)$. The relative liabilities are $\Pi_{12}=12/18=\tfrac23$, $\Pi_{23}=6/18=\tfrac13$ and $\Pi_{31}=4/12=\tfrac13$. By \EqEquity, $E_1=6+4-18=-8$, $E_2=8+12-18=2$ and $E_3=7+6-12=1$. Bank 1 is insolvent in any case. The bound \EqBound{} gives $a_2=12>2$ and $a_3=6>1$, so banks 2 and 3 can both default by contagion.
+  \item \emph{Step 1.} With full payment, assets are $(10,20,13)$. Hence $\mathcal D_1=\{1\}$ and $p_1=10$. \emph{Step 2.} Bank 2 has $8+\tfrac23\times10=\SolTwoVb<18$. Hence $\mathcal D_2=\{1,2\}$ and $p_2=\SolTwoVb$. \emph{Step 3.} Bank 3 has $7+\tfrac13\times\SolTwoVb=\SolTwoVc<12$, so $\mathcal D_3=\{1,2,3\}$. All payments now depend on one another:
+  \[
+    p_1=6+\tfrac13p_3,\qquad p_2=8+\tfrac23p_1,\qquad p_3=7+\tfrac13p_2 .
+  \]
+  Substituting the first equation in the second gives $p_2=12+\tfrac29p_3$. Substituting this in the third gives $p_3=11+\tfrac2{27}p_3$, so $p_3=11\times\tfrac{27}{25}=\bm{\SolTwoPthree}$, $p_1=\bm{\SolTwoPone}$ and $p_2=\bm{\SolTwoPtwo}$. The set does not change, and the algorithm stops.
+  \item Bank 1 is a \textbf{fundamental} default, because it is in $\mathcal D_1$. Banks 2 and 3 are \textbf{contagious} defaults: both could pay if everyone else paid.
+  \item Outside creditors receive $\tfrac13p_1=\SolTwoOone$, $\tfrac23p_2=\SolTwoOtwo$ and $\tfrac23p_3=\SolTwoOthree$. All banks have zero equity. The sum is $\bm{\SolTwoSum}=6+8+7$, the total of external assets.
+\end{parts}
+\end{solution}
+
+\problem{Clearing twelve banks}{Chapter 3}{W5.2}{60 min}
+Sheet \sheet{P3\_network} describes twelve simulated banks: external assets \texttt{e}, liabilities \texttt{L\_1} to \texttt{L\_12} (the debtor is in the row, the creditor in the column) and \texttt{outside\_debt}, in EUR billion.
+\begin{parts}
+  \item Compute $\bar{\bm p}$, the matrix $\bm\Pi$ and the equity of each bank if everyone pays.
+  \item Implement the iteration $\bm p^{(r+1)}=\min(\bar{\bm p},\bm e+\bm\Pi'\bm p^{(r)})$ in a worksheet, with one column per round. Verify that no bank defaults without a shock.
+  \item Reduce the external assets of bank 1 by 10\%, 50\% and 80\%. For each shock, report the banks in default, the order in which they default, and the payment of bank 1.
+  \item Explain why bank 6 is the first to default by contagion. Compare its interbank assets with its equity and look at its claims on bank 1.
+\end{parts}
+\begin{solution}
+\begin{parts}
+  \item The banks are in rows 2 to 13, with \texttt{e} in column B, liabilities in columns C to N and outside debt in column O. Enter \texttt{=SUM(C2:O2)} for $\bar p_1$ in column P. On a second sheet, compute $\bm\Pi$ by dividing each liability by the value in column P of its row. Equity is external assets plus the sum of the bank's column of liabilities, minus $\bar p_i$. For bank 1 it is \textbf{\SolThreeEone}, and total equity is \SolThreeRatio\% of total assets.
+  \item With $\bm\Pi$ in the range \texttt{C2:N13} of the sheet \texttt{Pi} and the payments of round $r$ in column R, the assets of all banks are
+  \begin{center}\small\texttt{=P3\_network!B2:B13+MMULT(TRANSPOSE(Pi!C2:N13),R2:R13)}\end{center}
+  The next column contains the minimum of this value and $\bar p_i$. In older versions of Excel, enter the formula with Ctrl+Shift+Enter. Without a shock, the payments stay at $\bar{\bm p}$. With a shock, the iteration converges in a few columns.
+  \item The table gives the results. Loss, payment and equity are in EUR billion, and a semicolon separates the steps of the algorithm.
+  \begin{center}\small
+  \input{tables/sol_p3.tex}
+  \end{center}
+  \item Bank 6 has interbank assets far above its equity of 3.3. Its claim on bank 1 alone is 13.9, more than four times its equity. If bank 1 pays 71\% of its debts, bank 6 loses 29\% of 13.9, or 4.0, which exceeds 3.3. Banks 9 and 10 have smaller claims on bank 1 (8.4 and 8.5) relative to their equity of 3.4 and default only after the largest shock. The other core banks have claims on bank 1 as well, but more equity.
+\end{parts}
+\end{solution}
+
+\problem{Bankruptcy costs}{Chapter 4}{W5.2}{40 min}
+Use the network of problem 3 with the shock of 10\% to bank 1.
+\begin{parts}
+  \item Clear the network with $\alpha=\beta=0.7$. Compare the defaults with those of problem 3.
+  \item Compute the value destroyed and compare it with the initial loss.
+  \item Repeat for $\alpha=\beta=0.6$. Then draw the value destroyed and the number of defaults for recovery rates between 50\% and 100\%.
+  \item Explain why a small change in the recovery rate can change the outcome completely. Which starting point must the iteration use, and why?
+\end{parts}
+\begin{solution}
+\begin{parts}
+  \item By \EqRv, bank 1 now pays \SolFourPay, or \SolFourPct\% of its obligations, instead of 98\%. There are \textbf{\SolFourN} defaults, in the order \SolFourSeq. Without bankruptcy costs, bank 1 was the only one.
+  \item By \EqLost, the value destroyed is \textbf{\SolFourLost} billion, \SolFourRatio{} times the initial loss of \SolFourShock{} billion. The costs on the external assets of bank 1, $0.3\times162.4=\SolFourExt$ billion, account for \SolFourExtPct\% of it. The rest comes from the interbank claims of bank 1 and from the default of bank 6.
+  \item With $\alpha=\beta=0.6$, \textbf{all \SolFourNsix{} banks} default, in the order \SolFourSeqSix, and \SolFourLostSix{} billion are destroyed, \SolFourLostSixPct\% of external assets.
+  \begin{center}
+  \includegraphics[width=0.78\linewidth]{figures/sol_p4.pdf}
+  \end{center}
+  Bank 1 is the only default for recovery rates of \SolFourOne\% or more. The whole system defaults for rates up to about \SolFourAll\%.
+  \item The payment of a bank falls by its bankruptcy cost at the moment of default. Once the losses caused by the first defaults exceed the equity of another core bank, this bank adds its own cost, which exceeds the equity of further banks. Between two rates close to each other, the first condition holds in one case and not in the other. The iteration must start from full payment, $\bm p=\bar{\bm p}$, to find the greatest clearing vector. With bankruptcy costs, several clearing vectors can exist, and a start from $\bm0$ can report defaults that are not necessary.
+\end{parts}
+\end{solution}
+
+\problem{Reading a reconstructed network}{Chapter 4}{W5.3}{25 min}
+A consultant reconstructs the interbank network of a country by maximum entropy \citep{upperworms2004}, lets each bank fail in turn and finds no contagious default. The report concludes that the interbank market poses no systemic risk.
+
+In about 200 words, assess the conclusion. State the likely direction of the error, one case in which the direction could reverse, and two steps that would improve the analysis without access to bilateral data.
+\begin{solution}
+\emph{Model answer.} The conclusion does not follow. Published totals fix the row and column sums of $\bm L$ but not its elements. Maximum entropy selects the network in which claims are spread as evenly as the totals permit (\EqProduct). Each creditor then loses little when one bank fails, so its equity absorbs the loss. If actual claims are concentrated, the same failure can cause a loss above equity. For single failures, the method therefore tends to underestimate contagion. The literature reports this bias, together with other modelling choices that affect the result \citep{upper2011}.
+
+The direction can reverse when many banks fail together. Dispersed claims then expose every bank to all failures, whereas concentrated claims isolate some banks.
+
+Two steps would help. First, the bound $a_i>E_i$ (\EqBound) identifies the banks that could default by contagion in any network with these totals. If no bank meets it, the conclusion is correct for this channel, whatever the network. Second, the simulation should be repeated on sparse networks with the same totals, with lower recovery rates and with lower capital. The result is then a range. Finally, the interbank market is only one channel: runs and fire sales are not covered.
+
+\emph{Points for the grader.} The answer (i) explains why totals do not determine the network, (ii) gives the direction of the bias and its reason, (iii) names a case of reversal, and (iv) proposes the bound or a range of networks.
+\end{solution}

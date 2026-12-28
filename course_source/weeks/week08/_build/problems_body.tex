@@ -1,0 +1,131 @@
+\problem{Euler decomposition}{Chapter 1}{W8.1}{35 min}
+\begin{parts}
+  \item Let $r_m=\sum_iw_ir_i$, where the weights are not restricted to a sum of one. Show that multiplying all weights by a constant $\theta>0$ multiplies $VaR_m^q$ and $ES_m^q$ by $\theta$.
+  \item Differentiate the identity $ES_m(\theta\bm w)=\theta ES_m(\bm w)$ with respect to $\theta$ and set $\theta=1$. Combine the result with $\partial ES_m/\partial w_i=MES_i$. What do you obtain?
+  \item A system consists of institutions A and B with weights 0.6 and 0.4. The table shows ten equally likely scenarios, in percent. Let $q=20\%$, so that the tail contains the two worst scenarios. Compute $ES_m$, both MES and the share of each institution in system risk.
+  \begin{center}\small
+  \begin{tabular}{@{}lrrrrrrrrrr@{}}
+  \toprule
+  Scenario & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+  \midrule
+  $r_A$ & 3 & 1 & $-2$ & 2 & $-6$ & 0 & 4 & 1 & $-5$ & 2 \\
+  $r_B$ & 1 & 4 & $-3$ & 0 & 1 & 3 & 1 & $-8$ & $-9$ & 5 \\
+  \bottomrule
+  \end{tabular}
+  \end{center}
+  \item Compute the individual ES of A and B. Compare their weighted sum with $ES_m$, and explain why B has the higher ES but the lower MES.
+\end{parts}
+\begin{solution}
+\begin{parts}
+  \item With weights $\theta\bm w$, the system return is $\theta r_m$. Since $\theta>0$, $\Pr(\theta r_m\le-\theta VaR_m)=\Pr(r_m\le-VaR_m)=q$, so the new VaR is $\bm{\theta VaR_m}$. The tail event is the same, and the average loss in it is $-\mathbb E[\theta r_m\mid r_m\le-VaR_m]=\bm{\theta ES_m}$.
+  \item By the chain rule, the derivative of the left-hand side is $\sum_iw_i\,\partial ES_m/\partial w_i$ at $\theta=1$. The derivative of the right-hand side is $ES_m$. With \EqGrad, $\boxed{ES_m=\sum_iw_iMES_i}$. This is Euler's theorem for homogeneous functions, and it agrees with \EqDecomp.
+  \item The system returns are \SolOneRm. The two worst scenarios are \SolOneTail. Hence $ES_m=(3.2+6.6)/2=\bm{\SolOneESm\%}$, $MES_A=(6+5)/2=\bm{\SolOneMa\%}$ and $MES_B=(-1+9)/2=\bm{\SolOneMb\%}$. The check is $0.6\times\SolOneMa+0.4\times\SolOneMb=\SolOneESm$. The shares are \textbf{\SolOneSa\%} for A and \textbf{\SolOneSb\%} for B.
+  \item The two worst scenarios of A are 5 and 9, so $ES_A=\SolOneEa\%$. Those of B are 8 and 9, so $ES_B=(8+9)/2=\bm{\SolOneEb\%}$. The weighted sum is $\SolOneSum\%>ES_m$. In scenario 8, B has a large loss, but A gains and the system is not in its tail. In scenario 5 the system is in its tail and B gains. MES counts the losses of B \textbf{only when the system is in distress}.
+\end{parts}
+\end{solution}
+
+\problem{Divergent rankings}{Chapter 4}{W8.3}{35 min}
+Returns are jointly normal with means of zero, $\sigma_m=1.5\%$ and $q=5\%$. Institution A has $\rho_{Am}=0.7$ and $\sigma_A=2\%$. Institution B has $\rho_{Bm}=0.5$ and $\sigma_B=3.5\%$.
+\begin{parts}
+  \item Compute $\Delta CoVaR$, MES and beta of both institutions and rank them.
+  \item Verify the condition of the notes for divergent rankings. For which values of $\sigma_B$ would both measures give the same order?
+  \item Show that MES and beta always give the same ranking in this setting. Does this also hold for MES and LRMES?
+  \item Suppose that A and B have the same $D_i$ and $V_i$. Which one has the higher SRISK? How can the order be reversed by different values of $D_i$ and $V_i$?
+\end{parts}
+\begin{solution}
+\begin{parts}
+  \item By \EqCommon{} with $z_q=1.645$ and $\phi(z_q)/q=2.063$:
+  \begin{center}\small
+  \begin{tabular}{@{}lrrr@{}}
+  \toprule
+  & $\Delta CoVaR$ (\%) & $MES$ (\%) & $\beta$ \\
+  \midrule
+  A & \textbf{\SolTwoDA} & \SolTwoMA & \SolTwoBA \\
+  B & \SolTwoDB & \textbf{\SolTwoMB} & \textbf{\SolTwoBB} \\
+  \bottomrule
+  \end{tabular}
+  \end{center}
+  A ranks first by $\Delta CoVaR$, and B ranks first by MES and beta.
+  \item With $i=A$ and $j=B$, \EqDiverge{} requires $1<0.7/0.5<3.5/2$, that is, $1<\SolTwoRatio<\SolTwoVol$, which holds. Both measures rank A first if $0.7\times2>0.5\,\sigma_B$, that is, $\boxed{\sigma_B<\SolTwoLimit\%}$.
+  \item $MES_i=\beta_iES_m$ by \EqMesnormal, and $ES_m>0$ is the same for all institutions. The rankings are identical. $LRMES_i=1-(1-d)^{\beta_i}$ increases with $\beta_i$ (\EqLrmes), so it also gives \textbf{the same ranking}.
+  \item SRISK increases with $LRMES_i$ for given $D_i$ and $V_i$, so \textbf{B} has the higher SRISK. The order is reversed if A has sufficiently larger liabilities or, for given liabilities, a lower market value. SRISK then ranks by size and leverage and not only by beta.
+\end{parts}
+\end{solution}
+
+\problem{SRISK for three banks}{Chapter 3}{W8.2}{30 min}
+Use $\bar k=8\%$ and $d=40\%$. Values are in EUR billion.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Bank & $D$ & $V$ & $\beta$ \\
+\midrule
+A & 1200 & 100 & 1.0 \\
+B & 500 & 100 & 1.4 \\
+C & 300 & 10 & 1.8 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{parts}
+  \item Compute LRMES, SRISK and the share $SRISK\%$ of each bank.
+  \item Which banks have a shortfall at current prices? For which bank does the crisis scenario change the sign?
+  \item How many new shares, in EUR billion, must A and C issue to bring their SRISK to zero if the proceeds repay debt? Why is this more than their SRISK?
+  \item B and C merge. The LRMES of the new bank is the average weighted by $V$. Compute its SRISK and the change of the sum of positive SRISK. Does the merger make the system safer?
+\end{parts}
+\begin{solution}
+\begin{parts}
+  \item By \EqLrmes{} and \EqSrisk:
+  \begin{center}\small
+  \begin{tabular}{@{}lrrrrr@{}}
+  \toprule
+  Bank & $LRMES$ (\%) & $V(1-LRMES)$ & $\bar kD$ & $SRISK$ & $SRISK\%$ \\
+  \midrule
+  A & \SolThreeLA & \SolThreeVA & 96.0 & \textbf{\SolThreeSA} & \SolThreePA \\
+  B & \SolThreeLB & \SolThreeVB & 40.0 & $\bm{\SolThreeSB}$ & \SolThreePB \\
+  C & \SolThreeLC & \SolThreeVC & 24.0 & \textbf{\SolThreeSC} & \SolThreePC \\
+  \bottomrule
+  \end{tabular}
+  \end{center}
+  The sum of the positive values is \SolThreeTotal. B has a surplus and a share of zero (\EqShare).
+  \item By \EqCs, the shortfalls today are \textbf{\SolThreeNA} for A, $\bm{\SolThreeNB}$ for B and \textbf{\SolThreeNC} for C. A and C already lack capital, since their leverage of 12 and 30 exceeds 11.5. The scenario \textbf{changes no sign}. It increases the shortfall of A about tenfold and leaves B with a small surplus.
+  \item By \EqClose, A must issue $\SolThreeSA/(0.08+0.92\times0.6)=\bm{\SolThreeXA}$ and C must issue \textbf{\SolThreeXC}. The new shares also lose the share LRMES of their value in the crisis, so only a part of the new equity remains when it is needed.
+  \item The LRMES of the new bank is $(100\times\SolThreeLB+10\times\SolThreeLC)/110=\SolThreeLm\%$. Its SRISK is $\bm{\SolThreeMerged}$, the sum of the two values. The sum of positive SRISK falls from \SolThreeTotal{} to \textbf{\SolThreeAfter}, by the surplus of B (\SolThreeSurplus). No capital has been created: the surplus of B now covers a part of the shortfall of C. The measure improves, but the merger also creates a larger bank, and problems of C can now affect the business of B. SRISK does not capture these effects.
+\end{parts}
+\end{solution}
+
+\problem{MES and volatility}{Chapter 2}{W8.2}{60 min}
+Sheet \sheet{P4\_returns} contains 1,500 simulated daily returns of an institution (\texttt{r\_i}) and of the system (\texttt{r\_m}), in percent. Use $q=5\%$.
+\begin{parts}
+  \item Compute the series of variances of $r_i$ for $c=(0.05,0.05,0.10,0.85)$, starting from the sample variance. Compute the log-likelihood without the constant.
+  \item Maximise the log-likelihood with Solver. Report the parameters, the persistence and the long-run volatility. How much more does the variance respond to a loss than to a gain?
+  \item Use the sample correlation of the two returns as a constant $\rho$. Compute the dynamic MES of each day. Report the highest and the lowest value.
+  \item Compute the historical MES, with its standard error, from the days on which $r_m$ is at or below its 5\% quantile. Compare it with the dynamic values. Which one would you report to a supervisor?
+\end{parts}
+\begin{solution}
+\begin{parts}
+  \item Place $c_0,\dots,c_3$ in H2 to H5, with returns in column B. Enter \texttt{=VAR.S(B2:B1501)} in D2 and in D3
+  \begin{center}\small\texttt{=\$H\$2+(\$H\$3+\$H\$4*(B2<0))*B2\^{}2+\$H\$5*D2}\end{center}
+  and copy it down. The contribution of a day in column E is \texttt{=-0.5*(LN(D2)+B2\^{}2/D2)}. The sum is $\bm{\SolFourStart}$ (\EqLik).
+  \item Maximise the sum by changing H2 to H5, with non-negative variables and the condition $c_1+c_2/2+c_3\le0.999$. The result is $\hat c=\bm{(\SolFourCZero,\ \SolFourCOne,\ \SolFourCTwo,\ \SolFourCThree)}$ with a log-likelihood of $\bm{\SolFourLik}$. By \EqPersist, the persistence is \textbf{\SolFourKap} and the long-run volatility is \textbf{\SolFourLong\%}, close to the sample value of \SolFourSd\%. The response to a squared loss is $c_1+c_2$ and that to a squared gain is $c_1$. The ratio is about \SolFourResp. It is imprecise because $c_1$ is close to zero. Solver can stop at slightly different values with almost the same likelihood.
+  \item The sample correlation is \SolFourRho. By \EqMest, $MES_t=2.063\times\SolFourRho\times\sigma_{i,t}$. The highest value is \textbf{\SolFourMax\%} on day \SolFourMaxDay{} and the lowest is \textbf{\SolFourMin\%} on day \SolFourMinDay. The mean is \SolFourMean\%.
+  \begin{center}\includegraphics[width=0.72\linewidth]{figures/sol_p4.pdf}\end{center}
+  \item The historical MES is \textbf{\SolFourHist\%}, from \SolFourN{} days, with a standard error of \SolFourSe{} (\EqSemes). It agrees with the mean of the dynamic values. The dynamic MES on the worst day is almost twice as high. For an assessment of \textbf{current} risk, the dynamic value is appropriate, because the historical value averages calm and volatile periods. For requirements that should not change from day to day, the average is preferable. The dynamic value also depends on normality and on the constant correlation, which should be stated.
+\end{parts}
+\end{solution}
+
+\problem{Use in regulation}{Chapter 4}{W8.3}{30 min}
+A member of parliament proposes: ``Each bank shall hold additional capital in proportion to its SRISK at the end of every month.''
+\begin{parts}
+  \item Give one argument for using SRISK instead of a requirement based on size alone.
+  \item Describe how the requirement would change in a boom and in a crisis. Which consequence for lending do you expect?
+  \item Explain how a bank could lower its SRISK without lowering the risk that it creates for others.
+  \item Propose a modified use of SRISK that keeps some of its benefits. State one remaining weakness.
+\end{parts}
+\begin{solution}
+Answers may differ. A complete answer contains the following points.
+\begin{parts}
+  \item SRISK combines size with leverage and with the sensitivity to a market decline (\EqSrisk). Two banks of equal size can have very different capital needs in a crisis. A requirement based on size alone treats them equally and gives no incentive to hold more equity.
+  \item In a boom, market values are high and volatilities are low, so SRISK and the requirement are \textbf{low}. In a crisis, market values fall and betas can rise, so the requirement \textbf{increases} when equity is most expensive. Banks would then sell assets or reduce lending. The rule is \textbf{procyclical} and could strengthen the fire sales of week 4.
+  \item The bank can move liabilities to entities that are not consolidated, so that $D_i$ falls. It can replace stable by short-term funding without any change in $D_i$. It can also take risks that pay a steady income and cause rare, large losses. These do not appear in the beta estimated from recent returns.
+  \item SRISK could serve as an \textbf{indicator} that starts a supervisory review, with an average over several years to reduce procyclicality, or as a complement to balance sheet indicators in the ranking of systemically important banks (week 9). A remaining weakness is the dependence on market prices: if the market underestimates a risk, so does SRISK. Banks without listed shares are not covered either.
+\end{parts}
+\end{solution}

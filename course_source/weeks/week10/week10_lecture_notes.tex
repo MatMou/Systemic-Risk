@@ -1,0 +1,439 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{coursestyle}
+\setcourse{[COURSE CODE]}{Systemic Risk}
+\setdocument{Week 10}{Lecture notes}
+\InputIfFileExists{numbers.tex}{}{}
+\InputIfFileExists{theory_numbers.tex}{}{}
+
+\title{\textbf{Week 10: Stress testing and synthesis}\\[4pt]\large Lecture notes}
+\author{Mathis Mourey\thanks{The Hague University of Applied Sciences (THUAS), The Hague, The Netherlands; Universit\'e Grenoble Alpes, Grenoble, France.}}
+\date{[ACADEMIC YEAR]}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{objectives}
+By the end of this week, you will be able to:
+\begin{enumerate}[label={W10.\arabic*},leftmargin=4.2em]
+  \item compute capital depletion under a scenario, with second-round losses (Bloom: Apply; serves CLO3);
+  \item evaluate the severity and plausibility of scenarios with a reverse stress test (Bloom: Evaluate; serves CLO6);
+  \item design a stress test and defend its assumptions (Bloom: Create; serves CLO7).
+\end{enumerate}
+\end{objectives}
+
+\paragraph{Prerequisites.}
+This week combines the mechanisms of the course. A stress test turns a macroeconomic scenario into losses and capital ratios (week 9, eq.~(2.4)). Chapter 2 adds fire sales (week 4, eq.~(4.4)), clearing with default costs (week 5, eq.~(4.1)) and the revaluation of claims (week 6, eq.~(3.1)). Chapter 3 uses the conditional distribution of normal variables (week 7, eq.~(3.3)).
+
+\paragraph{Notation.}
+\Cref{tab:notation} lists the new symbols. The matrices $\bm A$, $\bm W$, $\bm\Psi$ and $\bm B$ are those of week 4, and $\bm\Pi$ and $\bar{\bm p}$ those of week 5.
+
+\begin{table}[H]
+\centering\small
+\caption{Notation introduced in week 10.}\label{tab:notation}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Symbol & Meaning & Unit or domain \\
+\midrule
+$\bm s_t$ & Scenario: values of the risk factors in year $t$ & as the factors \\
+$T$ & Horizon of the stress test & years \\
+$b_0,\ \bm b$ & Parameters of the satellite model & \\
+$Y_t$ & Income before credit losses & currency \\
+$c_t$ & CET1 ratio, $CET1_t/RWA_t$ & share \\
+$\bm E^{(r)}$ & Equity of all banks after round $r$ & currency \\
+$\rho_c$ & Share of a debtor's relative loss that creditors recognise & $[0,1]$ \\
+$\alpha_A$ & Amplification factor & $\ge1$ \\
+$\bm w$ & Loss of one bank per unit of each risk factor & currency \\
+$\bm\Sigma$ & Covariance matrix of the risk factors & \\
+$\bm s^*,\ \delta$ & Most plausible scenario that exhausts equity, and its distance & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{Anatomy of a stress test}\label{sec:ch1}
+A stress test asks whether banks would have sufficient capital in a severe scenario. This chapter describes the calculation for a single bank.
+
+\subsection{Scenario and satellite model}
+\begin{definition}[Stress test]\label{def:stress}
+A stress test computes the capital of banks at the end of a horizon $T$, conditional on a scenario $\bm s_1,\dots,\bm s_T$ for macroeconomic and financial risk factors.
+\end{definition}
+
+A scenario is not a forecast. It is an assumption, chosen to be severe but plausible. A satellite model links it to the risk parameters of a bank. For the default probability of a loan portfolio, the link has to produce values between 0 and 1. The logistic form has this property:
+\begin{equation}\label{eq:sat}
+  \ln\frac{PD_t}{1-PD_t}=b_0+\bm b'\bm s_t\iff PD_t=\frac1{1+e^{-(b_0+\bm b'\bm s_t)}} .
+\end{equation}
+The parameters are estimated from past defaults and macroeconomic data. Severe scenarios lie outside most of the observed range, so the model is used where it is least supported by data.
+
+\subsection{Losses and capital}
+Let $EAD_{j,t}$ be the performing exposure in portfolio $j$ at the beginning of year $t$. The credit loss of the year is
+\begin{equation}\label{eq:loss}
+  \text{Loss}_t=\sum_jEAD_{j,t}\,PD_{j,t}\,LGD_j .
+\end{equation}
+
+\begin{assumption}[Static balance sheet]\label{ass:static}
+The bank does not change the size or the composition of its assets. Maturing assets are replaced by similar ones, and defaulted loans are not replaced by new performing loans. There are no taxes, dividends or new shares.
+\end{assumption}
+
+Performing exposures then decline only through defaults:
+\begin{equation}\label{eq:stock}
+  EAD_{j,t+1}=EAD_{j,t}\left(1-PD_{j,t}\right).
+\end{equation}
+Income $Y_t$ before credit losses is added to capital. The ratio at the horizon is
+\begin{equation}\label{eq:ratio}
+  c_T=\frac{CET1_0+\sum_{t=1}^T\left(Y_t-\text{Loss}_t\right)}{RWA_T}.
+\end{equation}
+Risk-weighted assets can grow although the balance sheet is static, because higher default probabilities raise risk weights (week 9, eq.~(2.2)).
+
+\subsection{Decomposition of the depletion}
+The fall of the ratio has two sources. Write $c_0-c_T$ and add and subtract $CET1_0/RWA_T$:
+\begin{equation}\label{eq:split}
+  c_0-c_T=\underbrace{\frac{CET1_0-CET1_T}{RWA_T}}_{\text{loss of capital}}+\underbrace{c_0\,\frac{RWA_T-RWA_0}{RWA_T}}_{\text{growth of risk-weighted assets}} .
+\end{equation}
+The second term follows from $CET1_0(1/RWA_0-1/RWA_T)=c_0(1-RWA_0/RWA_T)$. A comparison of depletions between banks should report both terms. A bank with a high initial ratio $c_0$ loses more percentage points through the same growth of risk-weighted assets.
+
+The bank stays above a requirement $k^*$ if $c_T\ge k^*$. Solving \eqref{eq:ratio} for total income gives the minimum
+\begin{equation}\label{eq:breakeven}
+  \sum_{t=1}^TY_t\ge k^*\,RWA_T-CET1_0+\sum_{t=1}^T\text{Loss}_t .
+\end{equation}
+Income is the first line of defence in a stress test. A result that depends on a small error in the projection of income is not robust.
+
+\subsection{Sensitivity and model uncertainty}
+The satellite model is estimated, so its predictions are uncertain. Differentiating \eqref{eq:sat} with respect to factor $k$ gives
+\begin{equation}\label{eq:sens}
+  \frac{\partial PD_t}{\partial s_{k,t}}=b_k\,PD_t\left(1-PD_t\right).
+\end{equation}
+The effect of a factor increases with the level of $PD_t$, as long as $PD_t$ is below one half. A recession therefore has a stronger effect on a portfolio that is already weak. The same derivative translates estimation error into losses. Let $\mathrm{se}_x$ be the standard error of the index $b_0+\bm b'\bm s_t$. By a linear approximation, the standard error of the loss is
+\begin{equation}\label{eq:seloss}
+  \mathrm{se}(\text{Loss}_t)\approx EAD_t\,LGD\,PD_t\left(1-PD_t\right)\mathrm{se}_x .
+\end{equation}
+This error is largest in the most severe year, when the result matters most. Published results rarely contain intervals of this kind. A reader should therefore ask how much the capital ratio would change if the satellite model were wrong by one standard error.
+
+\subsection{What the calculation leaves out}
+Assumption~\ref{ass:static} makes results comparable, because no bank can improve its result by assuming a favourable reaction. It also removes the behaviour that this course has studied. Banks in the calculation do not sell assets, do not reduce lending and do not lose their funding. Each bank is treated separately, so losses do not spread. Assumed reactions of banks would also change the scenario itself: lower lending reduces GDP. The sum of the individual results is therefore not the result for the system.
+
+\begin{keyresult}[Key result 1: capital depletion]
+With a static balance sheet, the fall of the CET1 ratio is the sum of the loss of capital, $(CET1_0-CET1_T)/RWA_T$, and the effect of risk-weighted assets, $c_0(RWA_T-RWA_0)/RWA_T$.
+\end{keyresult}
+
+\paragraph{Reading the formula.}
+If $RWA$ does not change, the depletion is the net loss divided by $RWA$. If the net loss is zero, the ratio can still fall because assets have become riskier. In the satellite model, the effect of a factor is multiplicative for small default probabilities: an increase of $\bm b'\bm s$ by 0.7 approximately doubles $PD$. Two adverse factors together therefore cause a larger increase than the sum of their separate effects.
+
+\begin{illustration}\label{ill:projection}
+A bank has one portfolio of 100, $LGD=45\%$, $CET1_0=8$, $RWA_0=60$ and an income of 1 per year. The satellite model has $b_0=-4$, a coefficient of $-0.25$ on GDP growth and of $0.20$ on the change in unemployment, both in percentage points. With both factors at zero, $PD=\ToyPdBase\%$. \Cref{tab:projection} shows the projection. Losses are \ToyLossSum{} in total, and capital falls to \ToyCetT. If $RWA_T=66$, the ratio falls from \ToyRatioZero\% to \ToyRatioT\%. By \eqref{eq:split}, \ToyDropCap{} points are due to the loss of capital and \ToyDropRwa{} points to the growth of risk-weighted assets. One percentage point less of GDP growth raises $PD$ by about \ToySlope{} points in year 2, but only by \ToySlopeCalm{} points if both factors are zero. If the standard error of the index is 0.3, the loss of \ToyLossPeak{} in year 2 has a standard error of \ToySeLoss, or \ToySeRel\%.
+\end{illustration}
+
+\begin{table}[H]
+\centering\small
+\caption{Capital projection of Illustration~\ref{ill:projection}.}\label{tab:projection}
+\input{tables/theory_projection.tex}
+\end{table}
+
+\begin{checkpoint}
+Which part of the assumption of a static balance sheet excludes the mechanism of week 4? Two banks have the same loss of capital relative to $RWA_T$, but different depletions. How is this possible?
+\end{checkpoint}
+
+% =====================================================================
+\section{Second-round effects}\label{sec:ch2}
+A system-wide stress test includes the reactions of banks and their consequences for others. This chapter adds two rounds to the calculation, with the models of weeks 4 to 6.
+
+\subsection{Rounds}
+\begin{definition}[First-round and second-round losses]\label{def:rounds}
+First-round losses are caused directly by the scenario. Second-round losses are caused by the reactions of financial institutions to first-round losses.
+\end{definition}
+
+\begin{assumption}[Order of rounds]\label{ass:order}
+The rounds occur once and in a fixed order: scenario, fire sales, interbank losses. Banks do not anticipate later rounds.
+\end{assumption}
+
+\emph{First round.} If the scenario consists of proportional losses $\bm s$ on $K$ assets, the equity after the first round is
+\begin{equation}\label{eq:roundone}
+  \bm E^{(1)}=\bm E^{(0)}-\bm A\bm W\bm s .
+\end{equation}
+If a conventional stress test supplies the losses of each bank, its result replaces the last term.
+
+\emph{Second round.} Banks sell assets to restore their leverage, prices fall, and all holders of the assets lose. By the result of week 4,
+\begin{equation}\label{eq:roundtwo}
+  \bm E^{(2)}=\bm E^{(1)}-\bm A\bm W\bm\Psi\bm W'\bm B\,\bm A\bm W\bm s .
+\end{equation}
+
+\emph{Third round.} The interbank market clears with external assets reduced by the losses of the first two rounds. If $\bm p$ is the vector of payments, creditors lose the difference between promised and actual payments:
+\begin{equation}\label{eq:roundthree}
+  \bm E^{(3)}=\bm E^{(2)}-\bm\Pi'\left(\bar{\bm p}-\bm p\right).
+\end{equation}
+A negative element of $\bm E^{(3)}$ is a loss of creditors outside the network. If no element of $\bm E^{(2)}$ is negative, all banks pay in full, and the third round causes no loss.
+
+\subsection{Losses without default}
+Week 6 showed that creditors can record a loss before a default. Let $h_i(1)=1-E_i^{(2)}/E_i^{(0)}$ be the relative loss after two rounds, and let creditors recognise the share $\rho_c$ of each further loss of a debtor. The third round is then the DebtRank recursion
+\begin{equation}\label{eq:reval}
+  h_i(t+1)=\min\left\{1,\ h_i(t)+\rho_c\sum_j\Lambda_{ij}\left[h_j(t)-h_j(t-1)\right]\right\},\qquad\Lambda_{ij}=\frac{L_{ji}}{E_i^{(0)}},
+\end{equation}
+with $h_i(0)=0$. For banks with a gain of capital in the scenario, $h_i(1)$ is set to zero. Clearing and revaluation with $\rho_c=1$ mark the ends of a range. The value of $\rho_c$ between them is a judgement about accounting rules, collateral and the reaction of markets.
+
+\subsection{Amplification}
+\begin{definition}[Amplification factor]\label{def:amp}
+The amplification factor is the total loss of the system divided by the first-round loss:
+\begin{equation}\label{eq:amp}
+  \alpha_A=\frac{\bm1'\left(\bm E^{(0)}-\bm E^{(3)}\right)}{\bm1'\left(\bm E^{(0)}-\bm E^{(1)}\right)}\ge1 .
+\end{equation}
+\end{definition}
+
+The factor summarises the importance of the reactions. It is not a constant of the system. With proportional sales, the second round is linear in $\bm s$, so $\alpha_A$ does not depend on the size of the shock as long as no bank defaults. Once a bank defaults, default costs are added, and $\alpha_A$ increases with the shock.
+
+\subsection{The behaviour of banks}
+The rule of week 4 assumes that banks restore their initial leverage. This is a strong assumption after a severe shock. An alternative follows from week 9: a bank acts only if its ratio $c_i$ is below its requirement $k_i^*$. With new equity unavailable, it reduces risk-weighted assets until the ratio is restored. From $CET1_i/(RWA_i-\Delta RWA_i)=k_i^*$,
+\begin{equation}\label{eq:reqsale}
+  \frac{\Delta RWA_i}{RWA_i}=\max\left\{0,\ 1-\frac{c_i}{k_i^*}\right\}.
+\end{equation}
+If the bank sells all assets in the same proportion, this is the share of each holding that it sells. Under this rule, sales start only below the requirement. A higher buffer before the crisis then prevents sales, and so does the release of a buffer (week 9, eq.~(4.6)).
+
+\subsection{The critical price impact}
+The price impact is the least certain parameter of the second round. Instead of assuming one value, we can ask which value would be necessary for a failure. Let all impacts be a common multiple $m$ of a baseline $\bm\Psi_0$, and let $\text{FS}_i$ be the fire-sale loss of bank $i$ at the baseline. Losses are linear in $m$, so the bank keeps the capital $\underline E_i$ if $E_i^{(1)}-m\,\text{FS}_i\ge\underline E_i$. The critical multiple is
+\begin{equation}\label{eq:critical}
+  m_i^*=\frac{E_i^{(1)}-\underline E_i}{\text{FS}_i} ,
+\end{equation}
+and the first bank fails at $\min_im_i^*$. This is a reverse stress test for a parameter. Its result can be compared with estimates of market liquidity: if the critical multiple is far above all estimates, the conclusion that banks are safe does not depend on the uncertain value.
+
+\begin{keyresult}[Key result 2: a system-wide stress test]
+Three rounds add the losses of the scenario, of fire sales and of the interbank market:
+\begin{equation*}
+  \bm E^{(3)}=\bm E^{(0)}-\underbrace{\bm A\bm W\bm s}_{\text{scenario}}-\underbrace{\bm A\bm W\bm\Psi\bm W'\bm B\bm A\bm W\bm s}_{\text{fire sales}}-\underbrace{\bm\Pi'(\bar{\bm p}-\bm p)}_{\text{interbank}} .
+\end{equation*}
+\end{keyresult}
+
+\paragraph{Reading the formula.}
+Each term has its own source and its own uncertainty. The first depends on the scenario, which is chosen. The second depends on the price impact $\bm\Psi$ and on behaviour, which are difficult to observe. If $\bm\Psi=\bm0$, it is zero, however much banks sell. The third is zero without default. It redistributes losses within the network, and only default costs increase the total (week 5). The order of the rounds matters, because the third term is not linear: if clearing took place before fire sales, banks would still be solvent and would pay in full.
+
+\begin{illustration}\label{ill:rounds}
+Two banks have assets of 100 and equity of 4 (bank 1) and 5 (bank 2). Portfolio weights are $(0.6,0.4)$ and $(0.2,0.8)$, and the price impacts are $0.0004$ and $0.0002$ per unit sold. Asset 1 loses 5\%. First-round losses are \ToyLoneA{} and \ToyLoneB. The banks sell $24\times3=\ToySaleA$ and $19\times1=\ToySaleB$, that is, \ToySoldA{} of asset 1 and \ToySoldB{} of asset 2. Prices fall by \ToyFallA\% and \ToyFallB\%, and the second-round losses are \ToyLtwoA{} and \ToyLtwoB. The equity of bank 1 is now $\ToyEtwoA$, and bank 1 defaults. Bank 2 still has \ToyEtwoB. It has a claim of 10 on bank 1, and default costs reduce the recovery to 60\%. The loss of 4 leaves it with $\ToyEthreeB$, and it also defaults. The amplification factor is \ToyAmpTwo{} after the fire sales and \ToyAmp{} after the third round. Neither bank would have failed because of the scenario alone. By \eqref{eq:critical} with $\underline E_1=0$, bank 1 fails if the price impact is at least $1/\ToyLtwoA\approx\ToyCritical$ times the assumed value. The result is therefore sensitive to this assumption.
+\end{illustration}
+
+\begin{checkpoint}
+What changes if clearing precedes fire sales? Under rule \eqref{eq:reqsale}, a scenario leaves all banks slightly above their requirement. How large is the second round?
+\end{checkpoint}
+
+% =====================================================================
+\section{Severity, plausibility and reverse stress tests}\label{sec:ch3}
+The result of a stress test depends on the scenario. This chapter measures how severe and how plausible a scenario is, and then reverses the question.
+
+\subsection{Two properties of a scenario}
+Let the loss of a bank be linear in $K$ risk factors, which are measured as deviations from their means and signed so that positive values are adverse:
+\begin{equation}\label{eq:linear}
+  \text{Loss}(\bm s)=\bm w'\bm s .
+\end{equation}
+
+\begin{definition}[Severity and plausibility]\label{def:plaus}
+The severity of a scenario for a bank is the loss $\bm w'\bm s$. Its plausibility is measured by the Mahalanobis distance from the mean:
+\begin{equation}\label{eq:mahal}
+  \delta(\bm s)=\sqrt{\bm s'\bm\Sigma^{-1}\bm s} .
+\end{equation}
+A larger distance means a less plausible scenario.
+\end{definition}
+
+For one factor, $\delta$ is the number of standard deviations. For several factors, it takes their correlation into account. A combination of values that contradicts the usual relation between the factors has a large distance even if each value is moderate. Severity depends on the bank, because $\bm w$ describes its exposures. Plausibility does not.
+
+\subsection{The most plausible scenario that exhausts equity}
+\begin{definition}[Reverse stress test]\label{def:reverse}
+A reverse stress test searches for the most plausible scenario that causes a given outcome, here a loss equal to the equity $E$ of the bank.
+\end{definition}
+
+The problem is
+\begin{equation}\label{eq:problem}
+  \min_{\bm s}\ \bm s'\bm\Sigma^{-1}\bm s\quad\text{subject to}\quad\bm w'\bm s=E .
+\end{equation}
+With the Lagrangian $\bm s'\bm\Sigma^{-1}\bm s-2\eta(\bm w'\bm s-E)$, the first-order condition is $\bm\Sigma^{-1}\bm s=\eta\bm w$, so $\bm s=\eta\bm\Sigma\bm w$. The constraint gives $\eta\,\bm w'\bm\Sigma\bm w=E$. Hence
+\begin{equation}\label{eq:star}
+  \bm s^*=\frac E{\bm w'\bm\Sigma\bm w}\,\bm\Sigma\bm w .
+\end{equation}
+Inserting $\bm s^*$ in \eqref{eq:mahal}, with $\bm s^{*\prime}\bm\Sigma^{-1}\bm s^*=\eta^2\,\bm w'\bm\Sigma\bm w$, gives the distance
+\begin{equation}\label{eq:dist}
+  \delta^*=\frac E{\sqrt{\bm w'\bm\Sigma\bm w}} .
+\end{equation}
+
+\subsection{Interpretation}
+\begin{assumption}[Normal factors]\label{ass:normal}
+The risk factors are jointly normal with mean zero and covariance $\bm\Sigma$.
+\end{assumption}
+
+The loss is then normal with mean zero and variance $\bm w'\bm\Sigma\bm w$. The distance $\delta^*$ is the equity divided by the standard deviation of the loss, and the probability of a loss of at least $E$ is
+\begin{equation}\label{eq:prob}
+  \Pr\left(\bm w'\bm s\ge E\right)=\Phi(-\delta^*) .
+\end{equation}
+The solution also has a direct meaning. The covariance of the factors with the loss is $\bm\Sigma\bm w$, so the conditional expectation of the factors given a loss of $E$ is
+\begin{equation}\label{eq:condexp}
+  \mathbb E\left[\bm s\mid\bm w'\bm s=E\right]=\frac{\bm\Sigma\bm w}{\bm w'\bm\Sigma\bm w}\,E=\bm s^* .
+\end{equation}
+The most plausible scenario is the average scenario in which the bank just loses its equity. \citet{glasserman2015} develop a method for risk factors that are not normal. With heavy tails, the probability \eqref{eq:prob} understates the risk.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.66\linewidth]{figures/theory_reverse.pdf}
+\caption{Reverse stress test for two factors (Illustration~\ref{ill:reverse}). All points on an ellipse have the same distance. The scenario $\bm s^*$ is the point at which an ellipse touches the line of losses equal to equity.}\label{fig:reverse}
+\end{figure}
+
+\subsection{Distance and probability}
+The distance is often translated into a probability, and two different events must be distinguished. The first is a loss of at least $E$, a half-space of scenarios, with the probability \eqref{eq:prob}. The second is any scenario with a distance of at least $\delta$, in all directions. Under Assumption~\ref{ass:normal}, $\delta(\bm s)^2$ is the sum of $K$ squared independent standard normal variables, so
+\begin{equation}\label{eq:chi}
+  \Pr\left(\delta(\bm s)\ge\delta\right)=\Pr\left(\chi_K^2\ge\delta^2\right).
+\end{equation}
+This probability is always larger, and it grows with the number of factors $K$. For $\delta=\ToyDist$ and two factors it is \ToyRegion\%, against \ToyProb\% for the half-space. A statement such as ``a scenario that occurs once in 50 years'' is meaningless without the event to which it refers. Moreover, plausibility measured with $\bm\Sigma$ describes the past. A period without crises produces a small $\bm\Sigma$ and makes every severe scenario appear implausible.
+
+\subsection{Several banks}
+Each bank has its own $\bm s^*$, because portfolios differ. A supervisor who applies one scenario to all banks tests some of them more severely than others. Banks with exposures outside the scenario pass, although a different scenario of equal plausibility could exhaust their equity. A second consequence concerns incentives. If the same scenario is repeated every year, banks can reduce the exposures that it penalises and increase others. The system then becomes more similar, which strengthens the common exposures of week 4. Several scenarios, or a reverse stress test for each bank, reduce this problem.
+
+\begin{keyresult}[Key result 3: reverse stress test]
+If the loss is $\bm w'\bm s$ and the risk factors have the covariance matrix $\bm\Sigma$, the most plausible scenario that exhausts the equity $E$ and its distance are
+\begin{equation*}
+  \bm s^*=\frac{E}{\bm w'\bm\Sigma\bm w}\,\bm\Sigma\bm w,\qquad\delta^*=\frac E{\sqrt{\bm w'\bm\Sigma\bm w}} .
+\end{equation*}
+\end{keyresult}
+
+\paragraph{Reading the formula.}
+The scenario is proportional to $\bm\Sigma\bm w$ and not to $\bm w$. A factor to which the bank has no exposure can still move in $\bm s^*$ if it is correlated with an important one. The distance has the form of a buffer divided by a risk, as in the default probability of week 1. More equity increases the distance in proportion. More volatile factors, larger exposures and higher correlations between adverse factors reduce it.
+
+\begin{illustration}\label{ill:reverse}
+Let $\bm w=(60,40)$, with standard deviations of 4\% and 2\% and a correlation of 0.5, and $E=8$. Then $\bm\Sigma\bm w=(0.112,0.040)$ and $\bm w'\bm\Sigma\bm w=8.32$. The scenario is $\bm s^*=(\ToySone\%,\ToyStwo\%)$. The losses are \ToyLossOne{} from the first factor and \ToyLossTwo{} from the second, 8 in total. The distance is $8/\ToyVol=\ToyDist$, and the probability of a loss of at least 8 is \ToyProb\%. If only the first factor moved, it would have to reach \ToyAlone\%. The distance of this scenario is \ToyAloneDist, so it is far less plausible (\cref{fig:reverse}).
+\end{illustration}
+
+\begin{checkpoint}
+Why does the second factor move in $\bm s^*$, although the first is the main exposure? Two scenarios have the same severity for a bank. Which one is more informative for a supervisor?
+\end{checkpoint}
+
+% =====================================================================
+\section{Synthesis}\label{sec:ch4}
+This chapter contains no new result. It connects the mechanisms, measures and instruments of the course.
+
+\subsection{Mechanisms, measures and instruments}
+\Cref{tab:synthesis} has one row for each mechanism. Three observations follow. First, the parameters that measure severity are of the same kind: a loss or a claim is always related to a buffer. Leverage, interbank assets relative to equity, and withdrawals relative to cash are examples. Second, no measure covers all mechanisms. Market-based measures react quickly but do not identify a mechanism (weeks 7 and 8). Balance sheet measures identify a mechanism but depend on data that are published late or not at all. Third, instruments can support or weaken one another. A release of capital buffers reduces fire sales, whereas a liquidity requirement that cannot be used increases them.
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Mechanisms, measures and instruments of the course.}\label{tab:synthesis}
+\begin{tabular}{@{}p{0.17\linewidth}p{0.07\linewidth}p{0.23\linewidth}p{0.20\linewidth}p{0.23\linewidth}@{}}
+\toprule
+Mechanism & Week & Balance sheet measure & Market-based measure & Instrument \\
+\midrule
+Common shocks, externality & 1 & Leverage, share of common assets & Correlation, MES & Capital requirement, corrective charge \\\addlinespace
+Bank runs & 2, 3 & Withdrawable debt relative to cash & Funding spreads & Deposit insurance, LCR, lender of last resort \\\addlinespace
+Fire sales & 4 & Aggregate vulnerability, systemicness & Correlation in stress, SRISK & Leverage ratio, releasable buffers \\\addlinespace
+Interbank contagion & 5, 6 & Interbank assets relative to equity, DebtRank & $\Delta CoVaR$ (association only) & Exposure limits, systemic surcharge \\\addlinespace
+Credit cycle & 9 & Credit gap & Low volatility and spreads before a crisis & Countercyclical buffer \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Limits of stress tests}
+\citet{borio2014} examine macroeconomic stress tests before the financial crisis and conclude that they did not reveal the vulnerabilities of the system. Two reasons are relevant for this course. The models were estimated in calm periods, in which risk appears low. This is the same weakness as that of market-based measures. In addition, the tests did not include the reactions that turn a moderate shock into a crisis. \citeauthor{borio2014} regard stress tests as more useful for the management of a crisis than as an early warning. After a shock has occurred, a credible test can show which banks need capital, provided that a plan for the recapitalisation exists.
+
+A third limit follows from chapter 2. The parameters that govern reactions, such as the price impact and the revaluation of claims, can be observed only in a crisis. Estimates from normal times are available, but they describe markets in which sellers find buyers. A system-wide stress test therefore replaces an omission by an uncertain quantity. This is an improvement only if the uncertainty is reported. A single amplification factor without a range suggests a precision that the method does not have.
+
+\subsection{Principles for a design}
+A design brief for a stress test should answer five questions. Which decision will the result support? Which mechanism is tested, and which ones are excluded? Why is the scenario severe and plausible, and for which banks? Which parameters are not observed, and over which range are they varied? Which result would change the decision? The last question protects against tests that every bank passes by design. A result should be reported with its range and with the assumption to which it is most sensitive. This rule applied to the price impact in week 4, to the network in week 5 and to the revaluation of claims in week 6.
+
+\subsection{Application to the group project}
+The three routes of the group project correspond to three parts of \cref{tab:synthesis}. A ranking of institutions with market data (weeks 7 and 8) needs confidence intervals and a discussion of the difference between association and cause. An analysis of contagion or fire sales (weeks 4 to 6) needs a statement of which quantities are observed, which are reconstructed and which are assumed. A stress test (this week) needs a scenario whose severity and plausibility are measured, and a range for the parameters that are not observed. In all three cases, the five questions of the design brief provide the structure of the report.
+
+\begin{keyresult}[Key result 4: principles of synthesis]
+Systemic risk arises if a loss or a withdrawal exceeds a buffer and the reaction of one institution reduces the buffers of others. A measure should be chosen for the mechanism in question, and an instrument for the failure that it corrects.
+\end{keyresult}
+
+\begin{illustration}\label{ill:synthesis}
+A country has many small banks that hold the same government bonds, are funded by insured deposits and do not lend to one another. Runs and interbank contagion are unlikely, and the systemic surcharge is zero for each bank. The system is nevertheless exposed to a common shock and to fire sales. A stress test of single banks with a static balance sheet would show the direct loss on the bonds but not the effect of joint sales. The matrices of week 4 would show both. A leverage ratio addresses this risk, and an exposure limit that covers only interbank claims does not.
+\end{illustration}
+
+\begin{checkpoint}
+Which mechanism of the course is invisible both to market-based measures and to a stress test with a static balance sheet? Which additional data would make it visible?
+\end{checkpoint}
+
+\begin{summarybox}
+\begin{tabularx}{\linewidth}{@{}Xl@{}}
+Satellite model and credit loss & \eqref{eq:sat}, \eqref{eq:loss} \\
+Projected ratio and decomposition of its fall & \eqref{eq:ratio}, \eqref{eq:split} \\
+Income that keeps the bank above a requirement & \eqref{eq:breakeven} \\
+Sensitivity and standard error of the loss & \eqref{eq:sens}, \eqref{eq:seloss} \\
+Three rounds of a system-wide stress test & \eqref{eq:roundone}, \eqref{eq:roundtwo}, \eqref{eq:roundthree} \\
+Revaluation without default and amplification factor & \eqref{eq:reval}, \eqref{eq:amp} \\
+Sales of a bank below its requirement, critical price impact & \eqref{eq:reqsale}, \eqref{eq:critical} \\
+Severity and plausibility & \eqref{eq:linear}, \eqref{eq:mahal} \\
+Reverse stress test: scenario, distance, probability & \eqref{eq:star}, \eqref{eq:dist}, \eqref{eq:prob} \\
+\end{tabularx}
+\end{summarybox}
+
+% =====================================================================
+\section{Study case: second-round losses in the 2025 EU-wide stress test}\label{sec:case}
+
+\subsection{The question}
+A central bank wants to supplement a published bank-by-bank exercise with a system-wide calculation. It asks: how much larger would capital depletion be if banks also suffered fire-sale and interbank losses?
+
+\subsection{Data}
+Sheet \sheet{Case} of \texttt{week10\_data.xlsx} contains the published results of the 2025 EU-wide stress test for \CaseAll{} banks \citep{ebastress}: CET1 capital, risk-weighted assets and requirements at the end of 2024 and in the adverse scenario from 2025 to 2027. The sovereign exposures and the interbank totals are those of 30 June 2025 \citep{ebatransparency}. They are available for \CaseN{} of the banks, which form the sample of the later rounds. All these data are real. The scenario is hypothetical. The price impact, the behaviour of banks, the bilateral network and the revaluation of claims are assumptions.
+
+\subsection{Method}
+\textbf{Step 1: first round.} We reproduce the aggregate result and apply \eqref{eq:split}.
+
+\textbf{Step 2: fire sales.} We compute \eqref{eq:roundtwo} with the first-round losses of the stress test. As in week 4, only bonds of ten governments have a price impact, of 10 basis points per EUR 10 billion sold. Three rules are compared: banks restore their leverage with proportional sales, only banks below their requirement with buffers sell \eqref{eq:reqsale}, or banks restore their leverage and sell bonds first.
+
+\textbf{Step 3: interbank losses.} We reconstruct the network with the maximum entropy method of week 5. We compute clearing \eqref{eq:roundthree} and the revaluation \eqref{eq:reval} for $\rho_c$ from 0 to 50\%. The baseline is 10\%.
+
+\textbf{Step 4: amplification.} We compute \eqref{eq:amp} for a grid of price impacts.
+
+\textbf{Step 5: reverse test.} We search for the smallest price impact at which a first bank falls below its minimum requirement.
+
+\subsection{Results}
+The CET1 ratio of the \CaseAll{} banks falls from \CaseStart\% to \CaseEnd\%, by \CaseDepletion{} basis points, as in the published report. Capital falls by EUR \CaseLossAll{} billion, which explains \CasePartCap{} points. Risk-weighted assets grow by \CaseRwaGrowth\%, which explains \CasePartRwa{} points, or \CaseShareRwa\% of the fall. \Cref{tab:years} shows that the fall of capital is concentrated in the first year (\CaseFirstYear\% of the total), whereas risk-weighted assets grow in every year. Single banks differ widely: the median depletion is \CaseDropMid{} points, and one bank in ten loses more than \CaseDropHigh{} points. No bank falls below its minimum requirement in the published results, and \CaseBelowBuffers{} banks of the sample end the scenario below their requirement with buffers.
+
+\begin{table}[H]
+\centering\small
+\caption{Adverse scenario of the 2025 EU-wide stress test, sum of \CaseAll{} banks at the end of each year (2024 restated).}\label{tab:years}
+\input{tables/case_years.tex}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.84\linewidth]{figures/case_waterfall.pdf}
+\caption{CET1 ratio of the \CaseN{} banks by round, baseline assumptions (leverage target, baseline price impact, $\rho_c=10\%$).}\label{fig:waterfall}
+\end{figure}
+
+\Cref{fig:waterfall} shows the baseline. Banks sell sovereign bonds worth EUR \CaseSold{} billion, the largest price fall is \CaseFall\%, and fire sales cost EUR \CaseFire{} billion. Revaluation costs EUR \CaseThird{} billion. Together, they lower the final ratio by \CaseFinalDrop{} basis points, and the amplification factor is \CaseAmp. Clearing causes no loss, because no bank has negative capital.
+
+\begin{table}[H]
+\centering\small
+\caption{Later losses at the baseline price impact, for three rules and four degrees of revaluation (\CaseN{} banks). $\rho_c=0$ corresponds to clearing.}\label{tab:rounds}
+\input{tables/case_rounds.tex}
+\end{table}
+
+\Cref{tab:rounds} varies the assumptions. The amplification factor lies between \CaseAmpMin{} and \CaseAmpMax. \Cref{fig:amplification} varies the price impact. Without revaluation, a first bank falls below its minimum if the impact is \CaseCritBonds{} times the baseline and banks sell bonds first. With proportional sales, the multiple is \CaseCritLev{} under the leverage target and \CaseCritReq{} under the requirement rule. With $\rho_c=10\%$, the three multiples are \CaseCritBondsRho, \CaseCritLevRho{} and \CaseCritReqRho.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.80\linewidth]{figures/case_amplification.pdf}
+\caption{Amplification factor as a function of the price impact, without revaluation (solid) and with $\rho_c=10\%$ (dashed). The dotted line marks the baseline price impact.}\label{fig:amplification}
+\end{figure}
+
+\begin{table}[H]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Banks with the largest later losses in the baseline calculation. The first two ratios are published. The later losses depend on the assumed network and are not estimates for these banks.}\label{tab:banks}
+\input{tables/case_banks.tex}
+\end{table}
+
+\subsection{Interpretation}
+\textbf{The result is a range, not a number.} Under the assumptions considered, later losses add between almost nothing and about as much as the scenario itself. The published depletion of \CaseDepletion{} basis points is known precisely, whereas the amplification is not. A report that gave only the baseline value of \CaseAmp{} would hide this difference in quality.
+
+\textbf{Revaluation matters more than fire sales.} In the baseline, revaluation causes a larger loss than sales, and with $\rho_c=50\%$ it causes EUR \CaseThirdHalf{} billion. The parameter has no agreed value. The ranking of the two channels also depends on what the calculation leaves out: only ten government bonds have a price impact, so fire sales of other assets are missing and the second round is a lower bound.
+
+\textbf{Behaviour is as important as market liquidity.} At the same price impact, fire-sale losses are EUR \CaseFireReq{} billion if only banks below their requirement sell, and EUR \CaseFireBonds{} billion if all banks restore their leverage and sell bonds first. Policy can influence this choice. A buffer that supervisors allow banks to use supports the first behaviour.
+
+\textbf{Later losses fall on other banks than first-round losses.} The rank correlation of both, relative to risk-weighted assets, is only \CaseRankLater. The five largest later losses are \CaseShareFive\% of the total. The banks in \cref{tab:banks} have large interbank claims relative to their capital, up to \CaseTopOneInter{} times, against a median of \CaseMedianInter. This is the ratio that week 5 identified as decisive. The names must be read with caution. Some of these banks are central institutions that lend mainly to the savings or cooperative banks of their own group. The reconstruction does not know this and assigns their claims to the banks of the sample.
+
+Further limits apply. The two sources have different reference dates. Bonds held at amortised cost do not lose value in regulatory capital when prices fall, so fire-sale losses are partly overstated. The scenario already contains a fall of bond prices, and later rounds may count a part of it again. Risk-weighted assets are held constant after the first round, although sales would reduce them. Finally, central banks would probably react to large sales of government bonds.
+
+\subsection{Questions for discussion}
+\begin{enumerate}
+  \item Should second-round losses enter bank-level requirements? Consider which bank causes a loss and which bank suffers it.
+  \item Which of the three rounds would you drop first if time were limited, and why?
+  \item Write the headline of a press release that reports the results of \cref{tab:rounds} correctly in one sentence.
+\end{enumerate}
+
+\bibliography{references}
+\end{document}

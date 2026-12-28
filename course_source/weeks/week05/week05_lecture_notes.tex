@@ -1,0 +1,423 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{coursestyle}
+\setcourse{[COURSE CODE]}{Systemic Risk}
+\setdocument{Week 5}{Lecture notes}
+\InputIfFileExists{numbers.tex}{}{}
+\InputIfFileExists{theory_numbers.tex}{}{}
+
+\title{\textbf{Week 5: Interbank networks and clearing payments}\\[4pt]\large Lecture notes}
+\author{Mathis Mourey\thanks{The Hague University of Applied Sciences (THUAS), The Hague, The Netherlands; Universit\'e Grenoble Alpes, Grenoble, France.}}
+\date{[ACADEMIC YEAR]}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{objectives}
+By the end of this week, you will be able to:
+\begin{enumerate}[label={W5.\arabic*},leftmargin=3.8em]
+  \item derive the clearing condition and the argument for existence and uniqueness of the clearing vector (Bloom: Analyse; serves CLO2);
+  \item compute clearing payments and default sequences with the fictitious default algorithm (Bloom: Apply; serves CLO3);
+  \item interpret results obtained from reconstructed bilateral exposures (Bloom: Analyse; serves CLO5).
+\end{enumerate}
+\end{objectives}
+
+\paragraph{Prerequisites.}
+Week 1 defined equity as the residual claim and contagion as a loss that a bank would not have suffered otherwise (week 1, eq.~(2.1) and definition 1.4). Week 4 introduced matrix notation, and showed contagion through asset prices. This week studies contagion through direct claims between banks.
+
+\paragraph{Notation.}
+\Cref{tab:notation} lists the symbols of the week. The recovery rates $\alpha$ and $\beta$ are used in this week only. A bar over a payment denotes the promised amount.
+
+\begin{table}[H]
+\centering\small
+\caption{Notation introduced in week 5.}\label{tab:notation}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Symbol & Meaning & Unit or domain \\
+\midrule
+$L_{ij}$ & Nominal liability of bank $i$ to bank $j$, with $L_{ii}=0$ & currency \\
+$L_{i0}$ & Liability of bank $i$ to creditors outside the network & currency \\
+$e_i$ & External assets of bank $i$ & currency, $e_i\ge0$ \\
+$\bar p_i$ & Total obligation of bank $i$ & currency \\
+$\Pi_{ij}$ & Relative liability $L_{ij}/\bar p_i$ & $[0,1]$ \\
+$p_i$ & Payment made by bank $i$ at clearing & $[0,\bar p_i]$ \\
+$E_i$ & Equity of bank $i$ if all obligations are paid & currency \\
+$V_i(\bm p)$ & Assets of bank $i$ at clearing & currency \\
+$\mathcal D_m$ & Set of defaulting banks after step $m$ & subset of banks \\
+$a_i,\ l_i$ & Total interbank assets and total interbank liabilities & currency \\
+$\alpha,\ \beta$ & Recovery rates on external and on interbank assets & $[0,1]$ \\
+$L^0_{ij}$ & Initial guess in the reconstruction of exposures & currency \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{Financial networks}\label{sec:ch1}
+This chapter represents the claims between banks as a matrix and separates the balance sheet of each bank into parts inside and outside the network.
+
+\begin{definition}[Financial network]\label{def:network}
+A financial network consists of $N$ banks, a matrix $\bm L$ of nominal liabilities, where $L_{ij}\ge0$ is the amount that bank $i$ owes to bank $j$, liabilities $L_{i0}$ to outside creditors, and external assets $e_i$.
+\end{definition}
+
+A network can be drawn as a graph. Each bank is a node, and each positive liability $L_{ij}$ is an arrow from the debtor $i$ to the creditor $j$. The arrow has the direction of the payment. External assets contain loans to firms and households, securities and cash. Outside creditors are depositors and bondholders.
+
+\begin{assumption}[One maturity, one seniority]\label{ass:single}
+All liabilities are due at the same date. All creditors of a bank, inside or outside the network, have the same seniority.
+\end{assumption}
+
+The assumption excludes collateral and priority for depositors. With such rules, interbank creditors would recover less or more than the formulas below indicate.
+
+\subsection{Obligations and relative liabilities}
+The total obligation of bank $i$ is the sum of what it owes to other banks and to outside creditors:
+\begin{equation}\label{eq:pbar}
+  \bar p_i=\sum_{j=1}^NL_{ij}+L_{i0} .
+\end{equation}
+The relative liability to bank $j$ is the share of the obligation that is due to $j$:
+\begin{equation}\label{eq:pi}
+  \Pi_{ij}=\frac{L_{ij}}{\bar p_i}\quad\text{if }\bar p_i>0,\qquad \Pi_{ij}=0\ \text{otherwise}.
+\end{equation}
+Row $i$ of $\bm\Pi$ sums to $1-L_{i0}/\bar p_i$. It is below one if the bank has outside creditors.
+
+\subsection{Equity if everyone pays}
+If all obligations are paid, bank $i$ receives $\sum_jL_{ji}$, the sum of column $i$ of $\bm L$. Its equity is
+\begin{equation}\label{eq:equity}
+  E_i=e_i+\sum_{j=1}^NL_{ji}-\bar p_i .
+\end{equation}
+This is the balance sheet identity of week 1, with assets divided into external and interbank assets. A bank with $E_i\ge0$ is solvent as long as its debtors pay. The interbank position of a bank has two sides. Its interbank assets $\sum_jL_{ji}$ measure what it can lose. Its interbank liabilities $\sum_jL_{ij}$ measure the losses that it can cause.
+
+\begin{keyresult}[Key result 1: the balance sheet in a network]
+The equity of a bank depends on the payments of other banks:
+\begin{equation*}
+  E_i=e_i+\sum_{j}\Pi_{ji}\bar p_j-\bar p_i .
+\end{equation*}
+\end{keyresult}
+
+\paragraph{Reading the formula.}
+The key result rewrites \eqref{eq:equity} with $L_{ji}=\Pi_{ji}\bar p_j$. The share $\Pi_{ji}$ describes the structure of the network, and $\bar p_j$ its scale. If bank $j$ pays less than $\bar p_j$, each creditor loses the same proportion of its claim, and $\Pi_{ji}$ gives the part of the shortfall that reaches bank $i$. A bank with large interbank assets and liabilities can have a small net position and still depend on the payments of others. Gross claims matter for contagion, because a claim on one bank does not offset a debt to another.
+
+\begin{illustration}\label{ill:net}
+\Cref{fig:network} shows three banks. Bank 1 owes 10 to bank 2, bank 2 owes 8 to bank 3, and bank 3 owes 6 to bank 1. Outside debts are $(5,4,6)$ and external assets are $\bm e=(4,5,9)$. Total obligations are $\bar{\bm p}=(15,12,12)$. By \eqref{eq:equity}, $E_1=4+6-15=-5$, $E_2=5+10-12=3$ and $E_3=9+8-12=5$. Bank 1 is insolvent even if everyone else pays. Banks 2 and 3 are solvent if everyone pays.
+\end{illustration}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\linewidth]{figures/theory_network.pdf}
+\caption{A network of three banks. Arrows point from debtors to creditors and show nominal liabilities.}\label{fig:network}
+\end{figure}
+
+\begin{checkpoint}
+Which rows of $\bm\Pi$ sum to less than one, and why? Can all banks of a network without external assets have positive equity?
+\end{checkpoint}
+
+% =====================================================================
+\section{The clearing vector}\label{sec:ch2}
+In \cref{fig:network}, bank 1 cannot pay in full. Its payment determines what bank 2 can pay, which determines what bank 3 can pay, which determines what bank 1 receives. This chapter solves the circular problem, following \citet{eisenberg2001}.
+
+\subsection{Three rules}
+\begin{definition}[Clearing rules]\label{def:rules}
+Limited liability: a bank never pays more than the value of its assets. Absolute priority: a bank pays its creditors in full before its shareholders receive anything. Proportionality: a bank that cannot pay in full pays every creditor in proportion to the nominal claim.
+\end{definition}
+
+Let $\bm p$ be a vector of payments. By proportionality, bank $j$ pays $\Pi_{ji}p_j$ to bank $i$. The assets of bank $i$ at clearing are
+\begin{equation}\label{eq:value}
+  V_i(\bm p)=e_i+\sum_{j=1}^N\Pi_{ji}\,p_j .
+\end{equation}
+Limited liability and absolute priority together determine the payment. If $V_i(\bm p)\ge\bar p_i$, the bank pays $\bar p_i$. Otherwise, it pays all it has.
+
+\begin{definition}[Clearing vector]\label{def:clearing}
+A clearing vector is a vector $\bm p$ that satisfies, for every bank,
+\begin{equation}\label{eq:en}
+  p_i=\min\left\{\bar p_i,\ e_i+\sum_{j=1}^N\Pi_{ji}\,p_j\right\},\qquad\text{or in matrix form}\quad\bm p=\min\left(\bar{\bm p},\ \bm e+\bm\Pi'\bm p\right).
+\end{equation}
+\end{definition}
+
+A clearing vector is a fixed point: the payments on the right-hand side produce the same payments on the left-hand side.
+
+\subsection{Existence}
+Let $F(\bm p)$ denote the right-hand side of \eqref{eq:en}. We verify two properties. First, $F$ maps the set of vectors between $\bm0$ and $\bar{\bm p}$ into itself, because $\bm e+\bm\Pi'\bm p\ge\bm0$ and the minimum does not exceed $\bar{\bm p}$. Second, $F$ is monotone: if $\bm p\le\bm q$ in every element, then $\bm\Pi'\bm p\le\bm\Pi'\bm q$, because $\bm\Pi$ has no negative element, and therefore $F(\bm p)\le F(\bm q)$. If others pay more, no bank pays less. The theorem of \citet{tarski1955} states that a monotone function on such a set has a fixed point, and that there is a greatest one, $\bm p^+$, and a least one, $\bm p^-$.
+
+\subsection{Conservation of value}
+At a clearing vector, the equity that remains in bank $i$ is $V_i(\bm p)-p_i\ge0$. We add the equity of all banks:
+\begin{align}
+  \sum_i\left[V_i(\bm p)-p_i\right]&=\sum_ie_i+\sum_j p_j\sum_i\Pi_{ji}-\sum_ip_i\notag\\
+  &=\sum_ie_i-\sum_jp_j\Pi_{j0},\qquad \Pi_{j0}=\frac{L_{j0}}{\bar p_j}.\label{eq:conserve}
+\end{align}
+The first line exchanges the order of summation. The second line uses that the shares $\Pi_{ji}$ of all banks sum to $1-\Pi_{j0}$. Rearranging,
+\begin{equation}\label{eq:conserve2}
+  \underbrace{\sum_i\left[V_i(\bm p)-p_i\right]}_{\text{to shareholders}}+\underbrace{\sum_j\Pi_{j0}\,p_j}_{\text{to outside creditors}}=\underbrace{\sum_ie_i}_{\text{external assets}} .
+\end{equation}
+Clearing distributes the external assets of the system between shareholders and outside creditors. It neither creates nor destroys value.
+
+\subsection{Uniqueness}
+\begin{assumption}[Outside debt]\label{ass:outside}
+Every bank has some outside debt: $L_{i0}>0$.
+\end{assumption}
+
+The assumption holds for every bank that takes deposits. We compare the greatest and the least clearing vector. If payments are higher, the equity of each bank, $\max\{V_i(\bm p)-\bar p_i,0\}$, is at least as high, because $V_i$ is monotone. The payments to outside creditors are also at least as high. By \eqref{eq:conserve2}, however, the sum of both is the same for $\bm p^+$ and $\bm p^-$. Terms that are individually at least as high and have the same sum must be equal. Hence $\Pi_{j0}p_j^+=\Pi_{j0}p_j^-$ for every $j$, and since $\Pi_{j0}>0$, $\bm p^+=\bm p^-$. The clearing vector is unique. \citet{eisenberg2001} prove uniqueness under a weaker condition.
+
+\begin{keyresult}[Key result 2: existence, uniqueness and conservation]
+The equation $\bm p=\min(\bar{\bm p},\bm e+\bm\Pi'\bm p)$ always has a solution. If every bank has outside debt, the solution is unique. At the solution, external assets equal the equity of all banks plus the payments to outside creditors.
+\end{keyresult}
+
+\paragraph{Reading the formula.}
+The minimum in \eqref{eq:en} contains the two states of a bank. The first term applies to solvent banks and the second to defaulting banks. A solvent bank stops the transmission of losses, because its own payment remains $\bar p_i$ and its equity absorbs the shortfall. A defaulting bank transmits losses in excess of its equity. If $\bm\Pi=\bm0$, the payment of each bank depends only on its own assets and the condition is that of week 1. The conservation property has a consequence for the measurement of systemic risk: in this model, contagion moves losses from shareholders and creditors of one bank to those of another, and the total loss is the initial fall in external assets. Amplification requires a further mechanism, which chapter 4 adds.
+
+\begin{illustration}\label{ill:clear}
+In the network of \cref{fig:network}, bank 3 pays 12 if it is solvent, so bank 1 has $4+6=10$ and pays $p_1=10$ instead of 15. Bank 2 receives $\tfrac{10}{15}\times10=6.67$ and has 11.67, less than its obligation of 12. It pays $p_2=\ToyPTwo$. Bank 3 receives $\tfrac8{12}\times\ToyPTwo=7.78$ and has 16.78, enough to pay 12, which confirms the initial guess. The clearing vector is $(\ToyPOne,\ToyPTwo,\ToyPThree)$. Outside creditors receive \ToyOOne, \ToyOTwo{} and \ToyOThree, in total \ToyOut. Bank 3 keeps equity of \ToyEqThree. The sum is \ToyTotal, equal to total external assets. Bank 2 was solvent if everyone paid, and it defaults because of bank 1.
+\end{illustration}
+
+\begin{checkpoint}
+Does clearing create losses or only distribute them? Why does a solvent bank stop contagion?
+\end{checkpoint}
+
+% =====================================================================
+\section{The fictitious default algorithm}\label{sec:ch3}
+Chapter 2 shows that the clearing vector exists but does not say how to find it. This chapter gives an algorithm that also identifies the order of defaults, and then a bound on contagion.
+
+\subsection{The algorithm}
+The algorithm starts from the assumption that everyone pays and corrects it step by step.
+
+\textbf{Step 0.} Set $\bm p=\bar{\bm p}$ and $\mathcal D_0=\emptyset$.
+
+\textbf{Step $m$.} Compute $V_i(\bm p)$ for all banks. Let $\mathcal D_m$ be the set of banks with $V_i(\bm p)<\bar p_i$. If $\mathcal D_m=\mathcal D_{m-1}$, stop. Otherwise, compute new payments: banks outside $\mathcal D_m$ pay in full, and banks inside pay all their assets,
+\begin{equation}\label{eq:fda}
+  p_i=\begin{cases}\bar p_i & i\notin\mathcal D_m,\\[2pt] e_i+\sum_j\Pi_{ji}\,p_j & i\in\mathcal D_m.\end{cases}
+\end{equation}
+Then continue with step $m+1$.
+
+The payments of defaulting banks can depend on one another, so \eqref{eq:fda} is a system of linear equations. Let the index $\mathcal D$ select defaulting banks and $\mathcal S$ the others. The system and its solution are
+\begin{equation}\label{eq:linear}
+  \bm p_{\mathcal D}=\bm e_{\mathcal D}+\bm\Pi_{\mathcal{SD}}'\bar{\bm p}_{\mathcal S}+\bm\Pi_{\mathcal{DD}}'\bm p_{\mathcal D}\ \Rightarrow\ \bm p_{\mathcal D}=\left(\bm I-\bm\Pi_{\mathcal{DD}}'\right)^{-1}\left(\bm e_{\mathcal D}+\bm\Pi_{\mathcal{SD}}'\bar{\bm p}_{\mathcal S}\right).
+\end{equation}
+The inverse exists because the rows of $\bm\Pi$ sum to less than one when every bank has outside debt.
+
+\subsection{Why it ends}
+Payments can only fall from one step to the next. In step 1 they fall from $\bar{\bm p}$. Lower payments reduce the assets of other banks, so a bank that defaulted in one step also defaults in the next, and the set $\mathcal D_m$ can only grow. With $N$ banks, it can grow at most $N$ times. When it no longer changes, the payments satisfy \eqref{eq:en}.
+
+\subsection{Fundamental and contagious default}
+\begin{definition}[Fundamental and contagious default]\label{def:types}
+A default is fundamental if the bank cannot pay its obligations even when all other banks pay in full. It is contagious if the bank could pay in that case and defaults at clearing.
+\end{definition}
+
+Banks in $\mathcal D_1$ are fundamental defaults, since step 1 assumes that everyone pays. Banks added later are contagious defaults. The definition implements the counterfactual of week 1: it compares the actual outcome with a world in which the other banks are sound. In week 1, returns alone did not permit this comparison. Here, the network of claims provides it.
+
+\subsection{A bound on contagion}
+The loss of bank $i$ on its interbank claims is $\sum_j(L_{ji}-\Pi_{ji}p_j)$. A bank with $E_i\ge0$ defaults by contagion if this loss exceeds its equity:
+\begin{equation}\label{eq:contagion}
+  \sum_{j}\Pi_{ji}\left(\bar p_j-p_j\right)>E_i .
+\end{equation}
+Since payments cannot be negative, the loss is at most the total of the claims, $a_i=\sum_jL_{ji}$. A necessary condition for contagious default is therefore
+\begin{equation}\label{eq:bound}
+  a_i>E_i .
+\end{equation}
+The condition uses only the balance sheet of the bank. It holds for any network with the same totals and for any recovery rate. \citet{glassermanyoung2015} derive bounds of the same kind for the probability of contagion.
+
+\subsection{Losses along a chain}
+The network also weakens losses as they travel. Suppose that bank 1 suffers a loss $x_1$ on its external assets, that it owes to bank 2, which owes to bank 3, and so on, and that there are no other interbank claims. Bank 1 absorbs $E_1$ with its equity. Its payment falls short by $(x_1-E_1)^+$, and bank 2 bears the share $\Pi_{12}$ of the shortfall. The same reasoning applies at each step:
+\begin{equation}\label{eq:chain}
+  x_{k+1}=\Pi_{k,k+1}\,(x_k-E_k)^+ .
+\end{equation}
+Two forces reduce the loss. Equity absorbs a fixed amount at each bank, and outside creditors absorb the share $1-\Pi_{k,k+1}$ of what remains. If interbank liabilities are one tenth of all obligations, at most 10\% of the shortfall reaches the next bank. For example, let each bank have equity of 5 and $\Pi=0.1$. A loss of 105 in bank 1 leaves a shortfall of 100, and bank 2 loses 10. Its shortfall is 5, and bank 3 loses 0.5, which its equity absorbs. The chain ends after two defaults, although the initial loss is 21 times the equity of a bank. Long chains of default require banks that are highly dependent on interbank funding, or a second mechanism such as bankruptcy costs or fire sales.
+
+\subsection{Compression of circular claims}
+The bound \eqref{eq:bound} depends on gross claims. Claims that form a cycle can be reduced without changing any net position.
+
+\begin{definition}[Compression]\label{def:compression}
+Compression subtracts the same amount $x$ from every liability of a cycle $i_1\to i_2\to\dots\to i_1$, with $x$ at most equal to the smallest liability of the cycle.
+\end{definition}
+
+Each bank of the cycle has one claim and one debt in it. Both fall by $x$, so by \eqref{eq:equity} its equity is unchanged, whereas its interbank assets $a_i$ fall by $x$. In \cref{fig:network}, the cycle $1\to2\to3\to1$ permits $x=6$. The remaining liabilities are $L_{12}=4$ and $L_{23}=2$. Bank 1 now has assets of 4 against obligations of 9 and pays \ToyCOne. Bank 2 has $5+\tfrac49\times4=6.78$ against obligations of 6 and survives with equity of \ToyCEqTwo. Compression has prevented the contagious default.
+
+The gain has a counterpart. By conservation of value, the total received by shareholders and outside creditors is still 18. The outside creditors of bank 1 now receive \ToyCOutOne{} instead of \ToyOOne, because bank 1 used its claim on bank 3 to cancel a debt to another bank. Compression reduces contagion between banks and shifts part of the loss to the outside creditors of the bank that fails.
+
+\begin{keyresult}[Key result 3: sequence and bound]
+The fictitious default algorithm finds the clearing vector in at most $N$ steps. Defaults in step 1 are fundamental, and later ones are contagious. A bank can default by contagion only if its interbank assets exceed its equity, $a_i>E_i$.
+\end{keyresult}
+
+\paragraph{Reading the formula.}
+The bound separates banks into two groups without any knowledge of bilateral claims. If $a_i\le E_i$, the bank survives the failure of all its bank debtors at zero recovery, and it stops contagion. If $a_i>E_i$, the outcome depends on which debtors fail and on how much they pay. The bound is a property of one bank, and it can be loose. A bank with $a_i=2E_i$ and claims spread over many debtors loses little if one of them fails. The concentration of claims decides how close the actual loss comes to the bound, and chapter 4 shows that this concentration is usually unknown.
+
+\begin{illustration}\label{ill:fda}
+In \cref{fig:network}, step 1 finds assets of $(10,15,17)$ against obligations of $(15,12,12)$, so $\mathcal D_1=\{1\}$, a fundamental default. The new payment is $p_1=10$. Step 2 finds assets of $(10,\,11.67,\,17)$, so $\mathcal D_2=\{1,2\}$, and bank 2 is a contagious default. With $p_2=11.67$, bank 3 has 16.78. In step 3 the set does not change and the algorithm stops. The bound agrees: $a_2=10>E_2=3$. For bank 3, $a_3=8>E_3=5$, so its default was possible, but its actual loss is only $8-7.78=0.22$.
+\end{illustration}
+
+\begin{checkpoint}
+How does the algorithm separate fundamental defaults from contagious ones? A bank has interbank assets of 4\% of total assets and a capital ratio of 6\%. What can you conclude without seeing the network?
+\end{checkpoint}
+
+% =====================================================================
+\section{Bankruptcy costs and unknown exposures}\label{sec:ch4}
+Chapters 2 and 3 assumed that default is free of cost and that the matrix $\bm L$ is known. This chapter relaxes both assumptions.
+
+\subsection{Bankruptcy costs}
+A default interrupts business relations, forces sales and creates legal costs. \citet{rogers2013} represent these costs with two recovery rates.
+
+\begin{assumption}[Recovery rates]\label{ass:recovery}
+A defaulting bank realises a share $\alpha\le1$ of its external assets and a share $\beta\le1$ of the payments it receives from other banks.
+\end{assumption}
+
+The clearing condition becomes
+\begin{equation}\label{eq:rv}
+  p_i=\begin{cases}\bar p_i & \text{if }\ e_i+\sum_j\Pi_{ji}\,p_j\ge\bar p_i,\\[2pt] \alpha e_i+\beta\sum_j\Pi_{ji}\,p_j & \text{otherwise.}\end{cases}
+\end{equation}
+For $\alpha=\beta=1$ this is \eqref{eq:en}. With a rate below one, two properties change.
+
+First, value is destroyed. Repeating the steps that led to \eqref{eq:conserve2}, each defaulting bank loses $(1-\alpha)e_i+(1-\beta)\sum_j\Pi_{ji}p_j$, and the sum received by shareholders and outside creditors falls short of external assets by
+\begin{equation}\label{eq:lost}
+  \sum_{i\in\mathcal D}\left[(1-\alpha)\,e_i+(1-\beta)\sum_j\Pi_{ji}\,p_j\right].
+\end{equation}
+Each additional default adds a term. Contagion now amplifies the initial loss.
+
+Second, several clearing vectors can exist. The payment of a bank jumps down at the point of default, by the bankruptcy cost. Two banks can then be solvent if each expects the other to pay, and default if each expects the other to default. The logic is that of week 2. The fictitious default algorithm, started from full payment, finds the greatest clearing vector, which is the best outcome for all parties.
+
+\begin{illustration}\label{ill:rv}
+With $\alpha=\beta=0.8$, the network of \cref{fig:network} clears at $(\ToyQOne,\ToyQTwo,\ToyQThree)$. The value destroyed is \ToyLost, or \ToyLostPct\% of external assets. \Cref{fig:recovery} shows this loss for other recovery rates. For an example with two solutions, let two banks owe 10 to each other and 5 to outside creditors, with $e_i=6$ and $\alpha=\beta=0.8$. If both pay in full, each has $6+10=16\ge15$, so $\bm p=(\ToyHigh,\ToyHigh)$ is a clearing vector. If both default, $p=0.8\times6+0.8\times\tfrac{10}{15}p$ gives $p=\ToyLow$. Each bank then has $6+6.86=12.86<15$, so this is also a clearing vector.
+\end{illustration}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.68\linewidth]{figures/theory_recovery.pdf}
+\caption{Value destroyed in the network of \cref{fig:network} for equal recovery rates $\alpha=\beta$. At the dashed line, the default of bank 3 adds its own bankruptcy cost and the loss jumps.}\label{fig:recovery}
+\end{figure}
+
+\subsection{Unknown bilateral exposures}
+Banks publish their total interbank assets $a_j$ and liabilities $l_i$. The matrix $\bm L$ is normally known only to supervisors, and often only in part. The totals impose
+\begin{equation}\label{eq:margins}
+  \sum_jL_{ij}=l_i,\qquad\sum_iL_{ij}=a_j,\qquad L_{ii}=0 .
+\end{equation}
+These are $2N$ equations for $N(N-1)$ unknown exposures. For $N=20$, there are 40 equations and 380 unknowns, so many matrices satisfy them.
+
+\begin{definition}[Maximum entropy reconstruction]\label{def:entropy}
+The maximum entropy reconstruction is the matrix that satisfies \eqref{eq:margins} and is closest to an initial guess $L^0_{ij}=l_ia_j$ for $i\ne j$, $L^0_{ii}=0$:
+\begin{equation}\label{eq:entropy}
+  \min_{\bm L\ge\bm0}\ \sum_{i\ne j}L_{ij}\ln\frac{L_{ij}}{L^0_{ij}}\qquad\text{subject to \eqref{eq:margins}}.
+\end{equation}
+\end{definition}
+
+\citet{upperworms2004} introduced the method for the German interbank market. To see its form, we attach multipliers $\mu_i$ to the row totals and $\nu_j$ to the column totals. The derivative of the Lagrangian with respect to $L_{ij}$ is $\ln(L_{ij}/L^0_{ij})+1-\mu_i-\nu_j$. Setting it equal to zero gives
+\begin{equation}\label{eq:product}
+  L_{ij}=L^0_{ij}\,x_i\,y_j,\qquad x_i=e^{\mu_i-1},\quad y_j=e^{\nu_j} .
+\end{equation}
+The solution multiplies each row and each column of the initial guess by a constant. Iterative proportional fitting finds the constants: scale every row to its total, then every column to its total, and repeat until both sets of totals hold.
+
+\Cref{tab:fitting} shows the first rounds for a system of three banks. The totals of the columns hold almost exactly after ten rounds.
+
+\begin{table}[H]
+\centering\small
+\caption{Iterative proportional fitting for interbank liabilities $(10,20,30)$ and interbank assets $(25,20,15)$. Each line gives the exposures after the rows have been scaled. The last column is the largest difference between a column sum and its total.}\label{tab:fitting}
+\input{tables/theory_fitting.tex}
+\end{table}
+
+Equation \eqref{eq:product} also reveals the weakness of the method. Since $L^0_{ij}>0$ for all $i\ne j$, every bank lends to every other bank. Claims are spread as evenly as the totals permit. Real interbank markets have far fewer links. A second method allocates the totals to as few links as possible. \citet{anand2015} develop this idea with a network of minimum density. In their stress tests, maximum entropy underestimates contagion and minimum density overestimates it, so the two methods together give a range for the unknown true value.
+
+\begin{keyresult}[Key result 4: costs and reconstruction]
+With recovery rates below one, each default destroys value and several clearing vectors can exist. The totals $a_j$ and $l_i$ do not determine the network. The maximum entropy solution $L_{ij}=L^0_{ij}x_iy_j$ links all banks and spreads claims as evenly as the totals permit.
+\end{keyresult}
+
+\paragraph{Reading the formula.}
+The two parts of the chapter interact. By \eqref{eq:contagion}, a contagious default requires a loss larger than equity. If claims are spread over all banks, the failure of one debtor causes a small loss to each creditor, which its equity absorbs. If the same claims are concentrated on one debtor, its failure causes a large loss to one creditor. Dense reconstruction therefore tends to understate the contagion that follows a single failure. The direction can reverse for a large shock: when many banks fail together, dispersed claims expose every bank to all of them. \citet{mistrulli2011} uses the actual exposures between Italian banks as a benchmark. Maximum entropy usually underestimates contagion, but it can also overestimate it, depending on the structure of the network, recovery rates and capital. Week 6 studies this double effect of density.
+
+\begin{illustration}\label{ill:entropy}
+Three banks have interbank liabilities $(10,20,30)$ and interbank assets $(25,20,15)$. The maximum entropy network and a second network with the same totals are
+\begin{equation*}
+  \bm L^{A}=\begin{pmatrix}0&\ToyXOneTwo&\ToyXOneThree\\\ToyXTwoOne&0&\ToyXTwoThree\\\ToyXThreeOne&\ToyXThreeTwo&0\end{pmatrix},\qquad
+  \bm L^{B}=\begin{pmatrix}0&0&10\\15&0&5\\10&20&0\end{pmatrix}.
+\end{equation*}
+If bank 3 pays nothing, bank 2 loses 15 in network A and 20 in network B. With equity of 18, bank 2 survives in A and defaults in B. The published totals do not distinguish the two cases.
+\end{illustration}
+
+\begin{checkpoint}
+Why does maximum entropy tend to hide the concentration of exposures? In \cref{fig:recovery}, why does the loss jump at one recovery rate instead of increasing smoothly?
+\end{checkpoint}
+
+\begin{summarybox}
+\begin{tabularx}{\linewidth}{@{}Xl@{}}
+Obligations and relative liabilities & \eqref{eq:pbar}, \eqref{eq:pi} \\
+Equity if everyone pays & \eqref{eq:equity} \\
+Clearing vector & \eqref{eq:en} \\
+Conservation of value & \eqref{eq:conserve2} \\
+Fictitious default algorithm & \eqref{eq:fda}, \eqref{eq:linear} \\
+Condition for contagious default and bound & \eqref{eq:contagion}, \eqref{eq:bound} \\
+Losses along a chain & \eqref{eq:chain} \\
+Clearing with bankruptcy costs and value destroyed & \eqref{eq:rv}, \eqref{eq:lost} \\
+Totals of the network and maximum entropy & \eqref{eq:margins}, \eqref{eq:entropy}, \eqref{eq:product} \\
+\end{tabularx}
+\end{summarybox}
+
+% =====================================================================
+\section{Study case: contagion among large European banks}\label{sec:case}
+
+\subsection{The question}
+A supervisor without access to bilateral data asks how far public information supports an analysis of contagion. The question is: how many banks would default if one large European bank failed, given what is publicly known about interbank positions? Chapters 2 and 3 supply the clearing mechanism, and chapter 4 supplies two ways to complete the missing data.
+
+\subsection{Data}
+The totals of each bank are real. The bilateral exposures are \emph{reconstructed} and are not observations. Sheet \sheet{Case} of \texttt{week05\_data.xlsx} contains the 20 largest banks of the EU-wide transparency exercise of 2025, at 30 June 2025 \citep{ebatransparency}. For each bank, it gives Tier 1 capital, total assets, loans to credit institutions ($a_i$) and deposits from credit institutions ($l_i$). The 20 banks owe EUR \CaseLiab{} billion to credit institutions and lend EUR \CaseLoans{} billion to them, against Tier 1 capital of EUR \CaseTier{} billion. The notebook \texttt{week05\_case\_study.ipynb} contains all computations.
+
+\subsection{Method}
+\textbf{Step 1: a closed system.} We add a node, Rest, for all other institutions. It owes EUR \CaseRestOwes{} billion, the sum over the other entries of the EBA file, and lends EUR \CaseRestLends{} billion, which balances the system. It never defaults.
+
+\textbf{Step 2: two reconstructions.} The dense network solves \eqref{eq:entropy}. For the sparse network, we visit pairs of banks in random order and assign to each the largest exposure that the remaining totals allow. We draw 1,000 sparse networks. All networks have the same totals.
+
+\textbf{Step 3: failures.} Each bank fails in turn, for a reason outside the model. Total assets minus $a_i$ are external assets, and total assets minus Tier 1 capital are obligations. Defaulting banks pay according to \eqref{eq:rv} with $\alpha=\beta$ between 0 and 80\%.
+
+\textbf{Step 4: weaker capital.} We repeat the exercise with Tier 1 capital reduced by half, as after a severe common shock.
+
+\subsection{Results}
+The dense network has \CaseLinksDense{} links between the 20 banks, and a sparse network has \CaseLinksSparse{} on average. \Cref{fig:networks} compares the dense network with one sparse network.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/case_networks.pdf}
+\caption{Reconstructed exposures between the 20 banks, in percent of the Tier 1 capital of the lender. Both networks have the same totals. Values above 100\% have the colour of 100\%.}\label{fig:networks}
+\end{figure}
+
+\Cref{tab:results,fig:contagion} report the outcome. In the dense network, no failure causes another default, at any recovery rate and even with half of the capital. The largest loss is \CaseWorst\% of capital (\CaseWorstLender, after the failure of \CaseWorstBorrower{} at zero recovery). In the sparse networks, \CaseSparseForty\% of failures cause at least one further default at a recovery rate of 40\%, and \CaseSparseZero\% at zero recovery. With half of the capital, the share at 40\% rises to \CaseHalfForty\%.
+
+\begin{table}[H]
+\centering\small
+\caption{Contagious defaults after the failure of one of 20 banks. ``Share'' is the percentage of failures that cause at least one further default, ``Mean'' and ``Max.'' refer to the number of contagious defaults per failure, and ``Networks'' is the percentage of sparse networks in which at least one of the 20 failures causes contagion.}\label{tab:results}
+\input{tables/case_results.tex}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/case_contagion.pdf}
+\caption{Percentage of failures that cause at least one further default, by recovery rate, reconstruction and capital. Both lines for the dense network lie at zero.}\label{fig:contagion}
+\end{figure}
+
+\Cref{tab:banks} shows which banks cause contagion and which suffer it in the sparse networks. The five banks that cause it most often do not suffer it, because their claims on banks are smaller than their capital or close to it.
+
+\begin{table}[H]
+\centering\small
+\caption{Sparse networks, recovery rate of 40\%, Tier 1 capital as reported. The five banks whose failure most often causes contagion, followed by the banks that default by contagion in more than 0.05\% of cases. ``Deposits'' are deposits from credit institutions in EUR billion. ``Causes'' is the percentage of networks in which the failure of the bank causes a further default. ``Suffers'' is the percentage of failures of other banks that lead to the default of the bank.}\label{tab:banks}
+\input{tables/case_banks.tex}
+\end{table}
+
+Any weighted average of a dense and a sparse network also satisfies the totals. \Cref{fig:mix} uses this property to vary the concentration of claims in steps of ten percentage points, at a recovery rate of 40\%. With capital as reported, contagion first appears when the sparse network has a weight of \CaseMixFull\%. With half of the capital, it appears at \CaseMixHalf\%.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{figures/case_mix.pdf}
+\caption{Percentage of failures that cause at least one further default when the dense and the sparse networks are mixed, recovery rate of 40\%, average over 200 sparse networks. All networks have the same totals.}\label{fig:mix}
+\end{figure}
+
+\subsection{Interpretation}
+\textbf{The answer depends on information that is not public.} The two reconstructions use the same data and give opposite answers: no contagion, or contagion in \CaseNetForty\% of the networks at a recovery rate of 40\%. A supervisor who used only maximum entropy would report that the system is safe. Neither network is the true one. The dense network spreads claims too evenly, and the sparse one concentrates them more than large exposure limits would permit in practice. \Cref{fig:mix} shows how much concentration matters between these extremes, and that the effect starts earlier when capital is low.
+
+\textbf{The bound holds in every network.} By \eqref{eq:bound}, only banks with interbank assets above their capital can default by contagion. There are \CaseOverHundred{} such banks: \CaseOverNames. The largest number of contagious defaults over all networks and recovery rates is \CaseMaxZero, equal to the bound. With half of the capital, \CaseOverHalf{} banks meet the condition, and the simulated maximum is \CaseHalfMaxZero. The public totals do not reveal how many banks would default, but they do reveal which banks could.
+
+\textbf{Causing and suffering contagion are different properties.} \CaseTopBank{} and \CaseSecondBank{} cause contagion most often, because they have large interbank liabilities. \CaseHitOne{} and \CaseHitTwo{} suffer it most often, because their loans to banks exceed four times their capital. Week 4 found the same difference between systemicness and vulnerability.
+
+\textbf{Capital matters more than the first failure.} Halving the capital more than doubles the share of failures with contagion at a recovery rate of 40\%. A common shock that weakens all banks, such as the fire sale of week 4, therefore makes a contagious default more likely. Contagion through claims and common exposure should not be studied separately.
+
+Several limits apply. Central institutions of cooperative or savings bank groups, such as DZ Bank and LBBW, lend to banks of their own sector, which benefit from mutual support. Their claims are less risky than the model assumes. Part of interbank lending is secured by collateral. Depositors may have priority over other creditors, which would reduce the recovery of banks. The model also excludes runs, although creditors would not wait for the settlement of claims.
+
+\subsection{Questions for discussion}
+\begin{enumerate}
+  \item What does a result of zero contagious defaults in the dense network permit us to conclude, and what not?
+  \item Which channels from weeks 2 to 4 are missing? In which order would they occur after the failure of a large bank?
+  \item A regulator can require banks to report bilateral exposures, limit single exposures or increase capital. Which measure would change the results of \cref{tab:results} most, and why?
+\end{enumerate}
+
+\bibliography{references}
+\end{document}
