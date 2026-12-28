@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 10: Stress testing and synthesis | Systemic Risk</title>
+<meta name="description" content="Week 10 of Systemic Risk: Scenario, second-round losses and reverse stress tests, with the 2025 EU-wide stress test.">
+<meta property="og:title" content="Week 10: Stress testing and synthesis | Systemic Risk">
+<meta property="og:description" content="Week 10 of Systemic Risk: Scenario, second-round losses and reverse stress tests, with the 2025 EU-wide stress test.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="../index.html">Systemic Risk</a>
+    <nav aria-label="Main"><a href="../index.html#schedule">Schedule</a><a href="../syllabus.html">Syllabus</a><a href="../index.html#materials">Materials</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Course</a> <span aria-hidden="true">/</span> <a href="../index.html#schedule">Regulation and stress testing</a> <span aria-hidden="true">/</span> <span>Week 10</span></nav>
+  <header class="week-header">
+    <span class="big-num" aria-hidden="true">10</span>
+    <div>
+      <h1><span class="visually-hidden">Week 10: </span>Stress testing and synthesis</h1>
+      <p class="week-lede">Scenario, second-round losses and reverse stress tests, with the 2025 EU-wide stress test.</p>
+    </div>
+  </header>
+  <div class="week-layout">
+    <article class="week-main prose">
+      <h2>Learning objectives</h2>
+      <p>By the end of the week you should be able to:</p>
+      <ol class="objectives"><li>compute capital depletion under a scenario, with second-round losses</li><li>evaluate the severity and plausibility of scenarios with a reverse stress test</li><li>design a stress test and defend its assumptions</li></ol>
+      <h2>Key ideas</h2>
+      <div class="idea"><h3>Capital depletion</h3><p>With a static balance sheet, the fall of the CET1 ratio is the sum of the loss of capital, <span class="math inline">(CET1_0-CET1_T)/RWA_T</span>, and the effect of risk-weighted assets, <span class="math inline">c_0(RWA_T-RWA_0)/RWA_T</span>.</p></div><div class="idea"><h3>A system-wide stress test</h3><p>Three rounds add the losses of the scenario, of fire sales and of the interbank market: <span class="math display">\bm E^{(3)}=\bm E^{(0)}-\underbrace{\bm A\bm W\bm s}_{\text{scenario}}-\underbrace{\bm A\bm W\bm\Psi\bm W&#39;\bm B\bm A\bm W\bm s}_{\text{fire sales}}-\underbrace{\bm\Pi&#39;(\bar{\bm p}-\bm p)}_{\text{interbank}} .</span></p></div><div class="idea"><h3>Reverse stress test</h3><p>If the loss is <span class="math inline">\bm w&#39;\bm s</span> and the risk factors have the covariance matrix <span class="math inline">\bm\Sigma</span>, the most plausible scenario that exhausts the equity <span class="math inline">E</span> and its distance are <span class="math display">\bm s^*=\frac{E}{\bm w&#39;\bm\Sigma\bm w}\,\bm\Sigma\bm w,\qquad\delta^*=\frac E{\sqrt{\bm w&#39;\bm\Sigma\bm w}} .</span></p></div><div class="idea"><h3>Principles of synthesis</h3><p>Systemic risk arises if a loss or a withdrawal exceeds a buffer and the reaction of one institution reduces the buffers of others. A measure should be chosen for the mechanism in question, and an instrument for the failure that it corrects.</p></div>
+      <h2>Topics in the lecture notes</h2>
+      <ol class="topics"><li>Anatomy of a stress test</li><li>Second-round effects</li><li>Severity, plausibility and reverse stress tests</li><li>Synthesis</li><li>Study case: second-round losses in the 2025 EU-wide stress test</li></ol>
+      <h2>Study case: second-round losses in the 2025 EU-wide stress test</h2>
+      <p>A central bank wants to supplement a published bank-by-bank exercise with a system-wide calculation. It asks: how much larger would capital depletion be if banks also suffered fire-sale and interbank losses?</p>
+      <h2>Core readings</h2>
+      <ul class="refs"><li>Borio, Claudio, Mathias Drehmann, and Kostas Tsatsaronis. 2014. <span>“<span class="nocase">Stress-testing macro stress testing: Does it live up to expectations?</span>”</span> <em>Journal of Financial Stability</em> 12: 3–15. <a href="https://doi.org/10.1016/j.jfs.2013.06.001">https://doi.org/10.1016/j.jfs.2013.06.001</a>.</li><li>European Banking Authority. 2025. <span>“<span class="nocase">2025 EU-wide stress test: Results</span>.”</span> European Banking Authority. <a href="https://www.eba.europa.eu/publications-and-media/publications/2025-eu-wide-stress-test-results">https://www.eba.europa.eu/publications-and-media/publications/2025-eu-wide-stress-test-results</a>.</li><li>Glasserman, Paul, Chulmin Kang, and Wanmo Kang. 2015. <span>“<span class="nocase">Stress scenario selection by empirical likelihood</span>.”</span> <em>Quantitative Finance</em> 15 (1): 25–41. <a href="https://doi.org/10.1080/14697688.2014.926019">https://doi.org/10.1080/14697688.2014.926019</a>.</li><li>Upper, Christian. 2011. <span>“<span class="nocase">Simulation methods to assess the danger of contagion in interbank markets</span>.”</span> <em>Journal of Financial Stability</em> 7 (3): 111–25. <a href="https://doi.org/10.1016/j.jfs.2010.12.001">https://doi.org/10.1016/j.jfs.2010.12.001</a>.</li></ul>
+      <h2>Discussion questions</h2>
+      <ol>
+<li><p>Should second-round losses enter bank-level requirements? Consider which bank causes a loss and which bank suffers it.</p></li>
+<li><p>Which of the three rounds would you drop first if time were limited, and why?</p></li>
+<li><p>Write the headline of a press release that reports the results of Table 5 of the lecture notes correctly in one sentence.</p></li>
+</ol>
+    </article>
+    <aside class="week-side" aria-label="Materials for week 10">
+      <div class="side-block">
+        <h2>Materials</h2>
+        <ul class="mats"><li class="mat mat-pdf"><a href="../materials/week10/week10_lecture_notes.pdf">Lecture notes</a><span class="meta">PDF, 15 pages</span></li><li class="mat mat-pdf"><a href="../materials/week10/week10_problem_set.pdf">Problem set</a><span class="meta">PDF, 3 pages</span></li><li class="mat mat-pdf"><a href="../materials/week10/week10_solutions.pdf">Solution set</a><span class="meta">PDF, 6 pages</span></li><li class="mat mat-xlsx"><a href="../materials/week10/week10_data.xlsx">Data workbook</a><span class="meta">Excel, 32 kB</span></li></ul>
+      </div>
+      <div class="side-block">
+        <h2>Study-case notebook</h2>
+        <ul class="mats"><li class="mat mat-view"><a href="../notebooks/week10.html">View the notebook</a><span class="meta">Rendered with outputs</span></li><li class="mat mat-ipynb"><a href="../materials/week10/week10_case_study.ipynb">Download notebook</a><span class="meta">Jupyter, 127 kB</span></li><li class="mat mat-colab" data-colab="docs/materials/week10/week10_case_study.ipynb" hidden><a href="#">Open in Google Colab</a><span class="meta">Runs in the browser</span></li></ul>
+      </div>
+      <div class="side-block quiet">
+        <h2>Sources</h2>
+        <ul class="mats"><li class="mat mat-tex"><a href="../materials/week10/week10_lecture_notes.tex">Notes source</a><span class="meta">LaTeX</span></li><li class="mat mat-tex"><a href="../materials/week10/week10_problem_set.tex">Problem set source</a><span class="meta">LaTeX</span></li><li class="mat mat-tex"><a href="../materials/week10/week10_solutions.tex">Solution set source</a><span class="meta">LaTeX</span></li></ul>
+      </div>
+      <div class="side-block quiet shape">
+        <svg class="glyph large" viewBox="0 0 44 28" width="88" height="56" role="img" aria-label="Buffer"><title>Buffer</title><path class="g-axis" d="M2 26.5 H42"/><rect class="g-node" x="4" y="15" width="9" height="11"/><rect class="g-buffer" x="4" y="11" width="9" height="3"/><rect class="g-node" x="17" y="13" width="9" height="13"/><rect class="g-buffer" x="17" y="6" width="9" height="6"/><rect class="g-node" x="30" y="14" width="9" height="12"/><rect class="g-buffer" x="30" y="2" width="9" height="11"/></svg>
+        <p>Tool of the week: a capital buffer, which absorbs losses before creditors do.</p>
+      </div>
+    </aside>
+  </div>
+  <nav class="pagers" aria-label="Week navigation"><a class="pager prev" href="week09.html"><span>Previous</span>Week 9: Macroprudential regulation</a><span></span></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p><strong>Systemic Risk: Mechanisms, Measurement and Regulation</strong><br>Mathis Mourey. Ten weeks of lecture notes, problem sets, solution sets, workbooks and Python notebooks.</p>
+    <p>Simulated data are labelled as simulated in every document. The sheet README of each workbook names the source of the real data, whose rights remain with their owners.</p>
+  </div>
+</footer>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>
+window.KATEX_MACROS = {"\\E":"\\mathbb{E}","\\Var":"\\operatorname{Var}","\\Cov":"\\operatorname{Cov}","\\med":"\\operatorname{med}","\\argmin":"\\operatorname*{arg\\,min}","\\1":"\\mathbf{1}","\\bm":"\\boldsymbol{#1}"};
+</script>
+<script defer src="../assets/site.js"></script>
+</body>
+</html>

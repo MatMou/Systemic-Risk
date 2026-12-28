@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syllabus | Systemic Risk</title>
+<meta name="description" content="A ten-week master&#x27;s course on systemic risk: mechanisms, measurement and regulation.">
+<meta property="og:title" content="Syllabus | Systemic Risk">
+<meta property="og:description" content="A ten-week master&#x27;s course on systemic risk: mechanisms, measurement and regulation.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="index.html">Systemic Risk</a>
+    <nav aria-label="Main"><a href="index.html#schedule">Schedule</a><a href="syllabus.html" aria-current="page">Syllabus</a><a href="index.html#materials">Materials</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Course</a> <span aria-hidden="true">/</span> <span>Syllabus</span></nav>
+  <header class="week-header syllabus-header">
+    <div>
+      <h1>Syllabus</h1>
+      <p class="week-lede">Course description, objectives, weekly schedule, readings and assessment. <a href="materials/00_course_syllabus.pdf">Download the PDF</a> (6 pages).</p>
+    </div>
+  </header>
+  <article class="prose syllabus"><div class="table-scroll"><table>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Level</td>
+<td style="text-align: left;">Master</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Credits and workload</td>
+<td style="text-align: left;">5 ECTS (proposed); 10 weeks; one session of 3 hours per week</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Prerequisites</td>
+<td style="text-align: left;">Statistics, introductory econometrics, banking or corporate finance, basic Python</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Software</td>
+<td style="text-align: left;">Microsoft Excel; Python 3.12 or later</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Assessment</td>
+<td style="text-align: left;">Written examination 60%, group project 40% (proposed)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Instructor</td>
+<td style="text-align: left;">Mathis Mourey</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="course-description">Course description</h2>
+<p>Why can the failure of one bank, or a fall in one asset price, impair a whole financial system? The course answers this question in four steps. It first studies the mechanisms: runs on short-term debt, fire sales, and contagion through interbank claims. It then measures systemic risk from market prices with CoVaR, marginal expected shortfall and SRISK. It continues with the regulation that addresses each mechanism, and ends with stress tests, which combine all previous elements.</p>
+<p>Each week pairs one model with one study case. The cases include Northern Rock in 2007, Silicon Valley Bank in 2023, sovereign exposures of European banks and the 2025 EU-wide stress test. The course uses the tools of a first course in econometrics and banking, and prepares for a thesis in banking, financial stability or risk management.</p>
+<h2 id="prerequisites">Prerequisites</h2>
+<p>You need the following skills on the first day: solve a constrained maximisation problem with a Lagrangian; multiply matrices and solve a linear system; work with the normal distribution function, its inverse and conditional expectations; estimate and interpret a linear regression; read a bank balance sheet; load a table and draw a chart in Python with pandas and matplotlib. Knowledge of GARCH models or graph theory is not required.</p>
+<h2 id="course-learning-objectives">Course learning objectives</h2>
+<p>By the end of the course, you will be able to:</p>
+<ol class="clo">
+<li><p>explain systemic risk, the mechanisms that create it, and the externality that justifies regulation.</p></li>
+<li><p>derive the conditions under which runs, fire sales and network contagion occur.</p></li>
+<li><p>compute the propagation of losses through balance sheets, asset markets and interbank networks.</p></li>
+<li><p>estimate market-based measures of systemic risk (CoVaR, MES, SRISK) from data.</p></li>
+<li><p>interpret and compare measures of systemic risk, with their assumptions and data limits.</p></li>
+<li><p>evaluate macroprudential instruments with models and evidence.</p></li>
+<li><p>design a simulation study or stress test and defend its assumptions.</p></li>
+</ol>
+<h2 id="weekly-schedule">Weekly schedule</h2>
+<p>Each week has one problem set (PS), numbered as the week.</p>
+<div class="table-scroll"><table style="width:88%;">
+<colgroup>
+<col style="width: 5%" />
+<col style="width: 23%" />
+<col style="width: 33%" />
+<col style="width: 5%" />
+<col style="width: 22%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Week</th>
+<th style="text-align: left;">Topic</th>
+<th style="text-align: left;">Main concepts</th>
+<th style="text-align: left;">PS</th>
+<th style="text-align: left;">Study case</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">Foundations: leverage, common shocks and externalities</td>
+<td style="text-align: left;">Definition of systemic risk; leverage; one-factor default model; externality</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">Joint losses of financial industries</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">Liquidity transformation and bank runs</td>
+<td style="text-align: left;">Optimal deposit contract; multiple equilibria; suspension; deposit insurance</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">Northern Rock, 2007</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">Solvency, information and the lender of last resort</td>
+<td style="text-align: left;">Global game; illiquid but solvent bank; critical fundamental; lender of last resort</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">Silicon Valley Bank, March 2023</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">Fire sales and liquidity spirals</td>
+<td style="text-align: left;">Leverage targeting; price impact; spiral multiplier; aggregate vulnerability</td>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">Common sovereign exposures of European banks</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">Interbank networks and clearing payments</td>
+<td style="text-align: left;">Liability matrix; clearing vector; fictitious default algorithm; bankruptcy costs</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">Contagion among large European banks</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">Network structure and the limits of diversification</td>
+<td style="text-align: left;">Ring and complete networks; cascade condition; robust yet fragile systems; DebtRank</td>
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">Robust yet fragile banking systems</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">7</td>
+<td style="text-align: left;">Tail risk and CoVaR</td>
+<td style="text-align: left;">VaR; expected shortfall; quantile regression; CoVaR and its change</td>
+<td style="text-align: left;">7</td>
+<td style="text-align: left;">Which financial industry matters most for the market tail?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">8</td>
+<td style="text-align: left;">Expected capital shortfall: MES and SRISK</td>
+<td style="text-align: left;">Marginal expected shortfall; dynamic volatility and correlation; SRISK; rankings</td>
+<td style="text-align: left;">8</td>
+<td style="text-align: left;">Capital shortfalls before and during 2008</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">9</td>
+<td style="text-align: left;">Macroprudential regulation</td>
+<td style="text-align: left;">Risk-weighted capital; systemic surcharge; countercyclical buffer; liquidity ratios</td>
+<td style="text-align: left;">9</td>
+<td style="text-align: left;">The credit gap as a policy guide</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">10</td>
+<td style="text-align: left;">Stress testing and synthesis</td>
+<td style="text-align: left;">Scenario; capital depletion; second-round effects; reverse stress test</td>
+<td style="text-align: left;">10</td>
+<td style="text-align: left;">Adding second-round losses to the 2025 EU-wide stress test</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="course-materials">Course materials</h2>
+<p>Each week comes with lecture notes, a problem set with its Excel data, a solution set released after the session on the problem set, and a Jupyter notebook that carries out the study case of the last chapter of the notes. The core textbook is <span class="citation" data-cites="freixas2015">Freixas, Laeven, and Peydró (2015)</span>. The monograph of <span class="citation" data-cites="hurd2016">Hurd (2016)</span> supplements weeks 5 and 6. The surveys of <span class="citation" data-cites="benoit2017">Benoit et al. (2017)</span> and <span class="citation" data-cites="glasserman2016">Glasserman and Young (2016)</span> cover the literature on measurement and on networks.</p>
+<div class="table-scroll"><table style="width:94%;">
+<colgroup>
+<col style="width: 8%" />
+<col style="width: 86%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Week</th>
+<th style="text-align: left;">Readings</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1</td>
+<td style="text-align: left;"><span class="citation" data-cites="freixas2015">Freixas, Laeven, and Peydró (2015)</span>, introductory chapters; <span class="citation" data-cites="benoit2017">Benoit et al. (2017)</span>; <span class="citation" data-cites="brunnermeier2013">Brunnermeier and Oehmke (2013)</span>; <span class="citation" data-cites="haldane2011">Haldane and May (2011)</span> as further reading.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2</td>
+<td style="text-align: left;"><span class="citation" data-cites="diamond1983">Diamond and Dybvig (1983)</span>; <span class="citation" data-cites="shin2009">Shin (2009)</span>; <span class="citation" data-cites="freixas2015">Freixas, Laeven, and Peydró (2015)</span>, material on liquidity and crises.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3</td>
+<td style="text-align: left;"><span class="citation" data-cites="rochet2004">Rochet and Vives (2004)</span>; <span class="citation" data-cites="goldstein2005">Goldstein and Pauzner (2005)</span>; <span class="citation" data-cites="jiang2024">Jiang et al. (2024)</span>; <span class="citation" data-cites="fed2023svb">Board of Governors of the Federal Reserve System (2023)</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4</td>
+<td style="text-align: left;"><span class="citation" data-cites="greenwood2015">Greenwood, Landier, and Thesmar (2015)</span>; <span class="citation" data-cites="adrianshin2010">Adrian and Shin (2010)</span>; <span class="citation" data-cites="brunnermeier2009">Brunnermeier and Pedersen (2009)</span>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5</td>
+<td style="text-align: left;"><span class="citation" data-cites="eisenberg2001">Eisenberg and Noe (2001)</span>; <span class="citation" data-cites="rogers2013">Rogers and Veraart (2013)</span>; <span class="citation" data-cites="upper2011">Upper (2011)</span>; <span class="citation" data-cites="hurd2016">Hurd (2016)</span>, material on static cascade models.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6</td>
+<td style="text-align: left;"><span class="citation" data-cites="allen2000">Allen and Gale (2000)</span>; <span class="citation" data-cites="acemoglu2015">Acemoglu, Ozdaglar, and Tahbaz-Salehi (2015)</span>; <span class="citation" data-cites="gai2010">Gai and Kapadia (2010)</span>; <span class="citation" data-cites="glasserman2016">Glasserman and Young (2016)</span> as a survey.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">7</td>
+<td style="text-align: left;"><span class="citation" data-cites="adrian2016">Adrian and Brunnermeier (2016)</span>; <span class="citation" data-cites="koenker1978">Koenker and Bassett (1978)</span>; <span class="citation" data-cites="danielsson2016">Danielsson et al. (2016)</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">8</td>
+<td style="text-align: left;"><span class="citation" data-cites="acharya2017">Acharya et al. (2017)</span>; <span class="citation" data-cites="brownlees2017">Brownlees and Engle (2017)</span>; <span class="citation" data-cites="benoit2017">Benoit et al. (2017)</span>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">9</td>
+<td style="text-align: left;"><span class="citation" data-cites="hanson2011">Hanson, Kashyap, and Stein (2011)</span>; <span class="citation" data-cites="bcbs187">Basel Committee on Banking Supervision (2010)</span>; <span class="citation" data-cites="bcbsrbc40">Basel Committee on Banking Supervision (2019)</span>; <span class="citation" data-cites="hamilton2018">Hamilton (2018)</span>; <span class="citation" data-cites="freixas2015">Freixas, Laeven, and Peydró (2015)</span>, material on macroprudential policy.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">10</td>
+<td style="text-align: left;"><span class="citation" data-cites="borio2014">Borio, Drehmann, and Tsatsaronis (2014)</span>; <span class="citation" data-cites="ebastress">European Banking Authority (2025)</span>; <span class="citation" data-cites="glasserman2015">Glasserman, Kang, and Kang (2015)</span>; <span class="citation" data-cites="upper2011">Upper (2011)</span>.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="software">Software</h2>
+<p>Problem sets use Microsoft Excel with matrix functions and the Solver add-in. Notebooks use Python 3.12 or later with <code>numpy</code>, <code>pandas</code>, <code>scipy</code>, <code>statsmodels</code>, <code>matplotlib</code>, <code>networkx</code> and <code>openpyxl</code>. Each notebook reads its data from the workbook of the week and runs from top to bottom. Only the notebook of week 7 needs an internet connection, because it downloads two copyrighted series from FRED.</p>
+<h2 id="assessment">Assessment</h2>
+<div class="table-scroll"><table style="width:44%;">
+<colgroup>
+<col style="width: 20%" />
+<col />
+<col />
+<col style="width: 24%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Component</th>
+<th style="text-align: left;">Weight</th>
+<th style="text-align: left;">Timing</th>
+<th style="text-align: left;">Objectives assessed</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Group project (3 to 4 students)</td>
+<td style="text-align: left;">40%</td>
+<td style="text-align: left;">Topic in week 5, report and notebook in week 10</td>
+<td style="text-align: left;">CLO3, CLO4, CLO5, CLO7</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Written examination (3 hours)</td>
+<td style="text-align: left;">60%</td>
+<td style="text-align: left;">After week 10</td>
+<td style="text-align: left;">CLO1 to CLO6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Problem sets</td>
+<td style="text-align: left;">Formative</td>
+<td style="text-align: left;">Weekly</td>
+<td style="text-align: left;">All</td>
+</tr>
+</tbody>
+</table></div>
+<p>The group project asks students to answer one empirical or simulation question on systemic risk with public data. Three routes are open: a market-based ranking of institutions (weeks 7 and 8), a contagion or fire-sale analysis (weeks 4 to 6), or a stress test (week 10). Each group submits a report of at most 12 pages and an executable notebook. The examination has three parts: part A on concepts, part B on derivations and hand computation, part C on the interpretation of supplied results.</p></article>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p><strong>Systemic Risk: Mechanisms, Measurement and Regulation</strong><br>Mathis Mourey. Ten weeks of lecture notes, problem sets, solution sets, workbooks and Python notebooks.</p>
+    <p>Simulated data are labelled as simulated in every document. The sheet README of each workbook names the source of the real data, whose rights remain with their owners.</p>
+  </div>
+</footer>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>
+window.KATEX_MACROS = {"\\E":"\\mathbb{E}","\\Var":"\\operatorname{Var}","\\Cov":"\\operatorname{Cov}","\\med":"\\operatorname{med}","\\argmin":"\\operatorname*{arg\\,min}","\\1":"\\mathbf{1}","\\bm":"\\boldsymbol{#1}"};
+</script>
+<script defer src="assets/site.js"></script>
+</body>
+</html>

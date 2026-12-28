@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 7: Tail risk and CoVaR | Systemic Risk</title>
+<meta name="description" content="Week 7 of Systemic Risk: Value at risk, quantile regression and the tail of the market when one industry is in distress.">
+<meta property="og:title" content="Week 7: Tail risk and CoVaR | Systemic Risk">
+<meta property="og:description" content="Week 7 of Systemic Risk: Value at risk, quantile regression and the tail of the market when one industry is in distress.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="../index.html">Systemic Risk</a>
+    <nav aria-label="Main"><a href="../index.html#schedule">Schedule</a><a href="../syllabus.html">Syllabus</a><a href="../index.html#materials">Materials</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Course</a> <span aria-hidden="true">/</span> <a href="../index.html#schedule">Measurement with market prices</a> <span aria-hidden="true">/</span> <span>Week 7</span></nav>
+  <header class="week-header">
+    <span class="big-num" aria-hidden="true">7</span>
+    <div>
+      <h1><span class="visually-hidden">Week 7: </span>Tail risk and CoVaR</h1>
+      <p class="week-lede">Value at risk, quantile regression and the tail of the market when one industry is in distress.</p>
+    </div>
+  </header>
+  <div class="week-layout">
+    <article class="week-main prose">
+      <h2>Learning objectives</h2>
+      <p>By the end of the week you should be able to:</p>
+      <ol class="objectives"><li>compute VaR and expected shortfall and backtest VaR</li><li>estimate CoVaR by quantile regression, unconditional and conditional on state variables</li><li>interpret CoVaR as a measure of association and not of cause</li></ol>
+      <h2>Key ideas</h2>
+      <div class="idea"><h3>Measures of individual tail risk</h3><p>VaR is minus the <span class="math inline">q</span>-quantile of the return, and expected shortfall is the average of VaR over all tail probabilities up to <span class="math inline">q</span>. For a normal distribution with mean zero, <span class="math display">VaR^q=z_q\,\sigma,\qquad ES^q=\frac{\phi(z_q)}q\,\sigma .</span> A VaR model is rejected if the share of exceptions differs too much from <span class="math inline">q</span> according to (1.8) of the lecture notes.</p></div><div class="idea"><h3>Quantile regression</h3><p>The <span class="math inline">q</span>-quantile minimises the expected check loss. The linear quantile regression <span class="math display">(\hat a_q,\hat b_q)=\argmin_{a,b}\sum_t\chi_q(r_{m,t}-a-b\,r_{i,t})</span> estimates the conditional quantile <span class="math inline">Q_q(r_m\mid r_i)=a_q+b_qr_i</span>.</p></div><div class="idea"><h3>Change in CoVaR</h3><p>With a linear conditional quantile, <span class="math inline">\Delta CoVaR_i=b_q\left(\med(r_i)+VaR_i^q\right)</span>. For jointly normal returns, <span class="math display">\Delta CoVaR_i=z_q\,\rho_{im}\,\sigma_m .</span></p></div><div class="idea"><h3>What <span class="math inline">\Delta CoVaR</span> does not show</h3><p><span class="math inline">\Delta CoVaR</span> is a function of the joint distribution of two returns. It is positive if the institution affects the system, if a common factor affects both, or if the institution is part of the system. In the last case, <span class="math display">\Delta CoVaR_i=z_q\left[w_i\sigma_i+(1-w_i)\rho_{iR}\,\sigma_R\right]</span> for normal returns.</p></div>
+      <h2>Topics in the lecture notes</h2>
+      <ol class="topics"><li>Value at risk and expected shortfall</li><li>Quantile regression</li><li>CoVaR</li><li>Time variation and limits</li><li>Study case: which financial industry matters most for the market tail?</li></ol>
+      <h2>Study case: which financial industry matters most for the market tail?</h2>
+      <p>A securities regulator considers whether insurers and trading firms deserve the same attention as banks. It asks: which of the four US financial industries has the largest association with the lower tail of the market, and is the ranking stable over time?</p>
+      <h2>Core readings</h2>
+      <ul class="refs"><li>Adrian, Tobias, and Markus K. Brunnermeier. 2016. <span>“<span>CoVaR</span>.”</span> <em>American Economic Review</em> 106 (7): 1705–41. <a href="https://doi.org/10.1257/aer.20120555">https://doi.org/10.1257/aer.20120555</a>.</li><li>Koenker, Roger, and Gilbert Bassett. 1978. <span>“<span>Regression Quantiles</span>.”</span> <em>Econometrica</em> 46 (1): 33. <a href="https://doi.org/10.2307/1913643">https://doi.org/10.2307/1913643</a>.</li><li>Danielsson, Jon, Kevin R. James, Marcela Valenzuela, and Ilknur Zer. 2016. <span>“<span class="nocase">Model risk of risk models</span>.”</span> <em>Journal of Financial Stability</em> 23: 79–91. <a href="https://doi.org/10.1016/j.jfs.2016.02.002">https://doi.org/10.1016/j.jfs.2016.02.002</a>.</li></ul>
+      <h2>Discussion questions</h2>
+      <ol>
+<li><p>How could the mechanical link between industry and market be removed? Which data would you need?</p></li>
+<li><p>Would daily data change the answer? Consider the number of tail observations and the horizon that matters to a regulator.</p></li>
+<li><p>The regulator plans to publish a yearly ranking of the four industries by <span class="math inline">\Delta CoVaR</span>. Which information should accompany it?</p></li>
+</ol>
+    </article>
+    <aside class="week-side" aria-label="Materials for week 7">
+      <div class="side-block">
+        <h2>Materials</h2>
+        <ul class="mats"><li class="mat mat-pdf"><a href="../materials/week07/week07_lecture_notes.pdf">Lecture notes</a><span class="meta">PDF, 15 pages</span></li><li class="mat mat-pdf"><a href="../materials/week07/week07_problem_set.pdf">Problem set</a><span class="meta">PDF, 3 pages</span></li><li class="mat mat-pdf"><a href="../materials/week07/week07_solutions.pdf">Solution set</a><span class="meta">PDF, 5 pages</span></li><li class="mat mat-xlsx"><a href="../materials/week07/week07_data.xlsx">Data workbook</a><span class="meta">Excel, 89 kB</span></li></ul>
+      </div>
+      <div class="side-block">
+        <h2>Study-case notebook</h2>
+        <ul class="mats"><li class="mat mat-view"><a href="../notebooks/week07.html">View the notebook</a><span class="meta">Rendered with outputs</span></li><li class="mat mat-ipynb"><a href="../materials/week07/week07_case_study.ipynb">Download notebook</a><span class="meta">Jupyter, 200 kB</span></li><li class="mat mat-colab" data-colab="docs/materials/week07/week07_case_study.ipynb" hidden><a href="#">Open in Google Colab</a><span class="meta">Runs in the browser</span></li></ul>
+      </div>
+      <div class="side-block quiet">
+        <h2>Sources</h2>
+        <ul class="mats"><li class="mat mat-tex"><a href="../materials/week07/week07_lecture_notes.tex">Notes source</a><span class="meta">LaTeX</span></li><li class="mat mat-tex"><a href="../materials/week07/week07_problem_set.tex">Problem set source</a><span class="meta">LaTeX</span></li><li class="mat mat-tex"><a href="../materials/week07/week07_solutions.tex">Solution set source</a><span class="meta">LaTeX</span></li></ul>
+      </div>
+      <div class="side-block quiet shape">
+        <svg class="glyph large" viewBox="0 0 44 28" width="88" height="56" role="img" aria-label="Tail measure"><title>Tail measure</title><path class="g-loss" d="M2 25 L2 24.5 L3 24.3 L4 24.1 L5 23.7 L6 23.3 L7 22.8 L8 22.2 L9 21.4 L10 20.5 L11 19.4 L12 18.2 L13 16.8 L14 15.4 L15 13.8 L16 12.3 L16 25 Z"/><path class="g-axis" d="M2 25.5 H42"/><path class="g-main" d="M2 24.5 L3 24.3 L4 24.1 L5 23.7 L6 23.3 L7 22.8 L8 22.2 L9 21.4 L10 20.5 L11 19.4 L12 18.2 L13 16.8 L14 15.4 L15 13.8 L16 12.3 L17 10.7 L18 9.1 L19 7.7 L20 6.5 L21 5.4 L22 4.6 L23 4.2 L24 4.0 L25 4.2 L26 4.6 L27 5.4 L28 6.5 L29 7.7 L30 9.1 L31 10.7 L32 12.3 L33 13.8 L34 15.4 L35 16.8 L36 18.2 L37 19.4 L38 20.5 L39 21.4 L40 22.2 L41 22.8 L42 23.3"/></svg>
+        <p>Tool of the week: a tail measure, estimated on the worst outcomes of a distribution.</p>
+      </div>
+    </aside>
+  </div>
+  <nav class="pagers" aria-label="Week navigation"><a class="pager prev" href="week06.html"><span>Previous</span>Week 6: Network structure and the limits of diversification</a><a class="pager next" href="week08.html"><span>Next</span>Week 8: Expected capital shortfall: MES and SRISK</a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p><strong>Systemic Risk: Mechanisms, Measurement and Regulation</strong><br>Mathis Mourey. Ten weeks of lecture notes, problem sets, solution sets, workbooks and Python notebooks.</p>
+    <p>Simulated data are labelled as simulated in every document. The sheet README of each workbook names the source of the real data, whose rights remain with their owners.</p>
+  </div>
+</footer>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>
+window.KATEX_MACROS = {"\\E":"\\mathbb{E}","\\Var":"\\operatorname{Var}","\\Cov":"\\operatorname{Cov}","\\med":"\\operatorname{med}","\\argmin":"\\operatorname*{arg\\,min}","\\1":"\\mathbf{1}","\\bm":"\\boldsymbol{#1}"};
+</script>
+<script defer src="../assets/site.js"></script>
+</body>
+</html>

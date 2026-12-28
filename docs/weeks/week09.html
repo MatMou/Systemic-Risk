@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 9: Macroprudential regulation | Systemic Risk</title>
+<meta name="description" content="Week 9 of Systemic Risk: Which instrument corrects which failure: risk weights, systemic surcharges and the credit gap.">
+<meta property="og:title" content="Week 9: Macroprudential regulation | Systemic Risk">
+<meta property="og:description" content="Week 9 of Systemic Risk: Which instrument corrects which failure: risk weights, systemic surcharges and the credit gap.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="../index.html">Systemic Risk</a>
+    <nav aria-label="Main"><a href="../index.html#schedule">Schedule</a><a href="../syllabus.html">Syllabus</a><a href="../index.html#materials">Materials</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Course</a> <span aria-hidden="true">/</span> <a href="../index.html#schedule">Regulation and stress testing</a> <span aria-hidden="true">/</span> <span>Week 9</span></nav>
+  <header class="week-header">
+    <span class="big-num" aria-hidden="true">9</span>
+    <div>
+      <h1><span class="visually-hidden">Week 9: </span>Macroprudential regulation</h1>
+      <p class="week-lede">Which instrument corrects which failure: risk weights, systemic surcharges and the credit gap.</p>
+    </div>
+  </header>
+  <div class="week-layout">
+    <article class="week-main prose">
+      <h2>Learning objectives</h2>
+      <p>By the end of the week you should be able to:</p>
+      <ol class="objectives"><li>explain which market failure each macroprudential instrument addresses</li><li>derive a systemic capital surcharge from the principle of equal expected impact</li><li>evaluate the credit-to-GDP gap as a guide for the countercyclical buffer</li></ol>
+      <h2>Key ideas</h2>
+      <div class="idea"><h3>Macroprudential correction</h3><p>A charge <span class="math inline">\tau^*=H^x</span> per unit of default probability, or a requirement <span class="math inline">k\ge k^s</span>, implements the socially optimal capital ratio. A bank with a capital deficit <span class="math inline">\Delta E</span> that sells assets to restore the ratio sells <span class="math inline">\Delta E/k^*</span>.</p></div><div class="idea"><h3>Capital for credit risk</h3><p>With a granular portfolio and one common factor, the capital per unit of exposure that covers unexpected losses with a probability of 99.9% is <span class="math display">K=LGD\left[\Phi\!\left(\frac{\Phi^{-1}(PD)+\sqrt\rho\,\Phi^{-1}(0.999)}{\sqrt{1-\rho}}\right)-PD\right].</span></p></div><div class="idea"><h3>Surcharge from equal expected impact</h3><p>If the return on risk-weighted assets is normal, a systemic bank has the same expected impact as the reference bank with <span class="math display">k_S=-\mu-\sigma\,\Phi^{-1}\!\left(\frac{H_R}{H_S}\,\Phi\!\left(-\frac{k_R+\mu}\sigma\right)\right).</span></p></div><div class="idea"><h3>Guide for the countercyclical buffer</h3><p>With the credit gap <span class="math inline">x_t-g_{t|t}</span> from a one-sided trend, the guide is <span class="math display">s_{C,t}=\min\left\{2.5,\ \max\left[0,\ \tfrac{2.5}8\left(x_t-g_{t|t}-2\right)\right]\right\}\%.</span></p></div>
+      <h2>Topics in the lecture notes</h2>
+      <ol class="topics"><li>Why regulate the system and not only the bank?</li><li>Risk-weighted capital requirements</li><li>Systemic surcharges</li><li>Time-varying buffers and liquidity rules</li><li>Study case: the credit gap as a policy guide</li></ol>
+      <h2>Study case: the credit gap as a policy guide</h2>
+      <p>A macroprudential authority prepares its quarterly decision on the countercyclical buffer. It asks: would the credit-to-GDP gap have called for capital buffers in France, Germany, the Netherlands and Spain before the crisis of 2007 to 2009, and what does it recommend today?</p>
+      <h2>Core readings</h2>
+      <ul class="refs"><li>Hanson, Samuel G, Anil K Kashyap, and Jeremy C Stein. 2011. <span>“<span class="nocase">A Macroprudential Approach to Financial Regulation</span>.”</span> <em>Journal of Economic Perspectives</em> 25 (1): 3–28. <a href="https://doi.org/10.1257/jep.25.1.3">https://doi.org/10.1257/jep.25.1.3</a>.</li><li>Basel Committee on Banking Supervision. 2010. <span>“<span class="nocase">Guidance for national authorities operating the countercyclical capital buffer</span>.”</span> Bank for International Settlements. <a href="https://www.bis.org/publ/bcbs187.pdf">https://www.bis.org/publ/bcbs187.pdf</a>.</li><li>Basel Committee on Banking Supervision. 2019. <span>“<span class="nocase">Basel Framework, RBC40: Systemically important bank buffers</span>.”</span> Version effective as of 15 December 2019. <a href="https://www.bis.org/committees/bcbs/basel-framework/81576/chapter.pdf">https://www.bis.org/committees/bcbs/basel-framework/81576/chapter.pdf</a>.</li><li>Hamilton, James D. 2018. <span>“<span class="nocase">Why You Should Never Use the Hodrick-Prescott Filter</span>.”</span> <em>The Review of Economics and Statistics</em> 100 (5): 831–43. <a href="https://doi.org/10.1162/rest_a_00706">https://doi.org/10.1162/rest_a_00706</a>.</li></ul>
+      <h2>Discussion questions</h2>
+      <ol>
+<li><p>Which discretion would you add to the rule, and how would you prevent it from being used to delay decisions?</p></li>
+<li><p>Should the buffer be positive in normal times? Consider the lead times in Table 3 of the lecture notes and the cost of capital.</p></li>
+<li><p>Which indicator could have signalled the risks of German and Dutch banks before 2007? Refer to one of the earlier weeks.</p></li>
+</ol>
+    </article>
+    <aside class="week-side" aria-label="Materials for week 9">
+      <div class="side-block">
+        <h2>Materials</h2>
+        <ul class="mats"><li class="mat mat-pdf"><a href="../materials/week09/week09_lecture_notes.pdf">Lecture notes</a><span class="meta">PDF, 15 pages</span></li><li class="mat mat-pdf"><a href="../materials/week09/week09_problem_set.pdf">Problem set</a><span class="meta">PDF, 3 pages</span></li><li class="mat mat-pdf"><a href="../materials/week09/week09_solutions.pdf">Solution set</a><span class="meta">PDF, 5 pages</span></li><li class="mat mat-xlsx"><a href="../materials/week09/week09_data.xlsx">Data workbook</a><span class="meta">Excel, 58 kB</span></li></ul>
+      </div>
+      <div class="side-block">
+        <h2>Study-case notebook</h2>
+        <ul class="mats"><li class="mat mat-view"><a href="../notebooks/week09.html">View the notebook</a><span class="meta">Rendered with outputs</span></li><li class="mat mat-ipynb"><a href="../materials/week09/week09_case_study.ipynb">Download notebook</a><span class="meta">Jupyter, 207 kB</span></li><li class="mat mat-colab" data-colab="docs/materials/week09/week09_case_study.ipynb" hidden><a href="#">Open in Google Colab</a><span class="meta">Runs in the browser</span></li></ul>
+      </div>
+      <div class="side-block quiet">
+        <h2>Sources</h2>
+        <ul class="mats"><li class="mat mat-tex"><a href="../materials/week09/week09_lecture_notes.tex">Notes source</a><span class="meta">LaTeX</span></li><li class="mat mat-tex"><a href="../materials/week09/week09_problem_set.tex">Problem set source</a><span class="meta">LaTeX</span></li><li class="mat mat-tex"><a href="../materials/week09/week09_solutions.tex">Solution set source</a><span class="meta">LaTeX</span></li></ul>
+      </div>
+      <div class="side-block quiet shape">
+        <svg class="glyph large" viewBox="0 0 44 28" width="88" height="56" role="img" aria-label="Buffer"><title>Buffer</title><path class="g-axis" d="M2 26.5 H42"/><rect class="g-node" x="4" y="15" width="9" height="11"/><rect class="g-buffer" x="4" y="11" width="9" height="3"/><rect class="g-node" x="17" y="13" width="9" height="13"/><rect class="g-buffer" x="17" y="6" width="9" height="6"/><rect class="g-node" x="30" y="14" width="9" height="12"/><rect class="g-buffer" x="30" y="2" width="9" height="11"/></svg>
+        <p>Tool of the week: a capital buffer, which absorbs losses before creditors do.</p>
+      </div>
+    </aside>
+  </div>
+  <nav class="pagers" aria-label="Week navigation"><a class="pager prev" href="week08.html"><span>Previous</span>Week 8: Expected capital shortfall: MES and SRISK</a><a class="pager next" href="week10.html"><span>Next</span>Week 10: Stress testing and synthesis</a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p><strong>Systemic Risk: Mechanisms, Measurement and Regulation</strong><br>Mathis Mourey. Ten weeks of lecture notes, problem sets, solution sets, workbooks and Python notebooks.</p>
+    <p>Simulated data are labelled as simulated in every document. The sheet README of each workbook names the source of the real data, whose rights remain with their owners.</p>
+  </div>
+</footer>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>
+window.KATEX_MACROS = {"\\E":"\\mathbb{E}","\\Var":"\\operatorname{Var}","\\Cov":"\\operatorname{Cov}","\\med":"\\operatorname{med}","\\argmin":"\\operatorname*{arg\\,min}","\\1":"\\mathbf{1}","\\bm":"\\boldsymbol{#1}"};
+</script>
+<script defer src="../assets/site.js"></script>
+</body>
+</html>

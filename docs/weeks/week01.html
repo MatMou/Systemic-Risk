@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 1: Foundations: leverage, common shocks and externalities | Systemic Risk</title>
+<meta name="description" content="Week 1 of Systemic Risk: How leverage amplifies a common shock, and why a bank&#x27;s private choice of capital is too low for society.">
+<meta property="og:title" content="Week 1: Foundations: leverage, common shocks and externalities | Systemic Risk">
+<meta property="og:description" content="Week 1 of Systemic Risk: How leverage amplifies a common shock, and why a bank&#x27;s private choice of capital is too low for society.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="../index.html">Systemic Risk</a>
+    <nav aria-label="Main"><a href="../index.html#schedule">Schedule</a><a href="../syllabus.html">Syllabus</a><a href="../index.html#materials">Materials</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Course</a> <span aria-hidden="true">/</span> <a href="../index.html#schedule">Foundations and bank runs</a> <span aria-hidden="true">/</span> <span>Week 1</span></nav>
+  <header class="week-header">
+    <span class="big-num" aria-hidden="true">1</span>
+    <div>
+      <h1><span class="visually-hidden">Week 1: </span>Foundations: leverage, common shocks and externalities</h1>
+      <p class="week-lede">How leverage amplifies a common shock, and why a bank&#x27;s private choice of capital is too low for society.</p>
+    </div>
+  </header>
+  <div class="week-layout">
+    <article class="week-main prose">
+      <h2>Learning objectives</h2>
+      <p>By the end of the week you should be able to:</p>
+      <ol class="objectives"><li>explain why the private choice of bank capital ignores part of the cost of failure</li><li>compute the effect of an asset shock on leveraged equity and the variance of the share of failing banks</li><li>interpret changes in joint tail events across financial industries</li></ol>
+      <h2>Key ideas</h2>
+      <div class="idea"><h3>Individual and systemic risk</h3><p>The expected share of failing banks depends only on the individual default probability, <span class="math inline">\E[S_N]=PD</span>. The probability of a joint failure depends on the dependence between banks. For non-negative dependence, it lies between <span class="math inline">PD^N</span> (independent defaults) and <span class="math inline">PD</span> (identical portfolios).</p></div><div class="idea"><h3>Leverage and loss absorption</h3><p>With fixed debt, <span class="math display">\frac{\Delta E_i}{E_i}=\ell_i\,\frac{\Delta A_i}{A_i}\qquad\text{and}\qquad \text{bank }i\text{ defaults}\iff s&gt;k_i=\frac1{\ell_i}.</span></p></div><div class="idea"><h3>Variance of the default share</h3><p><span class="math display">\Var(S_N)=\underbrace{\frac{PD(1-PD)}{N}}_{\text{specific to each bank}}+\underbrace{\frac{N-1}{N}\left(PD_2-PD^2\right)}_{\text{common factor}}\ \xrightarrow[N\to\infty]{}\ PD_2-PD^2=\Var\!\left(PD(F)\right).</span></p></div><div class="idea"><h3>Private and social capital</h3><p>If default imposes a cost <span class="math inline">H^x&gt;0</span> on third parties, the bank chooses less capital than society prefers: <span class="math display">-PD&#39;(k^p)=\frac{c}{H^p}&gt;\frac{c}{H^p+H^x}=-PD&#39;(k^s)\quad\Longrightarrow\quad k^s&gt;k^p .</span></p></div>
+      <h2>Topics in the lecture notes</h2>
+      <ol class="topics"><li>Defining systemic risk</li><li>Balance sheets and leverage</li><li>Joint defaults in a one-factor model</li><li>Capital choice and the systemic externality</li><li>Study case: joint losses of financial industries</li></ol>
+      <h2>Study case: joint losses of financial industries</h2>
+      <p>The financial stability department of a central bank monitors a portfolio of exposures to banks, insurers, real estate firms and trading firms. Its members disagree on whether the four industries diversify one another when losses are large. The question is: did extreme losses of the four industries become more synchronised in 2007 to 2009, 2020 and 2023 than in calm periods? Chapter 3 provides the tools. A day of extreme loss takes the place of default, and the joint probability <span class="math inline">PD_2</span> measures synchronisation.</p>
+      <h2>Core readings</h2>
+      <ul class="refs"><li>Freixas, Xavier, Luc Laeven, and José-Luis Peydró. 2015. <em><span class="nocase">Systemic Risk, Crises, and Macroprudential Regulation</span></em>. The MIT Press. <a href="https://doi.org/10.7551/mitpress/9780262028691.001.0001">https://doi.org/10.7551/mitpress/9780262028691.001.0001</a>.</li><li>Benoit, Sylvain, Jean-Edouard Colliard, Christophe Hurlin, and Christophe Pérignon. 2017. <span>“<span class="nocase">Where the Risks Lie: A Survey on Systemic Risk</span>.”</span> <em>Review of Finance</em> 21 (1): 109–52. <a href="https://doi.org/10.1093/rof/rfw026">https://doi.org/10.1093/rof/rfw026</a>.</li><li>Brunnermeier, Markus K., and Martin Oehmke. 2013. <span>“<span class="nocase">Bubbles, Financial Crises, and Systemic Risk</span>.”</span> In <em>Handbook of the Economics of Finance</em>, 1221–88. Elsevier. <a href="https://doi.org/10.1016/B978-0-44-459406-8.00018-4">https://doi.org/10.1016/B978-0-44-459406-8.00018-4</a>.</li><li>Haldane, Andrew G., and Robert M. May. 2011. <span>“<span class="nocase">Systemic risk in banking ecosystems</span>.”</span> <em>Nature</em> 469 (7330): 351–55. <a href="https://doi.org/10.1038/nature09659">https://doi.org/10.1038/nature09659</a>.</li></ul>
+      <h2>Discussion questions</h2>
+      <ol>
+<li><p>The within-period threshold removes differences in volatility between sub-periods, but not changes of volatility inside a sub-period. How could such changes raise the joint tail ratio even if dependence were constant?</p></li>
+<li><p>Which additional data would you need to distinguish contagion from common exposure among the four industries?</p></li>
+<li><p>A colleague concludes from the results for 2023 that the bank failures of that year had no systemic relevance. Give two reasons why the data do not support this conclusion.</p></li>
+</ol>
+    </article>
+    <aside class="week-side" aria-label="Materials for week 1">
+      <div class="side-block">
+        <h2>Materials</h2>
+        <ul class="mats"><li class="mat mat-pdf"><a href="../materials/week01/week01_lecture_notes.pdf">Lecture notes</a><span class="meta">PDF, 15 pages</span></li><li class="mat mat-pdf"><a href="../materials/week01/week01_problem_set.pdf">Problem set</a><span class="meta">PDF, 3 pages</span></li><li class="mat mat-pdf"><a href="../materials/week01/week01_solutions.pdf">Solution set</a><span class="meta">PDF, 6 pages</span></li><li class="mat mat-xlsx"><a href="../materials/week01/week01_data.xlsx">Data workbook</a><span class="meta">Excel, 396 kB</span></li></ul>
+      </div>
+      <div class="side-block">
+        <h2>Study-case notebook</h2>
+        <ul class="mats"><li class="mat mat-view"><a href="../notebooks/week01.html">View the notebook</a><span class="meta">Rendered with outputs</span></li><li class="mat mat-ipynb"><a href="../materials/week01/week01_case_study.ipynb">Download notebook</a><span class="meta">Jupyter, 119 kB</span></li><li class="mat mat-colab" data-colab="docs/materials/week01/week01_case_study.ipynb" hidden><a href="#">Open in Google Colab</a><span class="meta">Runs in the browser</span></li></ul>
+      </div>
+      <div class="side-block quiet">
+        <h2>Sources</h2>
+        <ul class="mats"><li class="mat mat-tex"><a href="../materials/week01/week01_lecture_notes.tex">Notes source</a><span class="meta">LaTeX</span></li><li class="mat mat-tex"><a href="../materials/week01/week01_problem_set.tex">Problem set source</a><span class="meta">LaTeX</span></li><li class="mat mat-tex"><a href="../materials/week01/week01_solutions.tex">Solution set source</a><span class="meta">LaTeX</span></li></ul>
+      </div>
+      <div class="side-block quiet shape">
+        <svg class="glyph large" viewBox="0 0 44 28" width="88" height="56" role="img" aria-label="Common shock"><title>Common shock</title><path class="g-main" d="M2 4 H18 L22 15 H42"/><path class="g-main" d="M2 9 H18 L22 20 H42"/><path class="g-main" d="M2 14 H18 L22 25 H42"/></svg>
+        <p>Mechanism of the week: a common shock, which hits several balance sheets at the same time.</p>
+      </div>
+    </aside>
+  </div>
+  <nav class="pagers" aria-label="Week navigation"><span></span><a class="pager next" href="week02.html"><span>Next</span>Week 2: Liquidity transformation and bank runs</a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p><strong>Systemic Risk: Mechanisms, Measurement and Regulation</strong><br>Mathis Mourey. Ten weeks of lecture notes, problem sets, solution sets, workbooks and Python notebooks.</p>
+    <p>Simulated data are labelled as simulated in every document. The sheet README of each workbook names the source of the real data, whose rights remain with their owners.</p>
+  </div>
+</footer>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>
+window.KATEX_MACROS = {"\\E":"\\mathbb{E}","\\Var":"\\operatorname{Var}","\\Cov":"\\operatorname{Cov}","\\med":"\\operatorname{med}","\\argmin":"\\operatorname*{arg\\,min}","\\1":"\\mathbf{1}","\\bm":"\\boldsymbol{#1}"};
+</script>
+<script defer src="../assets/site.js"></script>
+</body>
+</html>

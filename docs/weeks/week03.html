@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 3: Solvency, information and the lender of last resort | Systemic Risk</title>
+<meta name="description" content="Week 3 of Systemic Risk: A unique threshold for runs, the illiquid but solvent bank, and Silicon Valley Bank in 2023.">
+<meta property="og:title" content="Week 3: Solvency, information and the lender of last resort | Systemic Risk">
+<meta property="og:description" content="Week 3 of Systemic Risk: A unique threshold for runs, the illiquid but solvent bank, and Silicon Valley Bank in 2023.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="../index.html">Systemic Risk</a>
+    <nav aria-label="Main"><a href="../index.html#schedule">Schedule</a><a href="../syllabus.html">Syllabus</a><a href="../index.html#materials">Materials</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Course</a> <span aria-hidden="true">/</span> <a href="../index.html#schedule">Foundations and bank runs</a> <span aria-hidden="true">/</span> <span>Week 3</span></nav>
+  <header class="week-header">
+    <span class="big-num" aria-hidden="true">3</span>
+    <div>
+      <h1><span class="visually-hidden">Week 3: </span>Solvency, information and the lender of last resort</h1>
+      <p class="week-lede">A unique threshold for runs, the illiquid but solvent bank, and Silicon Valley Bank in 2023.</p>
+    </div>
+  </header>
+  <div class="week-layout">
+    <article class="week-main prose">
+      <h2>Learning objectives</h2>
+      <p>By the end of the week you should be able to:</p>
+      <ol class="objectives"><li>derive the critical fundamental below which a bank fails</li><li>distinguish insolvency from illiquidity in terms of model thresholds</li><li>evaluate liquidity requirements and last-resort lending with these thresholds</li></ol>
+      <h2>Key ideas</h2>
+      <div class="idea"><h3>The belief of the marginal creditor</h3><p>A creditor with signal <span class="math inline">x^*</span> believes that the share of withdrawals is uniformly distributed on <span class="math inline">[0,1]</span>: <span class="math display">\Pr\left(n(\theta)\le z\mid x_j=x^*\right)=z\qquad\text{for every }z\in(0,1).</span></p></div><div class="idea"><h3>Failure condition</h3><p>For a given share <span class="math inline">n</span> of withdrawals, the bank fails if and only if <span class="math display">\label{eq:fail}
+  \theta&lt;\theta_s+\kappa\,\frac{(nD-C)^+}{I},\qquad\theta_s=\frac{D+S-C}{I}.</span></p></div><div class="idea"><h3>Unique failure threshold</h3><p>The bank fails if and only if <span class="math inline">\theta&lt;\theta^*</span>, with <span class="math display">\theta^*=\theta_s+\kappa\,\frac{\left[(1-g)D-C\right]^+}{I}.</span> It is insolvent for <span class="math inline">\theta&lt;\theta_s</span>, solvent but illiquid for <span class="math inline">\theta_s\le\theta&lt;\theta^*</span>, and sound for <span class="math inline">\theta\ge\theta^*</span>.</p></div><div class="idea"><h3>Policy and interest rates</h3><p>Failures of solvent banks disappear if <span class="math inline">C\ge(1-g)D</span>, or if the central bank lends to solvent banks at <span class="math inline">i_L=0</span>. After an increase <span class="math inline">\Delta i</span> in the interest rate, a bank at par fails if <span class="math display">\Delta i&gt;\Delta i^*=\frac{1-\theta^*}{\mathcal D},</span> which can happen before it is insolvent, at <span class="math inline">\Delta i_s=E_0/(\mathcal DI)</span>.</p></div>
+      <h2>Topics in the lecture notes</h2>
+      <ol class="topics"><li>From multiple equilibria to a unique threshold</li><li>When does the bank fail?</li><li>The equilibrium threshold</li><li>Policy and interest rate losses</li><li>Study case: Silicon Valley Bank, March 2023</li></ol>
+      <h2>Study case: Silicon Valley Bank, March 2023</h2>
+      <p>On 8 March 2023, SVB Financial Group, the parent of Silicon Valley Bank, announced a loss on the sale of securities and a plan to raise capital. On 9 March, depositors withdrew more than USD 40 billion, and the bank expected outflows of more than USD 100 billion on the next day. The authorities closed it on 10 March <span class="citation" data-cites="fed2023svb">(Board of Governors of the Federal Reserve System 2023)</span>. A resolution authority reviews the case and asks: was the bank insolvent, or solvent but illiquid, before the run? The answer determines whether last-resort lending would have been consistent with the doctrine of Section 4 of the lecture notes.</p>
+      <h2>Core readings</h2>
+      <ul class="refs"><li>Rochet, Jean-Charles, and Xavier Vives. 2004. <span>“<span class="nocase">Coordination Failures and the Lender of Last Resort: Was Bagehot Right after All?</span>”</span> <em>Journal of the European Economic Association</em> 2 (6): 1116–47. <a href="https://doi.org/10.1162/1542476042813850">https://doi.org/10.1162/1542476042813850</a>.</li><li>Goldstein, Itay, and Ady Pauzner. 2005. <span>“<span class="nocase">Demand–Deposit Contracts and the Probability of Bank Runs</span>.”</span> <em>The Journal of Finance</em> 60 (3): 1293–1327. <a href="https://doi.org/10.1111/j.1540-6261.2005.00762.x">https://doi.org/10.1111/j.1540-6261.2005.00762.x</a>.</li><li>Jiang, Erica Xuewei, Gregor Matvos, Tomasz Piskorski, and Amit Seru. 2024. <span>“<span class="nocase">Monetary tightening and U.S. bank fragility in 2023: Mark-to-market losses and uninsured depositor runs?</span>”</span> <em>Journal of Financial Economics</em> 159: 103899. <a href="https://doi.org/10.1016/j.jfineco.2024.103899">https://doi.org/10.1016/j.jfineco.2024.103899</a>.</li><li>Board of Governors of the Federal Reserve System. 2023. <span>“<span class="nocase">Review of the Federal Reserve’s Supervision and Regulation of Silicon Valley Bank</span>.”</span> Federal Reserve System. <a href="https://www.federalreserve.gov/publications/files/svb-review-20230428.pdf">https://www.federalreserve.gov/publications/files/svb-review-20230428.pdf</a>.</li></ul>
+      <h2>Discussion questions</h2>
+      <ol>
+<li><p>Does held-to-maturity accounting change the thresholds, or only what creditors observe? Relate your answer to the signal (1.1) of the lecture notes.</p></li>
+<li><p>Would the classification differ if deposits had been mostly insured? Use Table 4 of the lecture notes and consider the effect on the behaviour of the bank.</p></li>
+<li><p>How would the value of low-cost deposits change <span class="math inline">\theta</span> before the run, and after it? What does this imply for the statement that the bank was solvent?</p></li>
+</ol>
+    </article>
+    <aside class="week-side" aria-label="Materials for week 3">
+      <div class="side-block">
+        <h2>Materials</h2>
+        <ul class="mats"><li class="mat mat-pdf"><a href="../materials/week03/week03_lecture_notes.pdf">Lecture notes</a><span class="meta">PDF, 15 pages</span></li><li class="mat mat-pdf"><a href="../materials/week03/week03_problem_set.pdf">Problem set</a><span class="meta">PDF, 3 pages</span></li><li class="mat mat-pdf"><a href="../materials/week03/week03_solutions.pdf">Solution set</a><span class="meta">PDF, 5 pages</span></li><li class="mat mat-xlsx"><a href="../materials/week03/week03_data.xlsx">Data workbook</a><span class="meta">Excel, 11 kB</span></li></ul>
+      </div>
+      <div class="side-block">
+        <h2>Study-case notebook</h2>
+        <ul class="mats"><li class="mat mat-view"><a href="../notebooks/week03.html">View the notebook</a><span class="meta">Rendered with outputs</span></li><li class="mat mat-ipynb"><a href="../materials/week03/week03_case_study.ipynb">Download notebook</a><span class="meta">Jupyter, 92 kB</span></li><li class="mat mat-colab" data-colab="docs/materials/week03/week03_case_study.ipynb" hidden><a href="#">Open in Google Colab</a><span class="meta">Runs in the browser</span></li></ul>
+      </div>
+      <div class="side-block quiet">
+        <h2>Sources</h2>
+        <ul class="mats"><li class="mat mat-tex"><a href="../materials/week03/week03_lecture_notes.tex">Notes source</a><span class="meta">LaTeX</span></li><li class="mat mat-tex"><a href="../materials/week03/week03_problem_set.tex">Problem set source</a><span class="meta">LaTeX</span></li><li class="mat mat-tex"><a href="../materials/week03/week03_solutions.tex">Solution set source</a><span class="meta">LaTeX</span></li></ul>
+      </div>
+      <div class="side-block quiet shape">
+        <svg class="glyph large" viewBox="0 0 44 28" width="88" height="56" role="img" aria-label="Run"><title>Run</title><path class="g-axis" d="M2 26 H42"/><path class="g-main" d="M2 23 C16 23 17 21 21 13 S27 4 42 4"/></svg>
+        <p>Mechanism of the week: a run, in which withdrawals jump once enough creditors expect others to leave.</p>
+      </div>
+    </aside>
+  </div>
+  <nav class="pagers" aria-label="Week navigation"><a class="pager prev" href="week02.html"><span>Previous</span>Week 2: Liquidity transformation and bank runs</a><a class="pager next" href="week04.html"><span>Next</span>Week 4: Fire sales and liquidity spirals</a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p><strong>Systemic Risk: Mechanisms, Measurement and Regulation</strong><br>Mathis Mourey. Ten weeks of lecture notes, problem sets, solution sets, workbooks and Python notebooks.</p>
+    <p>Simulated data are labelled as simulated in every document. The sheet README of each workbook names the source of the real data, whose rights remain with their owners.</p>
+  </div>
+</footer>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>
+window.KATEX_MACROS = {"\\E":"\\mathbb{E}","\\Var":"\\operatorname{Var}","\\Cov":"\\operatorname{Cov}","\\med":"\\operatorname{med}","\\argmin":"\\operatorname*{arg\\,min}","\\1":"\\mathbf{1}","\\bm":"\\boldsymbol{#1}"};
+</script>
+<script defer src="../assets/site.js"></script>
+</body>
+</html>

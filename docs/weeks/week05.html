@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 5: Interbank networks and clearing payments | Systemic Risk</title>
+<meta name="description" content="Week 5 of Systemic Risk: Who pays whom when a bank fails: the clearing vector, default cascades and reconstructed exposures.">
+<meta property="og:title" content="Week 5: Interbank networks and clearing payments | Systemic Risk">
+<meta property="og:description" content="Week 5 of Systemic Risk: Who pays whom when a bank fails: the clearing vector, default cascades and reconstructed exposures.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="../index.html">Systemic Risk</a>
+    <nav aria-label="Main"><a href="../index.html#schedule">Schedule</a><a href="../syllabus.html">Syllabus</a><a href="../index.html#materials">Materials</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Course</a> <span aria-hidden="true">/</span> <a href="../index.html#schedule">Fire sales and networks</a> <span aria-hidden="true">/</span> <span>Week 5</span></nav>
+  <header class="week-header">
+    <span class="big-num" aria-hidden="true">5</span>
+    <div>
+      <h1><span class="visually-hidden">Week 5: </span>Interbank networks and clearing payments</h1>
+      <p class="week-lede">Who pays whom when a bank fails: the clearing vector, default cascades and reconstructed exposures.</p>
+    </div>
+  </header>
+  <div class="week-layout">
+    <article class="week-main prose">
+      <h2>Learning objectives</h2>
+      <p>By the end of the week you should be able to:</p>
+      <ol class="objectives"><li>derive the clearing condition and the argument for existence and uniqueness of the clearing vector</li><li>compute clearing payments and default sequences with the fictitious default algorithm</li><li>interpret results obtained from reconstructed bilateral exposures</li></ol>
+      <h2>Key ideas</h2>
+      <div class="idea"><h3>The balance sheet in a network</h3><p>The equity of a bank depends on the payments of other banks: <span class="math display">E_i=e_i+\sum_{j}\Pi_{ji}\bar p_j-\bar p_i .</span></p></div><div class="idea"><h3>Existence, uniqueness and conservation</h3><p>The equation <span class="math inline">\bm p=\min(\bar{\bm p},\bm e+\bm\Pi&#39;\bm p)</span> always has a solution. If every bank has outside debt, the solution is unique. At the solution, external assets equal the equity of all banks plus the payments to outside creditors.</p></div><div class="idea"><h3>Sequence and bound</h3><p>The fictitious default algorithm finds the clearing vector in at most <span class="math inline">N</span> steps. Defaults in step 1 are fundamental, and later ones are contagious. A bank can default by contagion only if its interbank assets exceed its equity, <span class="math inline">a_i&gt;E_i</span>.</p></div><div class="idea"><h3>Costs and reconstruction</h3><p>With recovery rates below one, each default destroys value and several clearing vectors can exist. The totals <span class="math inline">a_j</span> and <span class="math inline">l_i</span> do not determine the network. The maximum entropy solution <span class="math inline">L_{ij}=L^0_{ij}x_iy_j</span> links all banks and spreads claims as evenly as the totals permit.</p></div>
+      <h2>Topics in the lecture notes</h2>
+      <ol class="topics"><li>Financial networks</li><li>The clearing vector</li><li>The fictitious default algorithm</li><li>Bankruptcy costs and unknown exposures</li><li>Study case: contagion among large European banks</li></ol>
+      <h2>Study case: contagion among large European banks</h2>
+      <p>A supervisor without access to bilateral data asks how far public information supports an analysis of contagion. The question is: how many banks would default if one large European bank failed, given what is publicly known about interbank positions? Chapters 2 and 3 supply the clearing mechanism, and chapter 4 supplies two ways to complete the missing data.</p>
+      <h2>Core readings</h2>
+      <ul class="refs"><li>Eisenberg, Larry, and Thomas H. Noe. 2001. <span>“<span class="nocase">Systemic Risk in Financial Systems</span>.”</span> <em>Management Science</em> 47 (2): 236–49. <a href="https://doi.org/10.1287/mnsc.47.2.236.9835">https://doi.org/10.1287/mnsc.47.2.236.9835</a>.</li><li>Rogers, L. C. G., and L. A. M. Veraart. 2013. <span>“<span class="nocase">Failure and Rescue in an Interbank Network</span>.”</span> <em>Management Science</em> 59 (4): 882–98. <a href="https://doi.org/10.1287/mnsc.1120.1569">https://doi.org/10.1287/mnsc.1120.1569</a>.</li><li>Upper, Christian. 2011. <span>“<span class="nocase">Simulation methods to assess the danger of contagion in interbank markets</span>.”</span> <em>Journal of Financial Stability</em> 7 (3): 111–25. <a href="https://doi.org/10.1016/j.jfs.2010.12.001">https://doi.org/10.1016/j.jfs.2010.12.001</a>.</li><li>Hurd, T. R. 2016. <em><span class="nocase">Contagion! Systemic Risk in Financial Networks</span></em>. Springer International Publishing. <a href="https://doi.org/10.1007/978-3-319-33930-6">https://doi.org/10.1007/978-3-319-33930-6</a>.</li></ul>
+      <h2>Discussion questions</h2>
+      <ol>
+<li><p>What does a result of zero contagious defaults in the dense network permit us to conclude, and what not?</p></li>
+<li><p>Which channels from weeks 2 to 4 are missing? In which order would they occur after the failure of a large bank?</p></li>
+<li><p>A regulator can require banks to report bilateral exposures, limit single exposures or increase capital. Which measure would change the results of Table 3 of the lecture notes most, and why?</p></li>
+</ol>
+    </article>
+    <aside class="week-side" aria-label="Materials for week 5">
+      <div class="side-block">
+        <h2>Materials</h2>
+        <ul class="mats"><li class="mat mat-pdf"><a href="../materials/week05/week05_lecture_notes.pdf">Lecture notes</a><span class="meta">PDF, 15 pages</span></li><li class="mat mat-pdf"><a href="../materials/week05/week05_problem_set.pdf">Problem set</a><span class="meta">PDF, 3 pages</span></li><li class="mat mat-pdf"><a href="../materials/week05/week05_solutions.pdf">Solution set</a><span class="meta">PDF, 5 pages</span></li><li class="mat mat-xlsx"><a href="../materials/week05/week05_data.xlsx">Data workbook</a><span class="meta">Excel, 11 kB</span></li></ul>
+      </div>
+      <div class="side-block">
+        <h2>Study-case notebook</h2>
+        <ul class="mats"><li class="mat mat-view"><a href="../notebooks/week05.html">View the notebook</a><span class="meta">Rendered with outputs</span></li><li class="mat mat-ipynb"><a href="../materials/week05/week05_case_study.ipynb">Download notebook</a><span class="meta">Jupyter, 211 kB</span></li><li class="mat mat-colab" data-colab="docs/materials/week05/week05_case_study.ipynb" hidden><a href="#">Open in Google Colab</a><span class="meta">Runs in the browser</span></li></ul>
+      </div>
+      <div class="side-block quiet">
+        <h2>Sources</h2>
+        <ul class="mats"><li class="mat mat-tex"><a href="../materials/week05/week05_lecture_notes.tex">Notes source</a><span class="meta">LaTeX</span></li><li class="mat mat-tex"><a href="../materials/week05/week05_problem_set.tex">Problem set source</a><span class="meta">LaTeX</span></li><li class="mat mat-tex"><a href="../materials/week05/week05_solutions.tex">Solution set source</a><span class="meta">LaTeX</span></li></ul>
+      </div>
+      <div class="side-block quiet shape">
+        <svg class="glyph large" viewBox="0 0 44 28" width="88" height="56" role="img" aria-label="Contagion"><title>Contagion</title><path class="g-axis" d="M6 7 L22 4"/><path class="g-axis" d="M22 4 L38 9"/><path class="g-axis" d="M6 7 L13 23"/><path class="g-axis" d="M22 4 L13 23"/><path class="g-axis" d="M22 4 L31 23"/><path class="g-axis" d="M38 9 L31 23"/><path class="g-axis" d="M13 23 L31 23"/><circle class="g-node" cx="6" cy="7" r="3.4"/><circle class="g-loss" cx="22" cy="4" r="3.4"/><circle class="g-node" cx="38" cy="9" r="3.4"/><circle class="g-node" cx="13" cy="23" r="3.4"/><circle class="g-node" cx="31" cy="23" r="3.4"/></svg>
+        <p>Mechanism of the week: contagion, in which the default of one bank reaches its creditors.</p>
+      </div>
+    </aside>
+  </div>
+  <nav class="pagers" aria-label="Week navigation"><a class="pager prev" href="week04.html"><span>Previous</span>Week 4: Fire sales and liquidity spirals</a><a class="pager next" href="week06.html"><span>Next</span>Week 6: Network structure and the limits of diversification</a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p><strong>Systemic Risk: Mechanisms, Measurement and Regulation</strong><br>Mathis Mourey. Ten weeks of lecture notes, problem sets, solution sets, workbooks and Python notebooks.</p>
+    <p>Simulated data are labelled as simulated in every document. The sheet README of each workbook names the source of the real data, whose rights remain with their owners.</p>
+  </div>
+</footer>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>
+window.KATEX_MACROS = {"\\E":"\\mathbb{E}","\\Var":"\\operatorname{Var}","\\Cov":"\\operatorname{Cov}","\\med":"\\operatorname{med}","\\argmin":"\\operatorname*{arg\\,min}","\\1":"\\mathbf{1}","\\bm":"\\boldsymbol{#1}"};
+</script>
+<script defer src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 6: Network structure and the limits of diversification | Systemic Risk</title>
+<meta name="description" content="Week 6 of Systemic Risk: Why a dense network absorbs small shocks and spreads large ones, and how to simulate it.">
+<meta property="og:title" content="Week 6: Network structure and the limits of diversification | Systemic Risk">
+<meta property="og:description" content="Week 6 of Systemic Risk: Why a dense network absorbs small shocks and spreads large ones, and how to simulate it.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="../index.html">Systemic Risk</a>
+    <nav aria-label="Main"><a href="../index.html#schedule">Schedule</a><a href="../syllabus.html">Syllabus</a><a href="../index.html#materials">Materials</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Course</a> <span aria-hidden="true">/</span> <a href="../index.html#schedule">Fire sales and networks</a> <span aria-hidden="true">/</span> <span>Week 6</span></nav>
+  <header class="week-header">
+    <span class="big-num" aria-hidden="true">6</span>
+    <div>
+      <h1><span class="visually-hidden">Week 6: </span>Network structure and the limits of diversification</h1>
+      <p class="week-lede">Why a dense network absorbs small shocks and spreads large ones, and how to simulate it.</p>
+    </div>
+  </header>
+  <div class="week-layout">
+    <article class="week-main prose">
+      <h2>Learning objectives</h2>
+      <p>By the end of the week you should be able to:</p>
+      <ol class="objectives"><li>derive the conditions for contagion in ring, complete and random networks</li><li>compute the propagation of distress with DebtRank</li><li>explain why a densely connected system can be robust yet fragile</li><li>design a simulation experiment on network structure</li></ol>
+      <h2>Key ideas</h2>
+      <div class="idea"><h3>Diversification of claims</h3><p>In a regular network of degree <span class="math inline">d</span>, contagion starts if and only if <span class="math inline">S&gt;(d+1)E</span>. The ring has the largest possible number of defaults for every shock. The complete network has no contagious default for <span class="math inline">S\le NE</span> and a complete collapse for <span class="math inline">S&gt;NE</span>.</p></div><div class="idea"><h3>Robust yet fragile</h3><p>A cascade is possible in a large random network if <span class="math display">R_0=z\Pr\left(\text{Poisson}(z)\le J-1\right)&gt;1,\qquad J=\max\{j:\ k&lt;a^{IB}/j\}.</span> Its probability <span class="math inline">1-\zeta</span> first rises and then falls with <span class="math inline">z</span>, whereas its extent, at most <span class="math inline">1-e^{-z}</span>, increases with <span class="math inline">z</span>. No cascade is possible for any <span class="math inline">z</span> if <span class="math inline">k\ge(1-\varphi_r)a^{IB}/3</span>.</p></div><div class="idea"><h3>Propagation of distress</h3><p>Without defaults, an initial loss <span class="math inline">\bm h(1)</span> leads to <span class="math inline">\bm h(\infty)=(\bm I-\bm\Lambda)^{-1}\bm h(1)</span> if <span class="math inline">\lambda_1&lt;1</span>. A sufficient condition for stability, valid in every network, is <span class="math inline">a_i&lt;E_i</span> for all banks.</p></div><div class="idea"><h3>Precision of a simulated frequency</h3><p>With <span class="math inline">M</span> replications, <span class="math inline">\mathrm{se}(\hat f)=\sqrt{\hat f(1-\hat f)/M}</span>, and <span class="math inline">M=1/(4\bar s^2)</span> replications ensure a standard error of at most <span class="math inline">\bar s</span>. With common random numbers and ordered outcomes, <span class="math inline">\Var(\hat f_1-\hat f_2)=(f_1-f_2)[1-(f_1-f_2)]/M</span>.</p></div>
+      <h2>Topics in the lecture notes</h2>
+      <ol class="topics"><li>Ring and complete networks</li><li>Random networks and the cascade condition</li><li>Distress before default: DebtRank</li><li>Designing a simulation experiment</li><li>Study case: robust yet fragile banking systems</li></ol>
+      <h2>Study case: robust yet fragile banking systems</h2>
+      <p>The research unit of a central bank wants to use a simulation model in its discussions of capital requirements. Before applying the model, the unit reproduces the main experiment of <span class="citation" data-cites="gai2010">Gai and Kapadia (2010)</span>. The question is: how do the frequency and the extent of contagion change with the average number of links per bank? The formulas of chapter 2 provide a benchmark, and chapter 4 provides the design.</p>
+      <h2>Core readings</h2>
+      <ul class="refs"><li>Allen, Franklin, and Douglas Gale. 2000. <span>“<span>Financial Contagion</span>.”</span> <em>Journal of Political Economy</em> 108 (1): 1–33. <a href="https://doi.org/10.1086/262109">https://doi.org/10.1086/262109</a>.</li><li>Acemoglu, Daron, Asuman Ozdaglar, and Alireza Tahbaz-Salehi. 2015. <span>“<span class="nocase">Systemic Risk and Stability in Financial Networks</span>.”</span> <em>American Economic Review</em> 105 (2): 564–608. <a href="https://doi.org/10.1257/aer.20130456">https://doi.org/10.1257/aer.20130456</a>.</li><li>Gai, Prasanna, and Sujit Kapadia. 2010. <span>“<span class="nocase">Contagion in financial networks</span>.”</span> <em>Proceedings of the Royal Society A: Mathematical, Physical and Engineering Sciences</em> 466 (2120): 2401–23. <a href="https://doi.org/10.1098/rspa.2009.0410">https://doi.org/10.1098/rspa.2009.0410</a>.</li><li>Glasserman, Paul, and H. Peyton Young. 2016. <span>“<span class="nocase">Contagion in Financial Networks</span>.”</span> <em>Journal of Economic Literature</em> 54 (3): 779–831. <a href="https://doi.org/10.1257/jel.20151228">https://doi.org/10.1257/jel.20151228</a>.</li></ul>
+      <h2>Discussion questions</h2>
+      <ol>
+<li><p>What would a core and periphery structure change? Consider the failure of a core bank and that of a peripheral bank separately.</p></li>
+<li><p>Which policy shifts the contagion window, and which one shrinks it? Consider capital requirements, limits on interbank assets and limits on single exposures.</p></li>
+<li><p>A colleague proposes to infer the safety of a banking system from the absence of contagion over the last 20 years. Use Figure 3 of the lecture notes to respond.</p></li>
+</ol>
+    </article>
+    <aside class="week-side" aria-label="Materials for week 6">
+      <div class="side-block">
+        <h2>Materials</h2>
+        <ul class="mats"><li class="mat mat-pdf"><a href="../materials/week06/week06_lecture_notes.pdf">Lecture notes</a><span class="meta">PDF, 15 pages</span></li><li class="mat mat-pdf"><a href="../materials/week06/week06_problem_set.pdf">Problem set</a><span class="meta">PDF, 3 pages</span></li><li class="mat mat-pdf"><a href="../materials/week06/week06_solutions.pdf">Solution set</a><span class="meta">PDF, 6 pages</span></li><li class="mat mat-xlsx"><a href="../materials/week06/week06_data.xlsx">Data workbook</a><span class="meta">Excel, 10 kB</span></li></ul>
+      </div>
+      <div class="side-block">
+        <h2>Study-case notebook</h2>
+        <ul class="mats"><li class="mat mat-view"><a href="../notebooks/week06.html">View the notebook</a><span class="meta">Rendered with outputs</span></li><li class="mat mat-ipynb"><a href="../materials/week06/week06_case_study.ipynb">Download notebook</a><span class="meta">Jupyter, 130 kB</span></li><li class="mat mat-colab" data-colab="docs/materials/week06/week06_case_study.ipynb" hidden><a href="#">Open in Google Colab</a><span class="meta">Runs in the browser</span></li></ul>
+      </div>
+      <div class="side-block quiet">
+        <h2>Sources</h2>
+        <ul class="mats"><li class="mat mat-tex"><a href="../materials/week06/week06_lecture_notes.tex">Notes source</a><span class="meta">LaTeX</span></li><li class="mat mat-tex"><a href="../materials/week06/week06_problem_set.tex">Problem set source</a><span class="meta">LaTeX</span></li><li class="mat mat-tex"><a href="../materials/week06/week06_solutions.tex">Solution set source</a><span class="meta">LaTeX</span></li></ul>
+      </div>
+      <div class="side-block quiet shape">
+        <svg class="glyph large" viewBox="0 0 44 28" width="88" height="56" role="img" aria-label="Contagion"><title>Contagion</title><path class="g-axis" d="M6 7 L22 4"/><path class="g-axis" d="M22 4 L38 9"/><path class="g-axis" d="M6 7 L13 23"/><path class="g-axis" d="M22 4 L13 23"/><path class="g-axis" d="M22 4 L31 23"/><path class="g-axis" d="M38 9 L31 23"/><path class="g-axis" d="M13 23 L31 23"/><circle class="g-node" cx="6" cy="7" r="3.4"/><circle class="g-loss" cx="22" cy="4" r="3.4"/><circle class="g-node" cx="38" cy="9" r="3.4"/><circle class="g-node" cx="13" cy="23" r="3.4"/><circle class="g-node" cx="31" cy="23" r="3.4"/></svg>
+        <p>Mechanism of the week: contagion, in which the default of one bank reaches its creditors.</p>
+      </div>
+    </aside>
+  </div>
+  <nav class="pagers" aria-label="Week navigation"><a class="pager prev" href="week05.html"><span>Previous</span>Week 5: Interbank networks and clearing payments</a><a class="pager next" href="week07.html"><span>Next</span>Week 7: Tail risk and CoVaR</a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p><strong>Systemic Risk: Mechanisms, Measurement and Regulation</strong><br>Mathis Mourey. Ten weeks of lecture notes, problem sets, solution sets, workbooks and Python notebooks.</p>
+    <p>Simulated data are labelled as simulated in every document. The sheet README of each workbook names the source of the real data, whose rights remain with their owners.</p>
+  </div>
+</footer>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>
+window.KATEX_MACROS = {"\\E":"\\mathbb{E}","\\Var":"\\operatorname{Var}","\\Cov":"\\operatorname{Cov}","\\med":"\\operatorname{med}","\\argmin":"\\operatorname*{arg\\,min}","\\1":"\\mathbf{1}","\\bm":"\\boldsymbol{#1}"};
+</script>
+<script defer src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Systemic Risk</title>
+<meta name="description" content="A ten-week master&#x27;s course on systemic risk: mechanisms, measurement and regulation.">
+<meta property="og:title" content="Systemic Risk">
+<meta property="og:description" content="A ten-week master&#x27;s course on systemic risk: mechanisms, measurement and regulation.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="index.html">Systemic Risk</a>
+    <nav aria-label="Main"><a href="index.html#schedule" aria-current="page">Schedule</a><a href="syllabus.html">Syllabus</a><a href="index.html#materials">Materials</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <h1>Systemic Risk</h1>
+      <p class="hero-sub">A ten-week master's course on how the failure of one bank, or a fall in one asset price, can impair a whole financial system: the mechanisms, their measurement and the regulation that addresses them.</p>
+      <div class="actions">
+        <a class="button primary" href="weeks/week01.html">Start with Week 1</a>
+        <a class="button" href="syllabus.html">Read the syllabus</a>
+      </div>
+    </div>
+    <figure class="hero-art">
+      <picture>
+        <source srcset="assets/contagion.png" media="(prefers-reduced-motion: reduce)">
+        <img class="hero-figure" src="assets/contagion.gif" width="1080" height="800" alt="Animated network of banks in which the failure of one bank spreads to about half of the others">
+      </picture>
+    </figure>
+  </div>
+</section>
+
+<section class="facts" aria-label="Course at a glance">
+  <div class="wrap">
+    <dl class="fact-grid">
+      <div><dt>Level</dt><dd>Master's in finance or economics</dd></div>
+      <div><dt>Length</dt><dd>Ten weeks, with one session of three hours per week</dd></div>
+      <div><dt>Each week</dt><dd>Lecture notes, a problem set with Excel data, a solution set and a study-case notebook</dd></div>
+      <div><dt>Prerequisites</dt><dd>Statistics, introductory econometrics, banking or corporate finance, and basic Python</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="lenses-section">
+  <div class="wrap">
+    <h2>Four questions asked of every crisis</h2>
+    <div class="lenses"><div class="lens"><h3>Trigger</h3><p>Which event starts the losses: a withdrawal of deposits, a fall in asset prices or the failure of a debtor? The answer separates a fundamental shock from a change in expectations.</p></div><div class="lens"><h3>Amplifier</h3><p>Why does the final loss exceed the first one? Leverage, forced sales and interbank claims each transmit losses to banks that the shock did not reach.</p></div><div class="lens"><h3>Measure</h3><p>What can an outsider observe? Market prices, balance sheets and network data each capture a part of systemic risk, and their rankings of institutions can differ.</p></div><div class="lens"><h3>Policy</h3><p>Which instrument acts on which failure? Capital buffers, liquidity ratios, last-resort lending and surcharges address different mechanisms, at different costs.</p></div></div>
+  </div>
+</section>
+
+<section id="schedule" class="schedule">
+  <div class="wrap">
+    <div class="schedule-head">
+      <h2>Schedule</h2>
+      <p class="legend">The small chart beside each week shows its main mechanism or tool: <span><svg class="glyph inline" viewBox="0 0 44 28" width="29.92" height="19.04" role="img" aria-label="Common shock"><title>Common shock</title><path class="g-main" d="M2 4 H18 L22 15 H42"/><path class="g-main" d="M2 9 H18 L22 20 H42"/><path class="g-main" d="M2 14 H18 L22 25 H42"/></svg> common shock</span><span><svg class="glyph inline" viewBox="0 0 44 28" width="29.92" height="19.04" role="img" aria-label="Run"><title>Run</title><path class="g-axis" d="M2 26 H42"/><path class="g-main" d="M2 23 C16 23 17 21 21 13 S27 4 42 4"/></svg> run</span><span><svg class="glyph inline" viewBox="0 0 44 28" width="29.92" height="19.04" role="img" aria-label="Spiral"><title>Spiral</title><path class="g-main" d="M38.9 14.0 L38.1 17.2 L36.2 20.1 L33.4 22.4 L29.9 24.2 L26.0 25.2 L22.0 25.4 L18.1 24.8 L14.6 23.5 L11.7 21.6 L9.6 19.3 L8.4 16.7 L8.2 14.0 L8.9 11.4 L10.5 9.1 L12.8 7.2 L15.6 5.8 L18.8 5.0 L22.0 4.9 L25.1 5.4 L27.9 6.5 L30.1 8.0 L31.7 9.8 L32.6 11.9 L32.7 14.0 L32.1 16.0 L30.9 17.8 L29.1 19.2 L26.9 20.2 L24.4 20.8 L22.0 20.8 L19.7 20.4 L17.7 19.6 L16.0 18.4 L14.9 17.0 L14.3 15.5 L14.3 14.0 L14.8 12.6 L15.8 11.3 L17.1 10.4 L18.7 9.7 L20.3 9.4 L22.0 9.5 L23.5 9.8 L24.8 10.4 L25.8 11.2 L26.4 12.1 L26.7 13.1 L26.6 14.0 L26.2 14.8 L25.5 15.5 L24.7 16.0 L23.8 16.3 L22.9 16.4 L22.0 16.3 L21.3 16.0 L20.7 15.6 L20.4 15.2 L20.2 14.8 L20.3 14.3 L20.5 14.0"/></svg> spiral</span><span><svg class="glyph inline" viewBox="0 0 44 28" width="29.92" height="19.04" role="img" aria-label="Contagion"><title>Contagion</title><path class="g-axis" d="M6 7 L22 4"/><path class="g-axis" d="M22 4 L38 9"/><path class="g-axis" d="M6 7 L13 23"/><path class="g-axis" d="M22 4 L13 23"/><path class="g-axis" d="M22 4 L31 23"/><path class="g-axis" d="M38 9 L31 23"/><path class="g-axis" d="M13 23 L31 23"/><circle class="g-node" cx="6" cy="7" r="3.4"/><circle class="g-loss" cx="22" cy="4" r="3.4"/><circle class="g-node" cx="38" cy="9" r="3.4"/><circle class="g-node" cx="13" cy="23" r="3.4"/><circle class="g-node" cx="31" cy="23" r="3.4"/></svg> contagion</span><span><svg class="glyph inline" viewBox="0 0 44 28" width="29.92" height="19.04" role="img" aria-label="Tail measure"><title>Tail measure</title><path class="g-loss" d="M2 25 L2 24.5 L3 24.3 L4 24.1 L5 23.7 L6 23.3 L7 22.8 L8 22.2 L9 21.4 L10 20.5 L11 19.4 L12 18.2 L13 16.8 L14 15.4 L15 13.8 L16 12.3 L16 25 Z"/><path class="g-axis" d="M2 25.5 H42"/><path class="g-main" d="M2 24.5 L3 24.3 L4 24.1 L5 23.7 L6 23.3 L7 22.8 L8 22.2 L9 21.4 L10 20.5 L11 19.4 L12 18.2 L13 16.8 L14 15.4 L15 13.8 L16 12.3 L17 10.7 L18 9.1 L19 7.7 L20 6.5 L21 5.4 L22 4.6 L23 4.2 L24 4.0 L25 4.2 L26 4.6 L27 5.4 L28 6.5 L29 7.7 L30 9.1 L31 10.7 L32 12.3 L33 13.8 L34 15.4 L35 16.8 L36 18.2 L37 19.4 L38 20.5 L39 21.4 L40 22.2 L41 22.8 L42 23.3"/></svg> tail measure</span><span><svg class="glyph inline" viewBox="0 0 44 28" width="29.92" height="19.04" role="img" aria-label="Buffer"><title>Buffer</title><path class="g-axis" d="M2 26.5 H42"/><rect class="g-node" x="4" y="15" width="9" height="11"/><rect class="g-buffer" x="4" y="11" width="9" height="3"/><rect class="g-node" x="17" y="13" width="9" height="13"/><rect class="g-buffer" x="17" y="6" width="9" height="6"/><rect class="g-node" x="30" y="14" width="9" height="12"/><rect class="g-buffer" x="30" y="2" width="9" height="11"/></svg> buffer</span></p>
+    </div>
+    <section class="part"><h3>Foundations and bank runs</h3><ol class="weeks" start="1"><li class="week-row">
+  <a class="week-link" href="weeks/week01.html">
+    <span class="week-num" aria-hidden="true">1</span>
+    <span class="week-text"><span class="week-title"><span class="visually-hidden">Week 1: </span>Foundations: leverage, common shocks and externalities</span>
+    <span class="week-blurb">How leverage amplifies a common shock, and why a bank&#x27;s private choice of capital is too low for society.</span></span>
+    <svg class="glyph" viewBox="0 0 44 28" width="44" height="28" role="img" aria-label="Common shock"><title>Common shock</title><path class="g-main" d="M2 4 H18 L22 15 H42"/><path class="g-main" d="M2 9 H18 L22 20 H42"/><path class="g-main" d="M2 14 H18 L22 25 H42"/></svg>
+  </a>
+</li><li class="week-row">
+  <a class="week-link" href="weeks/week02.html">
+    <span class="week-num" aria-hidden="true">2</span>
+    <span class="week-text"><span class="week-title"><span class="visually-hidden">Week 2: </span>Liquidity transformation and bank runs</span>
+    <span class="week-blurb">The deposit contract that insures depositors and invites a run, with Northern Rock in 2007.</span></span>
+    <svg class="glyph" viewBox="0 0 44 28" width="44" height="28" role="img" aria-label="Run"><title>Run</title><path class="g-axis" d="M2 26 H42"/><path class="g-main" d="M2 23 C16 23 17 21 21 13 S27 4 42 4"/></svg>
+  </a>
+</li><li class="week-row">
+  <a class="week-link" href="weeks/week03.html">
+    <span class="week-num" aria-hidden="true">3</span>
+    <span class="week-text"><span class="week-title"><span class="visually-hidden">Week 3: </span>Solvency, information and the lender of last resort</span>
+    <span class="week-blurb">A unique threshold for runs, the illiquid but solvent bank, and Silicon Valley Bank in 2023.</span></span>
+    <svg class="glyph" viewBox="0 0 44 28" width="44" height="28" role="img" aria-label="Run"><title>Run</title><path class="g-axis" d="M2 26 H42"/><path class="g-main" d="M2 23 C16 23 17 21 21 13 S27 4 42 4"/></svg>
+  </a>
+</li></ol></section><section class="part"><h3>Fire sales and networks</h3><ol class="weeks" start="4"><li class="week-row">
+  <a class="week-link" href="weeks/week04.html">
+    <span class="week-num" aria-hidden="true">4</span>
+    <span class="week-text"><span class="week-title"><span class="visually-hidden">Week 4: </span>Fire sales and liquidity spirals</span>
+    <span class="week-blurb">Why banks sell together, how prices amplify the first loss, and the sovereign bonds of European banks.</span></span>
+    <svg class="glyph" viewBox="0 0 44 28" width="44" height="28" role="img" aria-label="Spiral"><title>Spiral</title><path class="g-main" d="M38.9 14.0 L38.1 17.2 L36.2 20.1 L33.4 22.4 L29.9 24.2 L26.0 25.2 L22.0 25.4 L18.1 24.8 L14.6 23.5 L11.7 21.6 L9.6 19.3 L8.4 16.7 L8.2 14.0 L8.9 11.4 L10.5 9.1 L12.8 7.2 L15.6 5.8 L18.8 5.0 L22.0 4.9 L25.1 5.4 L27.9 6.5 L30.1 8.0 L31.7 9.8 L32.6 11.9 L32.7 14.0 L32.1 16.0 L30.9 17.8 L29.1 19.2 L26.9 20.2 L24.4 20.8 L22.0 20.8 L19.7 20.4 L17.7 19.6 L16.0 18.4 L14.9 17.0 L14.3 15.5 L14.3 14.0 L14.8 12.6 L15.8 11.3 L17.1 10.4 L18.7 9.7 L20.3 9.4 L22.0 9.5 L23.5 9.8 L24.8 10.4 L25.8 11.2 L26.4 12.1 L26.7 13.1 L26.6 14.0 L26.2 14.8 L25.5 15.5 L24.7 16.0 L23.8 16.3 L22.9 16.4 L22.0 16.3 L21.3 16.0 L20.7 15.6 L20.4 15.2 L20.2 14.8 L20.3 14.3 L20.5 14.0"/></svg>
+  </a>
+</li><li class="week-row">
+  <a class="week-link" href="weeks/week05.html">
+    <span class="week-num" aria-hidden="true">5</span>
+    <span class="week-text"><span class="week-title"><span class="visually-hidden">Week 5: </span>Interbank networks and clearing payments</span>
+    <span class="week-blurb">Who pays whom when a bank fails: the clearing vector, default cascades and reconstructed exposures.</span></span>
+    <svg class="glyph" viewBox="0 0 44 28" width="44" height="28" role="img" aria-label="Contagion"><title>Contagion</title><path class="g-axis" d="M6 7 L22 4"/><path class="g-axis" d="M22 4 L38 9"/><path class="g-axis" d="M6 7 L13 23"/><path class="g-axis" d="M22 4 L13 23"/><path class="g-axis" d="M22 4 L31 23"/><path class="g-axis" d="M38 9 L31 23"/><path class="g-axis" d="M13 23 L31 23"/><circle class="g-node" cx="6" cy="7" r="3.4"/><circle class="g-loss" cx="22" cy="4" r="3.4"/><circle class="g-node" cx="38" cy="9" r="3.4"/><circle class="g-node" cx="13" cy="23" r="3.4"/><circle class="g-node" cx="31" cy="23" r="3.4"/></svg>
+  </a>
+</li><li class="week-row">
+  <a class="week-link" href="weeks/week06.html">
+    <span class="week-num" aria-hidden="true">6</span>
+    <span class="week-text"><span class="week-title"><span class="visually-hidden">Week 6: </span>Network structure and the limits of diversification</span>
+    <span class="week-blurb">Why a dense network absorbs small shocks and spreads large ones, and how to simulate it.</span></span>
+    <svg class="glyph" viewBox="0 0 44 28" width="44" height="28" role="img" aria-label="Contagion"><title>Contagion</title><path class="g-axis" d="M6 7 L22 4"/><path class="g-axis" d="M22 4 L38 9"/><path class="g-axis" d="M6 7 L13 23"/><path class="g-axis" d="M22 4 L13 23"/><path class="g-axis" d="M22 4 L31 23"/><path class="g-axis" d="M38 9 L31 23"/><path class="g-axis" d="M13 23 L31 23"/><circle class="g-node" cx="6" cy="7" r="3.4"/><circle class="g-loss" cx="22" cy="4" r="3.4"/><circle class="g-node" cx="38" cy="9" r="3.4"/><circle class="g-node" cx="13" cy="23" r="3.4"/><circle class="g-node" cx="31" cy="23" r="3.4"/></svg>
+  </a>
+</li></ol></section><section class="part"><h3>Measurement with market prices</h3><ol class="weeks" start="7"><li class="week-row">
+  <a class="week-link" href="weeks/week07.html">
+    <span class="week-num" aria-hidden="true">7</span>
+    <span class="week-text"><span class="week-title"><span class="visually-hidden">Week 7: </span>Tail risk and CoVaR</span>
+    <span class="week-blurb">Value at risk, quantile regression and the tail of the market when one industry is in distress.</span></span>
+    <svg class="glyph" viewBox="0 0 44 28" width="44" height="28" role="img" aria-label="Tail measure"><title>Tail measure</title><path class="g-loss" d="M2 25 L2 24.5 L3 24.3 L4 24.1 L5 23.7 L6 23.3 L7 22.8 L8 22.2 L9 21.4 L10 20.5 L11 19.4 L12 18.2 L13 16.8 L14 15.4 L15 13.8 L16 12.3 L16 25 Z"/><path class="g-axis" d="M2 25.5 H42"/><path class="g-main" d="M2 24.5 L3 24.3 L4 24.1 L5 23.7 L6 23.3 L7 22.8 L8 22.2 L9 21.4 L10 20.5 L11 19.4 L12 18.2 L13 16.8 L14 15.4 L15 13.8 L16 12.3 L17 10.7 L18 9.1 L19 7.7 L20 6.5 L21 5.4 L22 4.6 L23 4.2 L24 4.0 L25 4.2 L26 4.6 L27 5.4 L28 6.5 L29 7.7 L30 9.1 L31 10.7 L32 12.3 L33 13.8 L34 15.4 L35 16.8 L36 18.2 L37 19.4 L38 20.5 L39 21.4 L40 22.2 L41 22.8 L42 23.3"/></svg>
+  </a>
+</li><li class="week-row">
+  <a class="week-link" href="weeks/week08.html">
+    <span class="week-num" aria-hidden="true">8</span>
+    <span class="week-text"><span class="week-title"><span class="visually-hidden">Week 8: </span>Expected capital shortfall: MES and SRISK</span>
+    <span class="week-blurb">Marginal expected shortfall, dynamic volatility and the capital a bank would lack in a crisis.</span></span>
+    <svg class="glyph" viewBox="0 0 44 28" width="44" height="28" role="img" aria-label="Tail measure"><title>Tail measure</title><path class="g-loss" d="M2 25 L2 24.5 L3 24.3 L4 24.1 L5 23.7 L6 23.3 L7 22.8 L8 22.2 L9 21.4 L10 20.5 L11 19.4 L12 18.2 L13 16.8 L14 15.4 L15 13.8 L16 12.3 L16 25 Z"/><path class="g-axis" d="M2 25.5 H42"/><path class="g-main" d="M2 24.5 L3 24.3 L4 24.1 L5 23.7 L6 23.3 L7 22.8 L8 22.2 L9 21.4 L10 20.5 L11 19.4 L12 18.2 L13 16.8 L14 15.4 L15 13.8 L16 12.3 L17 10.7 L18 9.1 L19 7.7 L20 6.5 L21 5.4 L22 4.6 L23 4.2 L24 4.0 L25 4.2 L26 4.6 L27 5.4 L28 6.5 L29 7.7 L30 9.1 L31 10.7 L32 12.3 L33 13.8 L34 15.4 L35 16.8 L36 18.2 L37 19.4 L38 20.5 L39 21.4 L40 22.2 L41 22.8 L42 23.3"/></svg>
+  </a>
+</li></ol></section><section class="part"><h3>Regulation and stress testing</h3><ol class="weeks" start="9"><li class="week-row">
+  <a class="week-link" href="weeks/week09.html">
+    <span class="week-num" aria-hidden="true">9</span>
+    <span class="week-text"><span class="week-title"><span class="visually-hidden">Week 9: </span>Macroprudential regulation</span>
+    <span class="week-blurb">Which instrument corrects which failure: risk weights, systemic surcharges and the credit gap.</span></span>
+    <svg class="glyph" viewBox="0 0 44 28" width="44" height="28" role="img" aria-label="Buffer"><title>Buffer</title><path class="g-axis" d="M2 26.5 H42"/><rect class="g-node" x="4" y="15" width="9" height="11"/><rect class="g-buffer" x="4" y="11" width="9" height="3"/><rect class="g-node" x="17" y="13" width="9" height="13"/><rect class="g-buffer" x="17" y="6" width="9" height="6"/><rect class="g-node" x="30" y="14" width="9" height="12"/><rect class="g-buffer" x="30" y="2" width="9" height="11"/></svg>
+  </a>
+</li><li class="week-row">
+  <a class="week-link" href="weeks/week10.html">
+    <span class="week-num" aria-hidden="true">10</span>
+    <span class="week-text"><span class="week-title"><span class="visually-hidden">Week 10: </span>Stress testing and synthesis</span>
+    <span class="week-blurb">Scenario, second-round losses and reverse stress tests, with the 2025 EU-wide stress test.</span></span>
+    <svg class="glyph" viewBox="0 0 44 28" width="44" height="28" role="img" aria-label="Buffer"><title>Buffer</title><path class="g-axis" d="M2 26.5 H42"/><rect class="g-node" x="4" y="15" width="9" height="11"/><rect class="g-buffer" x="4" y="11" width="9" height="3"/><rect class="g-node" x="17" y="13" width="9" height="13"/><rect class="g-buffer" x="17" y="6" width="9" height="6"/><rect class="g-node" x="30" y="14" width="9" height="12"/><rect class="g-buffer" x="30" y="2" width="9" height="11"/></svg>
+  </a>
+</li></ol></section>
+  </div>
+</section>
+
+<section id="materials" class="materials">
+  <div class="wrap materials-grid">
+    <div>
+      <h2>Using the materials</h2>
+      <p>Read the lecture notes before each session. The first four chapters develop the theory, and the last one applies it to a study case. The problem set uses the Excel workbook of the week. The notebook reproduces every figure and number of the study case from the same workbook.</p>
+      <p>Notebooks need Python 3.12 or later with numpy, pandas, scipy, statsmodels, matplotlib, networkx and openpyxl. You can view them online, download them, or open them in Google Colab from each week's page. The notebook of Week 7 downloads two series from FRED.</p>
+    </div>
+    <div class="download-panel">
+      <h3>Download everything</h3>
+      <p>All PDFs, LaTeX sources, workbooks and notebooks in one archive.</p>
+      <a class="button primary" href="downloads/systemic-risk-course.zip">Download the course archive (13.0 MB)</a>
+      <p class="small"><a href="syllabus.html">Syllabus</a> &middot; <a href="materials/00_course_syllabus.pdf">Syllabus PDF</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p><strong>Systemic Risk: Mechanisms, Measurement and Regulation</strong><br>Mathis Mourey. Ten weeks of lecture notes, problem sets, solution sets, workbooks and Python notebooks.</p>
+    <p>Simulated data are labelled as simulated in every document. The sheet README of each workbook names the source of the real data, whose rights remain with their owners.</p>
+  </div>
+</footer>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>
+window.KATEX_MACROS = {"\\E":"\\mathbb{E}","\\Var":"\\operatorname{Var}","\\Cov":"\\operatorname{Cov}","\\med":"\\operatorname{med}","\\argmin":"\\operatorname*{arg\\,min}","\\1":"\\mathbf{1}","\\bm":"\\boldsymbol{#1}"};
+</script>
+<script defer src="assets/site.js"></script>
+</body>
+</html>

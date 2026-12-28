@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 2: Liquidity transformation and bank runs | Systemic Risk</title>
+<meta name="description" content="Week 2 of Systemic Risk: The deposit contract that insures depositors and invites a run, with Northern Rock in 2007.">
+<meta property="og:title" content="Week 2: Liquidity transformation and bank runs | Systemic Risk">
+<meta property="og:description" content="Week 2 of Systemic Risk: The deposit contract that insures depositors and invites a run, with Northern Rock in 2007.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="../index.html">Systemic Risk</a>
+    <nav aria-label="Main"><a href="../index.html#schedule">Schedule</a><a href="../syllabus.html">Syllabus</a><a href="../index.html#materials">Materials</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Course</a> <span aria-hidden="true">/</span> <a href="../index.html#schedule">Foundations and bank runs</a> <span aria-hidden="true">/</span> <span>Week 2</span></nav>
+  <header class="week-header">
+    <span class="big-num" aria-hidden="true">2</span>
+    <div>
+      <h1><span class="visually-hidden">Week 2: </span>Liquidity transformation and bank runs</h1>
+      <p class="week-lede">The deposit contract that insures depositors and invites a run, with Northern Rock in 2007.</p>
+    </div>
+  </header>
+  <div class="week-layout">
+    <article class="week-main prose">
+      <h2>Learning objectives</h2>
+      <p>By the end of the week you should be able to:</p>
+      <ol class="objectives"><li>derive the optimal deposit contract and the condition for the existence of a run equilibrium</li><li>compute the withdrawal threshold beyond which waiting is no longer optimal</li><li>evaluate suspension of convertibility and deposit insurance as remedies for runs</li></ol>
+      <h2>Key ideas</h2>
+      <div class="idea"><h3>Gains from pooling</h3><p>If <span class="math inline">\lambda&lt;1</span>, an individual investor cannot obtain <span class="math inline">c_1=1</span> and <span class="math inline">c_2=R</span> together. A group that knows the share <span class="math inline">\pi</span> can offer every payment pair on <span class="math display">\pi c_1+\frac{(1-\pi)c_2}{R}=1,\qquad\text{which includes }(1,R).</span></p></div><div class="idea"><h3>The optimal deposit contract</h3><p>With <span class="math inline">\gamma&gt;1</span>, the optimal contract satisfies <span class="math inline">u&#39;(c_1^*)=R\,u&#39;(c_2^*)</span> and <span class="math display">c_1^*=\frac{1}{\pi+(1-\pi)R^{1/\gamma-1}},\qquad 1&lt;c_1^*&lt;c_2^*&lt;R .</span></p></div><div class="idea"><h3>Existence and threshold of a run</h3><p>A run equilibrium exists if and only if <span class="math display">c_1&gt;y+\lambda(1-y)\iff\hat n&lt;1,\qquad\text{with}\qquad \hat n=\frac{R(1-y)+Ry/\lambda-c_1}{c_1\,(R/\lambda-1)} .</span> For <span class="math inline">\gamma&gt;1</span> and <span class="math inline">\lambda\le1</span>, the optimal deposit contract always admits a run.</p></div><div class="idea"><h3>Remedies</h3><p>Suspension after <span class="math inline">n_s</span> withdrawals removes the run if <span class="math inline">\pi\le n_s\le\hat n</span> and <span class="math inline">\pi</span> is known. Full insurance removes it for any <span class="math inline">\pi</span>. With an uninsured share <span class="math inline">\eta</span>, a run is excluded if and only if <span class="math display">\eta\le\hat\eta=\frac{\hat n-\pi}{1-\pi}.</span></p></div>
+      <h2>Topics in the lecture notes</h2>
+      <ol class="topics"><li>Demand for liquidity</li><li>The optimal deposit contract</li><li>Runs as a second equilibrium</li><li>Suspension, insurance and uninsured deposits</li><li>Study case: Northern Rock, 2007</li></ol>
+      <h2>Study case: Northern Rock, 2007</h2>
+      <p>Northern Rock was a British mortgage bank. On 13 September 2007, the press reported that it had asked the Bank of England for support, and queues formed at its branches on the next day <span class="citation" data-cites="treasury2008">(House of Commons Treasury Committee 2008)</span>. Depositors withdrew about GBP 4.6 billion within a few days, and on 17 September the government announced a guarantee of deposits <span class="citation" data-cites="nao2009">(National Audit Office 2009)</span>. A supervisor reviews the episode and asks: which depositors and creditors ran on Northern Rock, and does the model of the week describe them? The images of the queues suggest a run by retail depositors. The balance sheet permits a check.</p>
+      <h2>Core readings</h2>
+      <ul class="refs"><li>Diamond, Douglas W., and Philip H. Dybvig. 1983. <span>“<span class="nocase">Bank Runs, Deposit Insurance, and Liquidity</span>.”</span> <em>Journal of Political Economy</em> 91 (3): 401–19. <a href="https://doi.org/10.1086/261155">https://doi.org/10.1086/261155</a>.</li><li>Shin, Hyun Song. 2009. <span>“<span class="nocase">Reflections on Northern Rock: The Bank Run that Heralded the Global Financial Crisis</span>.”</span> <em>Journal of Economic Perspectives</em> 23 (1): 101–19. <a href="https://doi.org/10.1257/jep.23.1.101">https://doi.org/10.1257/jep.23.1.101</a>.</li></ul>
+      <h2>Discussion questions</h2>
+      <ol>
+<li><p>Was partial insurance of retail deposits relevant to the outcome? Use the critical values of Table 3 of the lecture notes.</p></li>
+<li><p>Which assumption of the model fits wholesale funding least well? Consider maturity, the size of each creditor and the information that creditors hold.</p></li>
+<li><p>The balance sheets are six months apart. What does this imply for the claim that the retail queue caused the failure, or that it followed it? Which data would settle the question?</p></li>
+</ol>
+    </article>
+    <aside class="week-side" aria-label="Materials for week 2">
+      <div class="side-block">
+        <h2>Materials</h2>
+        <ul class="mats"><li class="mat mat-pdf"><a href="../materials/week02/week02_lecture_notes.pdf">Lecture notes</a><span class="meta">PDF, 15 pages</span></li><li class="mat mat-pdf"><a href="../materials/week02/week02_problem_set.pdf">Problem set</a><span class="meta">PDF, 3 pages</span></li><li class="mat mat-pdf"><a href="../materials/week02/week02_solutions.pdf">Solution set</a><span class="meta">PDF, 6 pages</span></li><li class="mat mat-xlsx"><a href="../materials/week02/week02_data.xlsx">Data workbook</a><span class="meta">Excel, 12 kB</span></li></ul>
+      </div>
+      <div class="side-block">
+        <h2>Study-case notebook</h2>
+        <ul class="mats"><li class="mat mat-view"><a href="../notebooks/week02.html">View the notebook</a><span class="meta">Rendered with outputs</span></li><li class="mat mat-ipynb"><a href="../materials/week02/week02_case_study.ipynb">Download notebook</a><span class="meta">Jupyter, 119 kB</span></li><li class="mat mat-colab" data-colab="docs/materials/week02/week02_case_study.ipynb" hidden><a href="#">Open in Google Colab</a><span class="meta">Runs in the browser</span></li></ul>
+      </div>
+      <div class="side-block quiet">
+        <h2>Sources</h2>
+        <ul class="mats"><li class="mat mat-tex"><a href="../materials/week02/week02_lecture_notes.tex">Notes source</a><span class="meta">LaTeX</span></li><li class="mat mat-tex"><a href="../materials/week02/week02_problem_set.tex">Problem set source</a><span class="meta">LaTeX</span></li><li class="mat mat-tex"><a href="../materials/week02/week02_solutions.tex">Solution set source</a><span class="meta">LaTeX</span></li></ul>
+      </div>
+      <div class="side-block quiet shape">
+        <svg class="glyph large" viewBox="0 0 44 28" width="88" height="56" role="img" aria-label="Run"><title>Run</title><path class="g-axis" d="M2 26 H42"/><path class="g-main" d="M2 23 C16 23 17 21 21 13 S27 4 42 4"/></svg>
+        <p>Mechanism of the week: a run, in which withdrawals jump once enough creditors expect others to leave.</p>
+      </div>
+    </aside>
+  </div>
+  <nav class="pagers" aria-label="Week navigation"><a class="pager prev" href="week01.html"><span>Previous</span>Week 1: Foundations: leverage, common shocks and externalities</a><a class="pager next" href="week03.html"><span>Next</span>Week 3: Solvency, information and the lender of last resort</a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p><strong>Systemic Risk: Mechanisms, Measurement and Regulation</strong><br>Mathis Mourey. Ten weeks of lecture notes, problem sets, solution sets, workbooks and Python notebooks.</p>
+    <p>Simulated data are labelled as simulated in every document. The sheet README of each workbook names the source of the real data, whose rights remain with their owners.</p>
+  </div>
+</footer>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>
+window.KATEX_MACROS = {"\\E":"\\mathbb{E}","\\Var":"\\operatorname{Var}","\\Cov":"\\operatorname{Cov}","\\med":"\\operatorname{med}","\\argmin":"\\operatorname*{arg\\,min}","\\1":"\\mathbf{1}","\\bm":"\\boldsymbol{#1}"};
+</script>
+<script defer src="../assets/site.js"></script>
+</body>
+</html>

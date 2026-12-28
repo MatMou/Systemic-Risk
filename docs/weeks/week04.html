@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 4: Fire sales and liquidity spirals | Systemic Risk</title>
+<meta name="description" content="Week 4 of Systemic Risk: Why banks sell together, how prices amplify the first loss, and the sovereign bonds of European banks.">
+<meta property="og:title" content="Week 4: Fire sales and liquidity spirals | Systemic Risk">
+<meta property="og:description" content="Week 4 of Systemic Risk: Why banks sell together, how prices amplify the first loss, and the sovereign bonds of European banks.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="../index.html">Systemic Risk</a>
+    <nav aria-label="Main"><a href="../index.html#schedule">Schedule</a><a href="../syllabus.html">Syllabus</a><a href="../index.html#materials">Materials</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Course</a> <span aria-hidden="true">/</span> <a href="../index.html#schedule">Fire sales and networks</a> <span aria-hidden="true">/</span> <span>Week 4</span></nav>
+  <header class="week-header">
+    <span class="big-num" aria-hidden="true">4</span>
+    <div>
+      <h1><span class="visually-hidden">Week 4: </span>Fire sales and liquidity spirals</h1>
+      <p class="week-lede">Why banks sell together, how prices amplify the first loss, and the sovereign bonds of European banks.</p>
+    </div>
+  </header>
+  <div class="week-layout">
+    <article class="week-main prose">
+      <h2>Learning objectives</h2>
+      <p>By the end of the week you should be able to:</p>
+      <ol class="objectives"><li>derive asset sales under a leverage target and the multiplier of a price spiral</li><li>compute fire-sale losses in a system with many banks and assets</li><li>compare banks by their contribution to aggregate vulnerability</li></ol>
+      <h2>Key ideas</h2>
+      <div class="idea"><h3>Sales under a leverage target</h3><p>A bank that restores its leverage target after a proportional loss <span class="math inline">s</span> sells assets worth <span class="math display">Q=(\ell-1)\,s\,A .</span></p></div><div class="idea"><h3>The spiral multiplier</h3><p>With a leverage target <span class="math inline">\ell</span> and linear price impact <span class="math inline">\psi</span>, an initial price fall <span class="math inline">\delta_0</span> leads to <span class="math display">\delta=\frac{\delta_0}{1-\psi(\ell-1)A}\quad\text{if}\quad\ell&lt;\ell^{c}=1+\frac{1}{\psi A}.</span> For <span class="math inline">\ell\ge\ell^c</span>, the spiral does not converge.</p></div><div class="idea"><h3>Loss and margin spirals</h3><p>An investor at the margin constraint sells <span class="math display">Q=\left(\frac1m-1\right)sA+(E-sA)\left(\frac1m-\frac1{m&#39;}\right).</span> If margins react to prices, both spirals add up in the denominator of the multiplier (3.5) of the lecture notes.</p></div><div class="idea"><h3>Aggregate vulnerability and systemicness</h3><p><span class="math display">AV=\sum_{i=1}^NSY_i,\qquad SY_i=\underbrace{\frac{A_i}{\bm1&#39;\bm E}}_{\text{size}}\times\underbrace{(\ell_i-1)}_{\text{leverage}}\times\underbrace{(\bm w_i&#39;\bm s)}_{\text{exposure}}\times\underbrace{\sum_kw_{ik}\psi_kH_k}_{\text{linkage}} .</span></p></div>
+      <h2>Topics in the lecture notes</h2>
+      <ol class="topics"><li>Leverage targeting</li><li>Price impact and the spiral multiplier</li><li>Margins and funding liquidity</li><li>Fire sales with many banks</li><li>Study case: common sovereign exposures of European banks</li></ol>
+      <h2>Study case: common sovereign exposures of European banks</h2>
+      <p>Large European banks hold the debt of the same governments. A macroprudential authority wants to know which of them matter most for the others if the price of this debt falls. The question is: which banks would transmit the largest losses to others if sovereign bond prices fell and banks restored their leverage? Chapter 4 supplies the measure, and the four factors of (4.6) of the lecture notes explain the ranking.</p>
+      <h2>Core readings</h2>
+      <ul class="refs"><li>Greenwood, Robin, Augustin Landier, and David Thesmar. 2015. <span>“<span class="nocase">Vulnerable banks</span>.”</span> <em>Journal of Financial Economics</em> 115 (3): 471–85. <a href="https://doi.org/10.1016/j.jfineco.2014.11.006">https://doi.org/10.1016/j.jfineco.2014.11.006</a>.</li><li>Adrian, Tobias, and Hyun Song Shin. 2010. <span>“<span class="nocase">Liquidity and leverage</span>.”</span> <em>Journal of Financial Intermediation</em> 19 (3): 418–37. <a href="https://doi.org/10.1016/j.jfi.2008.12.002">https://doi.org/10.1016/j.jfi.2008.12.002</a>.</li><li>Brunnermeier, Markus K., and Lasse Heje Pedersen. 2009. <span>“<span class="nocase">Market Liquidity and Funding Liquidity</span>.”</span> <em>Review of Financial Studies</em> 22 (6): 2201–38. <a href="https://doi.org/10.1093/rfs/hhn098">https://doi.org/10.1093/rfs/hhn098</a>.</li></ul>
+      <h2>Discussion questions</h2>
+      <ol>
+<li><p>How do central bank purchases of government bonds enter the model? Which matrix changes, and what is the effect on <span class="math inline">AV</span>?</p></li>
+<li><p>Why might banks sell liquid assets first? What does the comparison of the two rules imply for the liquidity requirement of week 3?</p></li>
+<li><p>With proportional sales, the largest contributor to aggregate vulnerability is not the largest bank, and the answer changes with the rule for sales. Should the authority impose additional capital on the largest contributor, limit its sovereign exposure, or do neither?</p></li>
+</ol>
+    </article>
+    <aside class="week-side" aria-label="Materials for week 4">
+      <div class="side-block">
+        <h2>Materials</h2>
+        <ul class="mats"><li class="mat mat-pdf"><a href="../materials/week04/week04_lecture_notes.pdf">Lecture notes</a><span class="meta">PDF, 14 pages</span></li><li class="mat mat-pdf"><a href="../materials/week04/week04_problem_set.pdf">Problem set</a><span class="meta">PDF, 3 pages</span></li><li class="mat mat-pdf"><a href="../materials/week04/week04_solutions.pdf">Solution set</a><span class="meta">PDF, 5 pages</span></li><li class="mat mat-xlsx"><a href="../materials/week04/week04_data.xlsx">Data workbook</a><span class="meta">Excel, 24 kB</span></li></ul>
+      </div>
+      <div class="side-block">
+        <h2>Study-case notebook</h2>
+        <ul class="mats"><li class="mat mat-view"><a href="../notebooks/week04.html">View the notebook</a><span class="meta">Rendered with outputs</span></li><li class="mat mat-ipynb"><a href="../materials/week04/week04_case_study.ipynb">Download notebook</a><span class="meta">Jupyter, 117 kB</span></li><li class="mat mat-colab" data-colab="docs/materials/week04/week04_case_study.ipynb" hidden><a href="#">Open in Google Colab</a><span class="meta">Runs in the browser</span></li></ul>
+      </div>
+      <div class="side-block quiet">
+        <h2>Sources</h2>
+        <ul class="mats"><li class="mat mat-tex"><a href="../materials/week04/week04_lecture_notes.tex">Notes source</a><span class="meta">LaTeX</span></li><li class="mat mat-tex"><a href="../materials/week04/week04_problem_set.tex">Problem set source</a><span class="meta">LaTeX</span></li><li class="mat mat-tex"><a href="../materials/week04/week04_solutions.tex">Solution set source</a><span class="meta">LaTeX</span></li></ul>
+      </div>
+      <div class="side-block quiet shape">
+        <svg class="glyph large" viewBox="0 0 44 28" width="88" height="56" role="img" aria-label="Spiral"><title>Spiral</title><path class="g-main" d="M38.9 14.0 L38.1 17.2 L36.2 20.1 L33.4 22.4 L29.9 24.2 L26.0 25.2 L22.0 25.4 L18.1 24.8 L14.6 23.5 L11.7 21.6 L9.6 19.3 L8.4 16.7 L8.2 14.0 L8.9 11.4 L10.5 9.1 L12.8 7.2 L15.6 5.8 L18.8 5.0 L22.0 4.9 L25.1 5.4 L27.9 6.5 L30.1 8.0 L31.7 9.8 L32.6 11.9 L32.7 14.0 L32.1 16.0 L30.9 17.8 L29.1 19.2 L26.9 20.2 L24.4 20.8 L22.0 20.8 L19.7 20.4 L17.7 19.6 L16.0 18.4 L14.9 17.0 L14.3 15.5 L14.3 14.0 L14.8 12.6 L15.8 11.3 L17.1 10.4 L18.7 9.7 L20.3 9.4 L22.0 9.5 L23.5 9.8 L24.8 10.4 L25.8 11.2 L26.4 12.1 L26.7 13.1 L26.6 14.0 L26.2 14.8 L25.5 15.5 L24.7 16.0 L23.8 16.3 L22.9 16.4 L22.0 16.3 L21.3 16.0 L20.7 15.6 L20.4 15.2 L20.2 14.8 L20.3 14.3 L20.5 14.0"/></svg>
+        <p>Mechanism of the week: a spiral, in which sales lower prices and lower prices force new sales.</p>
+      </div>
+    </aside>
+  </div>
+  <nav class="pagers" aria-label="Week navigation"><a class="pager prev" href="week03.html"><span>Previous</span>Week 3: Solvency, information and the lender of last resort</a><a class="pager next" href="week05.html"><span>Next</span>Week 5: Interbank networks and clearing payments</a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p><strong>Systemic Risk: Mechanisms, Measurement and Regulation</strong><br>Mathis Mourey. Ten weeks of lecture notes, problem sets, solution sets, workbooks and Python notebooks.</p>
+    <p>Simulated data are labelled as simulated in every document. The sheet README of each workbook names the source of the real data, whose rights remain with their owners.</p>
+  </div>
+</footer>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>
+window.KATEX_MACROS = {"\\E":"\\mathbb{E}","\\Var":"\\operatorname{Var}","\\Cov":"\\operatorname{Cov}","\\med":"\\operatorname{med}","\\argmin":"\\operatorname*{arg\\,min}","\\1":"\\mathbf{1}","\\bm":"\\boldsymbol{#1}"};
+</script>
+<script defer src="../assets/site.js"></script>
+</body>
+</html>
