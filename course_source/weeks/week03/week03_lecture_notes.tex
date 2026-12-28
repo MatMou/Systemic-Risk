@@ -1,0 +1,469 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{coursestyle}
+\setcourse{[COURSE CODE]}{Systemic Risk}
+\setdocument{Week 3}{Lecture notes}
+\InputIfFileExists{numbers.tex}{}{}
+\InputIfFileExists{theory_numbers.tex}{}{}
+
+\title{\textbf{Week 3: Solvency, information and the lender of last resort}\\[4pt]\large Lecture notes}
+\author{Mathis Mourey\thanks{The Hague University of Applied Sciences (THUAS), The Hague, The Netherlands; Universit\'e Grenoble Alpes, Grenoble, France.}}
+\date{[ACADEMIC YEAR]}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{objectives}
+By the end of this week, you will be able to:
+\begin{enumerate}[label={W3.\arabic*},leftmargin=3.8em]
+  \item derive the critical fundamental below which a bank fails (Bloom: Analyse; serves CLO2);
+  \item distinguish insolvency from illiquidity in terms of model thresholds (Bloom: Understand; serves CLO1);
+  \item evaluate liquidity requirements and last-resort lending with these thresholds (Bloom: Evaluate; serves CLO6).
+\end{enumerate}
+\end{objectives}
+
+\paragraph{Prerequisites.}
+Week 1 defined equity as the difference between assets and debt, and default as negative equity (week 1, eqs.~(2.1) and (2.5)). Week 2 showed that withdrawals are strategic complements and that a run is one of two equilibria (week 2, eqs.~(3.4) and (3.10)). This week makes the value of assets uncertain and obtains a single equilibrium.
+
+\paragraph{Notation.}
+\Cref{tab:notation} lists the symbols of the week. The withdrawing share $n$ has the same meaning as in week 2, but here it refers to uninsured creditors only.
+
+\begin{table}[H]
+\centering\small
+\caption{Notation introduced in week 3.}\label{tab:notation}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Symbol & Meaning & Unit or domain \\
+\midrule
+$\theta$ & Fundamental: value of risky assets per unit of par & gross return \\
+$x_j,\ \sigma_\varepsilon$ & Private signal of creditor $j$, standard deviation of its error & gross return \\
+$x^*$ & Signal below which creditors withdraw & gross return \\
+$n(\theta)$ & Share of uninsured creditors who withdraw & $[0,1]$ \\
+$w,\ l$ & Gain from staying if the bank survives, loss if it fails & per unit of claim \\
+$g$ & Critical failure probability of a creditor & $(0,1)$ \\
+$C,\ I$ & Cash, par value of risky assets & currency \\
+$D,\ S$ & Uninsured short-term debt, stable debt & currency \\
+$\kappa$ & Sale discount: the sale price is $\theta/(1+\kappa)$ & $\kappa\ge0$ \\
+$\theta_s$ & Solvency threshold & gross return \\
+$\theta^*$ & Failure threshold in equilibrium & gross return \\
+$r_c,\ p_I$ & Return given up on cash, probability of the illiquid region & rate; probability \\
+$H$ & Total cost of the failure of a solvent bank & currency \\
+$i_L$ & Interest rate on a last-resort loan & rate \\
+$\mathcal D,\ \Delta i$ & Modified duration, change in the interest rate & years; rate \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{From multiple equilibria to a unique threshold}\label{sec:ch1}
+Week 2 left the choice between two equilibria to beliefs that the model did not explain. This chapter introduces information about the value of assets and derives what a creditor believes about the actions of others.
+
+\subsection{Information and payoffs}
+A bank has many uninsured creditors. Each decides at date 1 whether to withdraw or to stay until date 2. The value of the bank's risky assets depends on a random variable $\theta$.
+
+\begin{definition}[Fundamental]\label{def:theta}
+The fundamental $\theta$ is the value at date 2 of one unit (at par) of the risky assets of the bank. A value $\theta=1$ means that the assets are worth their par value.
+\end{definition}
+
+\begin{assumption}[Private signals]\label{ass:signal}
+Creditor $j$ observes a private signal
+\begin{equation}\label{eq:signal}
+  x_j=\theta+\sigma_\varepsilon\varepsilon_j,\qquad \varepsilon_j\sim N(0,1),
+\end{equation}
+where the errors are independent across creditors and independent of $\theta$. Before the signal, creditors have no information about $\theta$ (a diffuse prior).
+\end{assumption}
+
+Signals differ a little across creditors. Each knows that others have seen something similar but not identical. With a diffuse prior, the belief of creditor $j$ after the signal is
+\begin{equation}\label{eq:posterior}
+  \theta\mid x_j\sim N\!\left(x_j,\sigma_\varepsilon^2\right).
+\end{equation}
+
+A creditor who stays gains $w>0$ compared with withdrawing if the bank survives, for instance because the claim pays interest. The creditor loses $l>0$ if the bank fails. Let $P$ be the probability that the creditor assigns to failure. Staying has the expected gain $(1-P)w-Pl$ over withdrawing. The creditor withdraws if this gain is negative:
+\begin{equation}\label{eq:g}
+  P>g,\qquad g=\frac{w}{w+l}.
+\end{equation}
+The critical probability $g$ is small if the creditor gains little from staying and could lose much.
+
+\subsection{Threshold strategies}
+\begin{definition}[Threshold strategy]\label{def:threshold}
+Under a threshold strategy $x^*$, a creditor withdraws if $x_j<x^*$ and stays otherwise.
+\end{definition}
+
+The strategy is natural, because a low signal indicates a low fundamental. We suppose that all creditors use the same $x^*$ and compute the share who withdraw at a given $\theta$. Because there are many creditors, this share equals the probability that one signal falls below $x^*$:
+\begin{equation}\label{eq:nx}
+  n(\theta)=\Pr(x_j<x^*\mid\theta)=\Pr\!\left(\varepsilon_j<\frac{x^*-\theta}{\sigma_\varepsilon}\right)=\Phi\!\left(\frac{x^*-\theta}{\sigma_\varepsilon}\right).
+\end{equation}
+Withdrawals decrease with the fundamental. \Cref{fig:withdrawals} shows that the decrease becomes more abrupt as signals become more precise.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.74\linewidth]{figures/theory_withdrawals.pdf}
+\caption{Share of creditors who withdraw, equation \eqref{eq:nx}, for a threshold $x^*=1$ and two levels of noise.}\label{fig:withdrawals}
+\end{figure}
+
+\subsection{What the marginal creditor believes}
+Consider the creditor whose signal is exactly $x^*$. This creditor does not know $\theta$, and therefore does not know $n(\theta)$. We derive his or her belief about $n(\theta)$. For any $z\in(0,1)$, equation \eqref{eq:nx} and the fact that $n(\theta)$ decreases in $\theta$ give
+\begin{equation}\label{eq:lap1}
+  n(\theta)\le z\iff\frac{x^*-\theta}{\sigma_\varepsilon}\le\Phi^{-1}(z)\iff\theta\ge x^*-\sigma_\varepsilon\Phi^{-1}(z).
+\end{equation}
+By \eqref{eq:posterior}, the marginal creditor believes that $(\theta-x^*)/\sigma_\varepsilon$ is standard normal. The probability of the event in \eqref{eq:lap1} is
+\begin{equation}\label{eq:lap2}
+  \Pr\!\left(\frac{\theta-x^*}{\sigma_\varepsilon}\ge-\Phi^{-1}(z)\right)=1-\Phi\!\left(-\Phi^{-1}(z)\right)=\Phi\!\left(\Phi^{-1}(z)\right)=z ,
+\end{equation}
+where the second equality uses the symmetry of the normal distribution.
+
+\begin{keyresult}[Key result 1: the belief of the marginal creditor]
+A creditor with signal $x^*$ believes that the share of withdrawals is uniformly distributed on $[0,1]$:
+\begin{equation*}
+  \Pr\left(n(\theta)\le z\mid x_j=x^*\right)=z\qquad\text{for every }z\in(0,1).
+\end{equation*}
+\end{keyresult}
+
+\paragraph{Reading the formula.}
+The marginal creditor considers every level of withdrawals equally likely. The noise $\sigma_\varepsilon$ does not appear in the result. Even with very precise signals, this creditor knows the value of assets almost exactly and still knows nothing about his or her rank among the signals. This is the difference from week 2, where creditors knew what others would do in each equilibrium. A small amount of private noise removes this certainty, and with it the possibility of two self-fulfilling outcomes. The approach is known as a global game and is due to \citet{carlsson1993}. \citet{goldstein2005} apply it to the deposit contract of week 2, and \citet{rochet2004} to the bank balance sheet used below.
+
+\begin{illustration}\label{ill:n}
+Let $x^*=1$ and $\sigma_\varepsilon=0.02$. If $\theta=0.98$, the withdrawing share is $\Phi(1)\approx\ToyNlow\%$. If $\theta=1$, it is 50\%. If $\theta=1.02$, it is $\Phi(-1)\approx\ToyNhigh\%$. A creditor with signal 1 considers the first and the last case equally likely.
+\end{illustration}
+
+\begin{checkpoint}
+What does a creditor with a signal far above $x^*$ believe about the withdrawals of others? Why does the uniform belief not depend on the precision of the signals?
+\end{checkpoint}
+
+% =====================================================================
+\section{When does the bank fail?}\label{sec:ch2}
+Chapter 1 described what creditors do for a given threshold. This chapter determines the fundamental below which the bank fails for a given share of withdrawals.
+
+\subsection{The balance sheet}
+\begin{assumption}[Balance sheet]\label{ass:balance}
+At date 0, the bank holds cash $C$ and risky assets with par value $I$. It has uninsured short-term debt $D>C$ and stable debt $S$, all at par. Stable debt is not withdrawn before date 2. Debt pays no interest.
+\end{assumption}
+
+Stable debt contains insured deposits and long-term funding. At par, equity is $E_0=C+I-D-S$. At date 2, without any withdrawal, equity is $\theta I+C-D-S$. By the definition of week 1, the bank is insolvent if this amount is negative.
+
+\begin{definition}[Solvency threshold]\label{def:solv}
+The solvency threshold is the value of $\theta$ at which assets equal debt without withdrawals:
+\begin{equation}\label{eq:thetas}
+  \theta_s=\frac{D+S-C}{I}.
+\end{equation}
+\end{definition}
+
+Substituting $D+S-C=I-E_0$ gives a second form,
+\begin{equation}\label{eq:thetasE}
+  \theta_s=1-\frac{E_0}{I}.
+\end{equation}
+The bank remains solvent as long as the proportional loss on risky assets does not exceed $E_0/I$. This is the default condition of week 1, applied to risky assets.
+
+\subsection{Withdrawals and asset sales}
+Suppose that a share $n$ of uninsured creditors withdraws at date 1. The bank must pay $nD$. We distinguish two cases.
+
+\textbf{Case 1: $nD\le C$.} Cash is sufficient. At date 2, the bank has $\theta I+C-nD$ and owes $(1-n)D+S$. It fails if
+\begin{equation}\label{eq:case1}
+  \theta I+C-nD<(1-n)D+S\iff\theta I<D+S-C\iff\theta<\theta_s .
+\end{equation}
+The withdrawals cancel, because cash and debt fall by the same amount. Liquidity plays no role.
+
+\textbf{Case 2: $nD>C$.} The bank must sell risky assets.
+
+\begin{assumption}[Sale discount]\label{ass:kappa}
+At date 1, risky assets can be sold at the price $\theta/(1+\kappa)$ per unit of par, with $\kappa\ge0$.
+\end{assumption}
+
+The parameter $\kappa$ plays the role of the liquidation cost of week 2: a low liquidation value $\lambda$ corresponds to a high $\kappa$. To raise $nD-C$, the bank sells
+\begin{equation}\label{eq:volume}
+  v=\frac{(1+\kappa)(nD-C)}{\theta}
+\end{equation}
+units of par. The units that remain are worth $\theta(I-v)=\theta I-(1+\kappa)(nD-C)$ at date 2. The bank fails if this value is below the remaining debt $(1-n)D+S$:
+\begin{align}
+  \theta I&<(1-n)D+S+(1+\kappa)(nD-C)\notag\\
+  &=D+S-C+\kappa(nD-C).\label{eq:case2}
+\end{align}
+The second line collects terms: $-nD$ and $nD$ cancel. Dividing by $I$ and using \eqref{eq:thetas} gives the failure condition in terms of the fundamental.
+
+The bank could also fail already at date 1, if the sale of all assets does not raise $nD-C$. This requires $\theta I<(1+\kappa)(nD-C)$. By the first line of \eqref{eq:case2}, such a bank also satisfies the condition for failure at date 2. The condition therefore covers both dates.
+
+\begin{keyresult}[Key result 2: failure condition]
+For a given share $n$ of withdrawals, the bank fails if and only if
+\begin{equation}\label{eq:fail}
+  \theta<\theta_s+\kappa\,\frac{(nD-C)^+}{I},\qquad\theta_s=\frac{D+S-C}{I}.
+\end{equation}
+\end{keyresult}
+
+\paragraph{Reading the formula.}
+The threshold has two parts. The first, $\theta_s$, measures solvency and depends on equity through \eqref{eq:thetasE}. The second measures illiquidity. It is the discount $\kappa$ applied to the amount of assets sold, per unit of risky assets. It vanishes in three cases: if assets are perfectly liquid ($\kappa=0$), if cash covers the withdrawals ($nD\le C$), or if nobody withdraws ($n=0$). Stable debt $S$ appears only in the first part. If the bank replaces one unit of $D$ by one unit of $S$, solvency does not change, but the second part falls.
+
+Two extreme values of $\theta$ are of interest. If $\theta<\theta_s$, the bank fails even if nobody withdraws, so withdrawing is best whatever the others do. If $\theta$ exceeds the threshold at $n=1$, the bank survives even if everyone withdraws, so staying is best whatever the others do. In between, the outcome depends on $n$. Week 2 found two equilibria in such a region.
+
+\begin{illustration}\label{ill:fail}
+Let $C=20$, $I=80$, $D=90$, $S=0$ and $\kappa=0.25$. Equity at par is 10. By \eqref{eq:thetas}, $\theta_s=70/80=\ToySol$. Cash covers withdrawals up to $n=20/90\approx\ToyFree\%$. For $n=0.6$, the bank must raise $54-20=34$, and the threshold rises to $0.875+0.25\times34/80\approx\ToyStar$. For $n=1$, it equals $0.875+0.25\times70/80\approx\ToyAll$. A bank with $\theta=0.95$ survives if few creditors withdraw and fails if 60\% do.
+\end{illustration}
+
+\begin{checkpoint}
+For which values of $n$ does illiquidity play no role? A bank increases $C$ and reduces $I$ by the same amount at par. What happens to $\theta_s$?
+\end{checkpoint}
+
+% =====================================================================
+\section{The equilibrium threshold}\label{sec:ch3}
+Chapter 1 derived the withdrawing share for a given strategy, and chapter 2 derived failure for a given withdrawing share. This chapter combines them and solves for both thresholds.
+
+\subsection{Failure for a given strategy}
+Let creditors use the threshold $x^*$. We insert $n(\theta)$ from \eqref{eq:nx} in the failure condition \eqref{eq:fail}. The left-hand side, $\theta$, increases with the fundamental. The right-hand side decreases or stays constant, because $n(\theta)$ decreases. The two sides therefore cross once, at a value $\theta^*$ that satisfies
+\begin{equation}\label{eq:cross}
+  \theta^*=\theta_s+\kappa\,\frac{\left[n(\theta^*)D-C\right]^+}{I}.
+\end{equation}
+The bank fails if $\theta<\theta^*$ and survives otherwise.
+
+\subsection{The strategy is optimal}
+A creditor with signal $x_j$ assigns to failure the probability
+\begin{equation}\label{eq:probfail}
+  \Pr(\theta<\theta^*\mid x_j)=\Phi\!\left(\frac{\theta^*-x_j}{\sigma_\varepsilon}\right).
+\end{equation}
+It decreases with $x_j$. By \eqref{eq:g}, the creditor withdraws if this probability exceeds $g$, that is, if the signal is low enough. A threshold strategy is therefore the best response to a threshold strategy. The threshold itself is the signal at which the creditor is indifferent:
+\begin{equation}\label{eq:indiff}
+  \Pr(\theta<\theta^*\mid x^*)=g .
+\end{equation}
+
+\subsection{Solution}
+Key result 1 gives a direct solution of \eqref{eq:indiff}. The bank fails when $\theta<\theta^*$. Since $n(\theta)$ is decreasing, this is the event $n(\theta)>n(\theta^*)$. For the marginal creditor, $n(\theta)$ is uniform, so the event has probability $1-n(\theta^*)$. Condition \eqref{eq:indiff} becomes
+\begin{equation}\label{eq:nstar}
+  1-n(\theta^*)=g\iff n(\theta^*)=1-g .
+\end{equation}
+At the failure threshold, a share $1-g$ of uninsured creditors withdraws. We substitute this share in \eqref{eq:cross}:
+\begin{equation}\label{eq:thetastar}
+  \theta^*=\theta_s+\kappa\,\frac{\left[(1-g)D-C\right]^+}{I}.
+\end{equation}
+The threshold signal follows from \eqref{eq:nx} at $\theta=\theta^*$, where $\Phi((x^*-\theta^*)/\sigma_\varepsilon)=1-g$:
+\begin{equation}\label{eq:xstar}
+  x^*=\theta^*+\sigma_\varepsilon\,\Phi^{-1}(1-g).
+\end{equation}
+Both values are unique. As $\sigma_\varepsilon$ tends to zero, $x^*$ tends to $\theta^*$: creditors withdraw almost exactly when the bank fails. \citet{rochet2004} show in a closely related model that no equilibrium with other strategies exists when signals are precise enough.
+
+\subsection{Why the second equilibrium disappears}
+The argument above finds one equilibrium. A second argument shows why the two equilibria of week 2 do not survive. It starts from the most pessimistic belief and proceeds in rounds.
+
+Suppose that a creditor expects all others to withdraw. The bank then fails below the threshold of \eqref{eq:fail} at $n=1$. Even under this belief, a creditor with a sufficiently high signal stays, because failure is unlikely. By \eqref{eq:probfail}, the signal at which the creditor is indifferent is the failure threshold plus $\sigma_\varepsilon\Phi^{-1}(1-g)$. All other creditors can make the same calculation. They conclude that nobody with a signal above this value withdraws. Fewer withdrawals lower the failure threshold, by \eqref{eq:cross}. In the next round, creditors with slightly lower signals also stay. The process continues round after round.
+
+The same reasoning starts from the most optimistic belief, in which all others stay. The bank then fails only below $\theta_s$. Creditors with signals slightly above $\theta_s$ still face a high probability of failure and withdraw. Their withdrawals raise the failure threshold, so creditors with slightly higher signals withdraw as well.
+
+\Cref{tab:iteration} computes both sequences for the bank of \cref{fig:threshold}. They converge to the same value, $\theta^*$. Any belief between the two extremes is excluded in the same way, so only one outcome remains. In week 2, creditors knew the value of assets with certainty. No creditor had a strict reason to stay or to leave whatever the others did, and the first round could not begin.
+
+\begin{table}[H]
+\centering\small
+\caption{Failure threshold after successive rounds of reasoning, for $C=20$, $I=80$, $D=90$, $S=0$, $\kappa=0.25$, $g=0.4$ and $\sigma_\varepsilon=0.02$.}\label{tab:iteration}
+\input{tables/theory_iteration.tex}
+\end{table}
+
+\subsection{Three regions}
+The thresholds $\theta_s$ and $\theta^*$ divide the values of the fundamental into three regions, one of which has no counterpart in week 1.
+
+\begin{definition}[Solvent but illiquid]\label{def:illiquid}
+A bank is solvent but illiquid if $\theta_s\le\theta<\theta^*$. Its assets are worth more than its debt if they are held to date 2, but it fails because of withdrawals.
+\end{definition}
+
+\subsection{Cash and the threshold}
+A bank can raise its cash by selling risky assets at par at date 0, so that $C$ increases and $I$ decreases by the same amount. Equity does not change. To find the effect on $\theta^*$ when $(1-g)D>C$, we write \eqref{eq:thetastar} as a single fraction:
+\begin{equation}\label{eq:fraction}
+  \theta^*=\frac{D+S-C+\kappa\left[(1-g)D-C\right]}{I}.
+\end{equation}
+An increase in $C$ changes the numerator by $-(1+\kappa)$ and the denominator by $-1$. The quotient rule gives
+\begin{equation}\label{eq:dcash}
+  \frac{d\theta^*}{dC}=\frac{-(1+\kappa)I+\theta^*I}{I^2}=-\frac{1+\kappa-\theta^*}{I}.
+\end{equation}
+The derivative is negative whenever $\theta^*<1+\kappa$, which includes every bank that survives at par. The effect combines two channels. With $\kappa=0$ in \eqref{eq:dcash}, only the solvency channel remains, $-(1-\theta_s)/I$: the same loss per unit falls on fewer risky assets. The rest is the liquidity channel: each additional unit of cash avoids the sale of assets at a discount. For the bank of \cref{fig:threshold}, five more units of cash lower $\theta^*$ from \ToyStar{} to \ToyStarCash.
+
+\begin{keyresult}[Key result 3: unique failure threshold]
+The bank fails if and only if $\theta<\theta^*$, with
+\begin{equation*}
+  \theta^*=\theta_s+\kappa\,\frac{\left[(1-g)D-C\right]^+}{I}.
+\end{equation*}
+It is insolvent for $\theta<\theta_s$, solvent but illiquid for $\theta_s\le\theta<\theta^*$, and sound for $\theta\ge\theta^*$.
+\end{keyresult}
+
+\paragraph{Reading the formula.}
+Runs are no longer random events. For a given balance sheet, the bank fails exactly when fundamentals are worse than $\theta^*$. Runs and bad fundamentals occur together, although each solvent bank that fails would have survived if creditors had stayed. The two explanations of runs, panic and weak fundamentals, are therefore compatible.
+
+The effect of each parameter follows from the formula. For $(1-g)D>C$, the threshold $\theta^*$ increases with the sale discount $\kappa$ and with uninsured debt $D$, and decreases with $g$. A creditor with a small $g$ leaves at a small probability of failure, so $1-g$ is close to one and almost all uninsured debt must be paid. As $g$ tends to one, creditors stay unless failure is certain, and $\theta^*$ tends to $\theta_s$. Equity lowers $\theta_s$ and shifts both thresholds down. Cash acts twice: at constant equity it lowers $\theta_s$, since a smaller part of the assets is risky, and it reduces the amount to be sold. \Cref{fig:threshold} shows the three regions.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\linewidth]{figures/theory_threshold.pdf}
+\caption{Failure condition \eqref{eq:fail} for $C=20$, $I=80$, $D=90$, $S=0$ and $\kappa=0.25$. The bank fails below the blue line. The equilibrium threshold $\theta^*$ is the value of the line at $n=1-g$, here with $g=0.4$.}\label{fig:threshold}
+\end{figure}
+
+\begin{illustration}\label{ill:star}
+Take the bank of Illustration~\ref{ill:fail} and $g=0.4$. By \eqref{eq:nstar}, 60\% of creditors withdraw at the threshold, and by \eqref{eq:thetastar}, $\theta^*\approx\ToyStar$. The bank is solvent but illiquid for $\theta$ between \ToySol{} and \ToyStar. With $\sigma_\varepsilon=0.02$, creditors withdraw below $x^*=\ToyStar+0.02\times0.253\approx\ToyX$. If the bank replaces 20 units of uninsured debt by stable debt, $\theta_s$ is unchanged and $\theta^*$ falls to $0.875+0.25\times(0.6\times70-20)/80\approx\ToyStarS$.
+\end{illustration}
+
+\begin{checkpoint}
+How do $\theta_s$ and $\theta^*$ react to more equity, and to more stable debt? Why does the size of the noise $\sigma_\varepsilon$ not affect $\theta^*$?
+\end{checkpoint}
+
+% =====================================================================
+\section{Policy and interest rate losses}\label{sec:ch4}
+The region between $\theta_s$ and $\theta^*$ contains failures that destroy value. This chapter derives two policies that remove the region, and then relates $\theta$ to a change in interest rates.
+
+\subsection{Liquidity requirement}
+The second term of \eqref{eq:thetastar} is zero if and only if
+\begin{equation}\label{eq:liqreq}
+  C\ge(1-g)D .
+\end{equation}
+Under this condition, $\theta^*=\theta_s$ and only insolvent banks fail. The required cash is proportional to uninsured short-term debt and not to total assets. A bank financed by stable debt needs little cash. A bank financed by uninsured debt with a small $g$ needs cash close to the whole of $D$.
+
+The requirement has a cost. If cash earns a return that is lower by $r_c$ per unit than the return on risky assets, a bank that increases its cash by $(1-g)D-C$ gives up
+\begin{equation}\label{eq:cost}
+  r_c\left[(1-g)D-C\right]^+
+\end{equation}
+per period. The requirement applies in all states, although the cash is needed only when $\theta$ lies in the illiquid region.
+
+\subsection{Lender of last resort}
+\begin{definition}[Lender of last resort]\label{def:lolr}
+A lender of last resort is a central bank that lends to a solvent bank which cannot obtain funds in the market.
+\end{definition}
+
+Suppose that the central bank lends $nD-C$ at date 1 against repayment of $(1+i_L)(nD-C)$ at date 2. The bank sells no assets. It fails if $\theta I<(1-n)D+S+(1+i_L)(nD-C)$. The condition has the form of \eqref{eq:case2} with $i_L$ in place of $\kappa$, so
+\begin{equation}\label{eq:lolr}
+  \theta<\theta_s+i_L\,\frac{(nD-C)^+}{I}.
+\end{equation}
+The loan helps if $i_L<\kappa$. At $i_L=0$, the threshold is $\theta_s$ for every $n$: withdrawals no longer matter, and only insolvent banks fail. If creditors anticipate the loan, those with a signal above the solvency region have no reason to leave. A high rate limits the use of the facility but keeps part of the illiquid region.
+
+The classical doctrine recommends lending to solvent banks only. In the model, this means lending for $\theta\ge\theta_s$ and refusing for $\theta<\theta_s$. The doctrine requires that the central bank distinguishes the two cases in the short time of a run. If it refuses a bank with $\theta\in[\theta_s,\theta^*)$, a solvent bank fails. If it lends to a bank with $\theta<\theta_s$, assets are insufficient, and the shortfall $(\theta_s-\theta)I$ falls on the central bank or on the creditors who stayed, while those who left are paid in full. \citet{freixas2004} analyse lending when illiquidity and insolvency are difficult to tell apart.
+
+\subsection{Comparing the two policies}
+The liquidity requirement has a certain cost in every period. Its benefit arises only if the fundamental falls in the illiquid region. Let $p_I$ be the probability of this event per period, and let $H$ be the total cost of the failure of a solvent bank, private and external, in units of currency (week 1 defined these costs per unit of assets). The requirement avoids an expected cost $p_IH$. By \eqref{eq:cost}, it is worth its cost if
+\begin{equation}\label{eq:breakeven}
+  p_IH>r_c\left[(1-g)D-C\right]\iff p_I>\frac{r_c\left[(1-g)D-C\right]}{H}.
+\end{equation}
+The bank itself compares the cost with the private part of $H$ only, so it holds too little cash for the same reason that it holds too little capital in week 1.
+
+Last-resort lending has no cost in normal times. Its cost arises from errors. If the central bank lends to an insolvent bank, it transfers a loss of $(\theta_s-\theta)I$. If it refuses a solvent bank, society bears $H$. The requirement needs no judgement about $\theta$, whereas the loan depends on it. The two policies are complements when both the cost of cash and the risk of error are high: a partial requirement reduces the size of the loan, $nD-C$, and gives the central bank more time to value the assets.
+
+\subsection{Interest rate losses}
+The fundamental can fall without any credit loss. Let the value of a fixed-income asset be $P(i)$ at the market interest rate $i$.
+
+\begin{definition}[Modified duration]\label{def:duration}
+The modified duration of an asset is $\mathcal D=-\dfrac{1}{P}\dfrac{dP}{di}$, in years.
+\end{definition}
+
+A first-order approximation of $P$ around the initial rate gives
+\begin{equation}\label{eq:taylor}
+  \frac{\Delta P}{P}\approx\frac{1}{P}\frac{dP}{di}\,\Delta i=-\mathcal D\,\Delta i .
+\end{equation}
+If all risky assets have duration $\mathcal D$ and are initially worth par, then
+\begin{equation}\label{eq:thetarate}
+  \theta\approx1-\mathcal D\,\Delta i .
+\end{equation}
+If only a share $\omega$ of risky assets has this duration and the rest does not react to interest rates, $\mathcal D$ is replaced by $\omega\mathcal D$. We insert \eqref{eq:thetarate} in the thresholds. The bank becomes insolvent if $1-\mathcal D\Delta i<\theta_s$, and it fails if $1-\mathcal D\Delta i<\theta^*$. The largest increases in the interest rate that it can bear are
+\begin{equation}\label{eq:maxrise}
+  \Delta i_s=\frac{1-\theta_s}{\mathcal D}=\frac{E_0}{\mathcal D I},\qquad\Delta i^*=\frac{1-\theta^*}{\mathcal D}\le\Delta i_s .
+\end{equation}
+The first uses \eqref{eq:thetasE}. The second is smaller because creditors leave before equity is exhausted.
+
+The formula values the assets only. The deposits of the bank are counted at par. If depositors accept less than the market rate, the bank also gains when rates rise, for as long as they stay. \citet{drechsler2021} study this gain and argue that it can offset interest rate risk on assets. A run removes the gain at the moment when it is needed.
+
+\begin{keyresult}[Key result 4: policy and interest rates]
+Failures of solvent banks disappear if $C\ge(1-g)D$, or if the central bank lends to solvent banks at $i_L=0$. After an increase $\Delta i$ in the interest rate, a bank at par fails if
+\begin{equation*}
+  \Delta i>\Delta i^*=\frac{1-\theta^*}{\mathcal D},
+\end{equation*}
+which can happen before it is insolvent, at $\Delta i_s=E_0/(\mathcal DI)$.
+\end{keyresult}
+
+\paragraph{Reading the formula.}
+The critical increase $\Delta i_s$ is the ratio of equity to the interest rate exposure $\mathcal DI$. It falls with duration and rises with equity. The gap between $\Delta i_s$ and $\Delta i^*$ equals $(\theta^*-\theta_s)/\mathcal D$ and comes from the funding side alone. Two banks with the same assets and the same equity can thus fail at different interest rates, because one of them has more uninsured debt.
+
+\begin{illustration}\label{ill:rate}
+Let the bank of Illustration~\ref{ill:star} have $\mathcal D=6$ on all risky assets. After an increase of 2 percentage points, $\theta\approx1-6\times0.02=0.88$. This exceeds $\theta_s=\ToySol$, so the bank is solvent. It is below $\theta^*\approx\ToyStar$, so the bank fails. The critical increases are $\Delta i_s=0.125/6\approx\ToyRateSol$ and $\Delta i^*\approx\ToyRateStar$ percentage points. To align the thresholds, the bank would need cash of $0.6\times90=54$ instead of 20.
+\end{illustration}
+
+\begin{checkpoint}
+What goes wrong if the central bank cannot distinguish $\theta<\theta_s$ from $\theta\in[\theta_s,\theta^*)$? Which of the two policies acts before the run, and which one during it?
+\end{checkpoint}
+
+\begin{summarybox}
+\begin{tabularx}{\linewidth}{@{}Xl@{}}
+Critical failure probability of a creditor & \eqref{eq:g} \\
+Withdrawing share under a threshold strategy & \eqref{eq:nx} \\
+Uniform belief of the marginal creditor & \eqref{eq:lap2} \\
+Solvency threshold & \eqref{eq:thetas}, \eqref{eq:thetasE} \\
+Failure condition for given withdrawals & \eqref{eq:fail} \\
+Equilibrium failure threshold & \eqref{eq:thetastar} \\
+Effect of cash on the failure threshold & \eqref{eq:dcash} \\
+Liquidity requirement, its cost and break-even & \eqref{eq:liqreq}, \eqref{eq:cost}, \eqref{eq:breakeven} \\
+Failure condition with a last-resort loan & \eqref{eq:lolr} \\
+Fundamental after a change in interest rates & \eqref{eq:thetarate}, \eqref{eq:maxrise} \\
+\end{tabularx}
+\end{summarybox}
+
+% =====================================================================
+\section{Study case: Silicon Valley Bank, March 2023}\label{sec:case}
+
+\subsection{The question}
+On 8 March 2023, SVB Financial Group, the parent of Silicon Valley Bank, announced a loss on the sale of securities and a plan to raise capital. On 9 March, depositors withdrew more than USD 40 billion, and the bank expected outflows of more than USD 100 billion on the next day. The authorities closed it on 10 March \citep{fed2023svb}. A resolution authority reviews the case and asks: was the bank insolvent, or solvent but illiquid, before the run? The answer determines whether last-resort lending would have been consistent with the doctrine of \cref{sec:ch4}.
+
+\subsection{Data}
+The balance sheet data are real. Sheet \sheet{Case} of \texttt{week03\_data.xlsx} contains the consolidated balance sheet of SVB Financial Group at 31 December 2022, the fair values disclosed in the notes to the accounts \citep{svb10k} and the durations of the securities portfolios \citep{svb4q22}. The share of uninsured deposits, 94\%, comes from the review of the Federal Reserve \citep{fed2023svb}. Treasury yields come from the FRED database of the Federal Reserve Bank of St.\ Louis. The sale discount $\kappa$ and the critical probability $g$ are not observed. We set $\kappa=\CaseKappa\%$ and $g=\CaseG\%$ as illustrative values and vary both. The notebook \texttt{week03\_case\_study.ipynb} contains all computations.
+
+\subsection{Method}
+\textbf{Step 1: mapping.} Cash is $C$ and all other assets form $I$ at book value, so the published accounts correspond to $\theta=1$. Uninsured deposits are $D$ and all other liabilities are $S$. In USD billion, this gives $C=\CaseC$, $I=\CaseI$, $D=\CaseD$ and $S=\CaseS$.
+
+\textbf{Step 2: losses.} Held-to-maturity (HTM) securities are carried at cost, and a fall in their market value does not reduce reported equity. We compute this loss and compare it with the duration formula \eqref{eq:taylor}: the loss rate divided by duration gives the implied increase in interest rates.
+
+\textbf{Step 3: thresholds.} We compute $\theta$ under three valuations: book value, HTM securities at fair value, and both HTM securities and loans at fair value. We compare each with $\theta_s$ from \eqref{eq:thetas} and $\theta^*$ from \eqref{eq:thetastar}. We also report the critical discount, the value of $\kappa$ at which $\theta=\theta^*$.
+
+\textbf{Step 4: policy.} We compute the cash that satisfies \eqref{eq:liqreq}, the loan $(1-g)D-C$, and the classification for lower shares of uninsured deposits.
+
+\subsection{Results}
+HTM securities with a cost of USD \CaseHtmBook{} billion had a fair value that was lower by USD \CaseHtmLoss{} billion, a loss of \CaseLossHtm\%. With a duration of 6.2 years, this implies an increase in interest rates of \CaseRiseHtm{} percentage points. The available-for-sale portfolio implies \CaseRiseAfs{} points. During 2022, the five-year and seven-year Treasury yields rose by \CaseRiseFive{} and \CaseRiseSeven{} points. The increase in interest rates is thus sufficient to account for the size of the losses.
+
+\Cref{fig:equity} shows the effect on equity. At book value, equity was USD \CaseEqBook{} billion. With HTM securities at fair value, it falls to USD \CaseEqFair{} billion. The fair value of loans was USD \CaseLoanGain{} billion above their book value, so the third valuation gives USD \CaseEqAll{} billion. These figures are before tax.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\linewidth]{figures/case_equity.pdf}
+\caption{Equity of SVB Financial Group at 31 December 2022 under three valuations of assets, in USD billion.}\label{fig:equity}
+\end{figure}
+
+\Cref{tab:thresholds} compares the fundamental with both thresholds. The solvency threshold is \CaseSol. The fundamental exceeds it under every valuation, by a small margin at fair value. The failure threshold is \CaseStar{} at the baseline values. The bank is sound at book value, and solvent but illiquid at fair value. The critical discount falls from \CaseCritBook\% at book value to \CaseCritFair\% and \CaseCritAll\% at fair value.
+
+\begin{table}[H]
+\centering\small
+\caption{Fundamental, solvency threshold and failure threshold of SVB Financial Group, 31 December 2022, for $\kappa=\CaseKappa\%$ and $g=\CaseG\%$. Equity is in USD billion. The critical $\kappa$ is the sale discount above which the bank fails although it is solvent. HTM: held-to-maturity securities.}\label{tab:thresholds}
+\input{tables/case_thresholds.tex}
+\end{table}
+
+\Cref{fig:map} repeats the classification for a grid of $\kappa$ and $g$. At book value, \CaseMapBook\% of the grid lies in the illiquid region. With HTM securities at fair value, the share is \CaseMapFair\%.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{figures/case_map.pdf}
+\caption{Classification of SVB Financial Group by sale discount and critical probability, for two valuations. The dot marks the baseline.}\label{fig:map}
+\end{figure}
+
+At the baseline, the liquidity requirement \eqref{eq:liqreq} asks for USD \CaseCash{} billion of cash, or \CaseCashShare\% of total assets. The corresponding loan is USD \CaseLoan{} billion. \Cref{tab:insurance} reports the result for lower shares of uninsured deposits.
+
+\begin{table}[H]
+\centering\small
+\caption{Failure threshold for three shares of uninsured deposits, with HTM securities at fair value, $\kappa=\CaseKappa\%$ and $g=\CaseG\%$. ``Large banks'' uses the 41\% that the Federal Reserve reports for large banking organisations, and ``Low'' is a hypothetical 20\%.}\label{tab:insurance}
+\input{tables/case_insurance.tex}
+\end{table}
+
+\subsection{Interpretation}
+\textbf{On the reported fair values, the bank was solvent by a narrow margin and highly exposed to a run.} Its equity at fair value was close to zero but positive. A sale discount of about 1\% was enough to place it in the illiquid region. Given the size of the margin, small changes in the valuation could reverse the classification as solvent.
+
+\textbf{The withdrawals agree with a low critical probability.} Uninsured depositors received little compensation for the risk of a loss, which corresponds to a small $w$ in \eqref{eq:g}. The outflow of 9 March and the outflow expected for 10 March represented about 85\% of deposits \citep{fed2023svb}. If all of it came from uninsured depositors, this is \CaseRunners\% of $D$, close to the share $1-g$ at the baseline. The agreement is not independent evidence for the model, because we chose the baseline value of $g$ with knowledge of this episode.
+
+\textbf{A liquidity requirement alone would not have been a realistic remedy.} Cash of \CaseCashShare\% of assets is incompatible with the business of a bank. The source of the problem is the funding structure: at 94\% uninsured deposits, almost all funding could leave. Even at the average of large banks, the critical discount is only \CaseLargeCrit\%, because equity at fair value is so small. Both a larger equity and a more stable funding structure would have been required.
+
+\textbf{The case for a last-resort loan depends on the valuation.} At the reported fair values, a loan at a rate below the sale discount is consistent with the doctrine. The loan would have had to be very large and immediate. The Federal Reserve reports that the bank lacked the collateral arrangements to borrow the necessary amounts at the discount window \citep{fed2023svb}.
+
+Three limits apply. The balance sheet predates the run by more than two months. The model counts deposits at par, whereas their low interest cost had a value for the bank as long as depositors stayed \citep{drechsler2021}. \citet{jiang2024} show how this value and a high uninsured share combine to make a run possible after an increase in interest rates. Finally, the fair values are estimates, and the sale of a large portfolio in one day could have obtained less.
+
+\subsection{Questions for discussion}
+\begin{enumerate}
+  \item Does held-to-maturity accounting change the thresholds, or only what creditors observe? Relate your answer to the signal \eqref{eq:signal}.
+  \item Would the classification differ if deposits had been mostly insured? Use \cref{tab:insurance} and consider the effect on the behaviour of the bank.
+  \item How would the value of low-cost deposits change $\theta$ before the run, and after it? What does this imply for the statement that the bank was solvent?
+\end{enumerate}
+
+\bibliography{references}
+\end{document}

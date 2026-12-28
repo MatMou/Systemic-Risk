@@ -1,0 +1,23 @@
+% Problem set / solution set wrapper (course-builder skill).
+% Filled by scripts/build_problem_set.py; do not edit the %%MARKERS%%.
+\documentclass[11pt,a4paper]{article}
+\usepackage[%%SOLOPTION%%]{coursestyle}
+
+\setcourse{%%COURSECODE%%}{%%COURSENAME%%}
+\setdocument{Week %%WEEK%%}{%%DOCTYPE%%}
+\InputIfFileExists{solution_numbers.tex}{}{}
+
+\title{\textbf{Week %%WEEK%%: %%TITLE%%}\\[4pt]\large %%DOCTYPE%%}
+\author{%%AUTHOR%%}
+\date{%%DATE%%}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+%%INSTRUCTIONS%%
+
+%%BODY%%
+
+%%BIBLIOGRAPHY%%
+\end{document}

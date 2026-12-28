@@ -1,0 +1,121 @@
+\problem{Deriving the deposit contract}{Chapter 2}{W2.1}{45 min}
+A bank collects one unit of deposits per consumer. A known share $\pi$ of consumers is impatient. The long asset returns $R>1$ at date 2, and utility is $u(c)=c^{1-\gamma}/(1-\gamma)$ with $\gamma>1$.
+\begin{parts}
+  \item Explain in two sentences why the bank holds the liquid asset only for impatient consumers. Write the resource constraint of the bank in a single equation.
+  \item Derive the first-order condition and solve for $c_1^*$ and $c_2^*$.
+  \item Prove that $1<c_1^*<c_2^*<R$.
+  \item The certainty equivalent $c^e$ is the certain consumption that gives the same expected utility as the contract. Show that
+  \[
+    c^e=\left[\pi (c_1^*)^{1-\gamma}+(1-\pi)(c_2^*)^{1-\gamma}\right]^{1/(1-\gamma)}.
+  \]
+  Then use part (b) to show that $c^e=(c_1^*)^{\gamma/(\gamma-1)}$.
+\end{parts}
+\begin{solution}
+\begin{parts}
+  \item A liquid unit held until date 2 pays 1, whereas a long unit pays $R>1$, so liquid assets beyond the needs of date 1 are wasteful. A long unit sold at date 1 pays $\lambda\le1$, so liquid assets below these needs are wasteful too (or bring no gain if $\lambda=1$). Hence $\pi c_1=y$ and $(1-\pi)c_2=R(1-y)$. Dividing the second equation by $R$ and adding gives $\boxed{\pi c_1+(1-\pi)c_2/R=1}$, which is \EqBudget.
+  \item The Lagrangian is $\pi u(c_1)+(1-\pi)u(c_2)+\mu[1-\pi c_1-(1-\pi)c_2/R]$. The first-order conditions are $u'(c_1)=\mu$ and $u'(c_2)=\mu/R$, so $u'(c_1)=R\,u'(c_2)$. With $u'(c)=c^{-\gamma}$, this gives $c_2=R^{1/\gamma}c_1$. Substituting in the constraint gives
+  \[
+    \boxed{c_1^*=\frac1{\pi+(1-\pi)R^{1/\gamma-1}}},\qquad\boxed{c_2^*=R^{1/\gamma}c_1^*}.
+  \]
+  \item \emph{Step 1.} Since $\gamma>1$, $1/\gamma-1<0$ and $R^{1/\gamma-1}<1$. The denominator of $c_1^*$ is a weighted average of 1 and a number below 1, so it is below 1 and $c_1^*>1$. \emph{Step 2.} Since $R^{1/\gamma}>1$, $c_2^*>c_1^*$. \emph{Step 3.} From the constraint, $(1-\pi)c_2^*/R=1-\pi c_1^*$. Step 1 gives $1-\pi c_1^*<1-\pi$, so $c_2^*/R<1$. \emph{Step 4.} Combining the three inequalities gives $1<c_1^*<c_2^*<R$.
+  \item The certainty equivalent solves $u(c^e)=\pi u(c_1^*)+(1-\pi)u(c_2^*)$. Multiplying by $1-\gamma$ and raising to the power $1/(1-\gamma)$ gives the first expression. By part (b), $(c_2^*)^{1-\gamma}=R^{(1-\gamma)/\gamma}(c_1^*)^{1-\gamma}=R^{1/\gamma-1}(c_1^*)^{1-\gamma}$. The bracket is therefore
+  \[
+    (c_1^*)^{1-\gamma}\left[\pi+(1-\pi)R^{1/\gamma-1}\right]=(c_1^*)^{1-\gamma}\,(c_1^*)^{-1}=(c_1^*)^{-\gamma}.
+  \]
+  Raising it to the power $1/(1-\gamma)$ gives $\boxed{c^e=(c_1^*)^{\gamma/(\gamma-1)}}$, because $-\gamma/(1-\gamma)=\gamma/(\gamma-1)$. Since $\gamma>1$ and $c_1^*>1$, this value exceeds 1.
+\end{parts}
+\end{solution}
+
+\problem{Run threshold}{Chapter 3}{W2.2}{30 min}
+Let $R=1.6$, $\gamma=3$, $\pi=0.3$ and $\lambda=0.5$.
+\begin{parts}
+  \item Compute $c_1^*$, $c_2^*$ and the liquid investment $y$.
+  \item Verify that a run equilibrium exists. Compute $\hat n$ and $\bar n$.
+  \item A patient depositor expects 40\% of depositors to withdraw. Compute the payoff from waiting and state the best action. Can the bank pay all withdrawals in this case?
+  \item Another bank wants to exclude runs without insurance or suspension. It keeps $y=\pi c_1$. Show that the largest payment it can promise is $c_1=\lambda/[1-\pi(1-\lambda)]$, compute this value and the corresponding $c_2$, and state what depositors give up.
+\end{parts}
+\begin{solution}
+\begin{parts}
+  \item By \EqDd, with $1.6^{1/3-1}=\SolPtwoPow$,
+  \begin{align*}
+    c_1^*&=\frac1{0.3+0.7\times\SolPtwoPow}=\bm{\SolPtwoCone},\\
+    c_2^*&=1.6^{1/3}\times\SolPtwoCone=\bm{\SolPtwoCtwo},\qquad y=0.3\times\SolPtwoCone=\bm{\SolPtwoY}.
+  \end{align*}
+  \item Resources at date 1 are $y+\lambda(1-y)=\SolPtwoY+0.5\times(1-\SolPtwoY)=\SolPtwoRes$, below $c_1^*=\SolPtwoCone$. By \EqRuncond, a run equilibrium exists. By \EqNhat{} and \EqNbar,
+  \[
+    \hat n=\bm{\SolPtwoNhat},\qquad \bar n=\frac{\SolPtwoRes}{\SolPtwoCone}=\bm{\SolPtwoNbar}.
+  \]
+  \item By \EqWait, $c_2(0.4)=\bm{\SolPtwoWait}$. This is less than $c_1^*=\SolPtwoCone$, so the best action is to \textbf{withdraw}. The bank can pay all withdrawals, because $0.4<\bar n$. The depositor leaves because of the loss at date 2 and not because the bank would be empty at date 1.
+  \item No run exists if $c_1\le y+\lambda(1-y)$. With $y=\pi c_1$, this is $c_1\le\lambda+(1-\lambda)\pi c_1$. Collecting the terms in $c_1$ gives $c_1[1-\pi(1-\lambda)]\le\lambda$, so the largest payment is
+  \[
+    \boxed{c_1=\frac{\lambda}{1-\pi(1-\lambda)}}=\frac{0.5}{0.85}=\bm{\SolPtwoSafe}.
+  \]
+  The payment at date 2 is $c_2=R(1-\pi c_1)/(1-\pi)=\bm{\SolPtwoSafeTwo}$. Depositors give up insurance: the impatient receive \SolPtwoSafe{} instead of \SolPtwoCone, even less than the initial deposit of 1.
+\end{parts}
+\end{solution}
+
+\problem{Contract and fragility}{Chapter 3}{W2.2}{50 min}
+Sheet \sheet{P3\_grid} contains 48 combinations of $\gamma$ and $\lambda$ (columns \texttt{gamma} and \texttt{lambda}), with $R=1.5$ and $\pi=0.25$. The formulas for $c_1^*$, $y$ and $\hat n$ also hold for $\gamma\le1$.
+\begin{parts}
+  \item Compute $c_1^*$, $y$, the resources at date 1 and $\hat n$ for each row. Create a column that equals 1 if a run equilibrium exists.
+  \item Draw $\hat n$ against $\lambda$, with one line per value of $\gamma$. Set values of $\hat n$ above 1 equal to 1.
+  \item Report the combinations without a run equilibrium. Explain why none of them has $\gamma>1$.
+  \item In one paragraph, describe the trade-off between insurance and stability that the chart shows.
+\end{parts}
+\begin{solution}
+\begin{parts}
+  \item The columns are \texttt{case\_id} (A), \texttt{gamma} (B), \texttt{lambda} (C), \texttt{R} (D) and \texttt{pi} (E). In row 2, enter in columns F to J:
+  \begin{center}\small
+  \begin{tabular}{@{}ll@{}}
+  $c_1^*$ & \texttt{=1/(E2+(1-E2)*D2\textasciicircum(1/B2-1))}\\
+  $y$ & \texttt{=E2*F2}\\
+  Resources & \texttt{=G2+C2*(1-G2)}\\
+  $\hat n$ & \texttt{=(D2*(1-G2)+D2*G2/C2-F2)/(F2*(D2/C2-1))}\\
+  Run & \texttt{=IF(F2>H2+1E-9,1,0)}\\
+  \end{tabular}
+  \end{center}
+  The small constant avoids a rounding error when $c_1^*$ equals the resources. The table gives $\hat n$ by $\gamma$ (rows) and $\lambda$ (columns). A dash means that no run equilibrium exists.
+  \begin{center}\small
+  \input{tables/sol_p3.tex}
+  \end{center}
+  \item The chart uses column I, with \texttt{=MIN(I2,1)}.
+  \begin{center}
+  \includegraphics[width=0.78\linewidth]{figures/sol_p3.pdf}
+  \end{center}
+  \item There are \textbf{\SolPthreeSafe} combinations out of \SolPthreeRows: $\gamma=0.5$ with $\lambda\ge\SolPthreeLHalf$, $\gamma=0.75$ with $\lambda\ge\SolPthreeLThreeQ$, and $\gamma=1$ with $\lambda=1$. For $\gamma>1$, the contract promises $c_1^*>1$, whereas resources at date 1 never exceed 1 when $\lambda\le1$. The condition for a run therefore always holds.
+  \item \emph{Model answer.} A higher $\gamma$ raises the payment at date 1, from \SolPthreeCHalf{} at $\gamma=0.5$ to \SolPthreeCEight{} at $\gamma=8$. At $\lambda=0.6$, the threshold falls from \SolPthreeNHalf{} to \SolPthreeNEight, close to the normal withdrawal share of 0.25. The payment that insures the impatient also increases what each withdrawal takes from the bank. A higher $\lambda$ raises $\hat n$ for every $\gamma$, because each withdrawal then requires fewer sales. The effect of $\lambda$ is weak for a high $\gamma$: better markets for the long asset do not offset a generous promise at date 1.
+\end{parts}
+\end{solution}
+
+\problem{Funding structure}{Chapter 4}{W2.2}{45 min}
+Sheet \sheet{P4\_banks} describes 30 simulated banks. All amounts are shares of total assets. The columns give liquid assets \texttt{y}, long-term assets \texttt{long\_assets}, their liquidation value \texttt{lambda}, deposits payable on demand \texttt{deposits} and the uninsured share of deposits \texttt{eta}. Each unit of deposits is a claim of 1 at date 1, so $\bar n$ is resources at date 1 divided by deposits. The normal withdrawal share is $\pi=0.10$.
+\begin{parts}
+  \item Compute $\bar n$ for each bank and its average. How many banks could pay all deposits at date 1?
+  \item Compute the critical uninsured share $\bar\eta$, limited to the interval from 0 to 1, and the margin $\bar\eta-\eta$. List the five banks with the smallest margin. For how many banks would a run by the uninsured exhaust the bank?
+  \item A market stress lowers $\lambda$ by 0.15 in every bank. Repeat the count and compute the average of $\bar n$. Then assume that, before the stress, each bank had moved 0.10 from long-term to liquid assets, and repeat both computations.
+  \item Compute the correlation of the margin with $\eta$ and with $\bar\eta$. What does the comparison imply for a supervisor who observes only the liquidity of each bank?
+\end{parts}
+\begin{solution}
+\begin{parts}
+  \item The columns are \texttt{bank} (A), \texttt{y} (B), \texttt{long\_assets} (C), \texttt{lambda} (D), \texttt{deposits} (E) and \texttt{eta} (F). By \EqNbar, \texttt{=(B2+D2*C2)/E2} gives $\bar n$. The average is \textbf{\SolPfourMean\%}, and \textbf{\SolPfourFull} banks have $\bar n\ge1$.
+  \item By \EqEtabar, \texttt{=MAX(0,MIN(1,(G2-0.1)/0.9))} gives $\bar\eta$. The five smallest margins are:
+  \begin{center}\small
+  \input{tables/sol_p4.tex}
+  \end{center}
+  A negative margin means $\eta>\bar\eta$. This holds for \textbf{\SolPfourExposed} banks.
+  \item Replacing \texttt{D2} by \texttt{(D2-0.15)} raises the count to \textbf{\SolPfourStress} banks and lowers the average of $\bar n$ from \SolPfourMean\% to \textbf{\SolPfourMeanStress\%}. With 0.10 more liquid and 0.10 fewer long-term assets, the average is \textbf{\SolPfourMeanAfter\%} and the count remains \textbf{\SolPfourAfter}. Each unit moved to liquid assets adds only $1-\lambda$ to resources at date 1, because the long-term asset already contributed $\lambda$. The buffer improves every bank, but by less than the shortfall of the exposed ones.
+  \item The correlation of the margin is \textbf{$\SolPfourCorrEta$} with $\eta$ and \textbf{\SolPfourCorrCrit} with $\bar\eta$. In these data, the composition of deposits explains more of the differences between banks than the resources of the bank do. A supervisor who observes only liquidity would miss much of the ranking. The result depends on the assumed distributions, in which $\eta$ varies more than $\bar\eta$, and is not evidence about actual banks.
+\end{parts}
+\end{solution}
+
+\problem{Comparing remedies}{Chapter 4}{W2.3}{30 min}
+A bank has a run threshold $\hat n$ slightly above $\pi$, and 40\% of its deposits are uninsured. Some depositors have heard that part of the long-term assets may be worth less than their book value. The board considers three measures: a rule that suspends payments after a share $n_s$ of withdrawals, full deposit insurance offered by the government, and a larger share of liquid assets.
+
+In about 200 words, recommend one measure or a combination. State what each measure does in the model of the week, and which part of the problem lies outside the model.
+\begin{solution}
+\emph{Model answer.} In the model, a run is a failure of coordination, and the bank would be sound if patient depositors waited. A suspension rule with $\pi\le n_s\le\hat n$ (\EqSusp) removes the run. Here the interval is narrow, because $\hat n$ is close to $\pi$. A small error about $\pi$ would leave impatient depositors unpaid. Full insurance removes the run for any $\pi$. With 40\% uninsured deposits and $\hat n$ close to $\pi$, the critical share $\hat\eta$ of \EqEtahat{} is close to zero, so partial insurance does not suffice. More liquid assets raise $\hat n$ and $\bar n$, but they lower the return at date 2.
+
+The doubt about asset values lies outside the model, which assumes a certain $R$. If the loss is real and exceeds equity, withdrawals are a response to insolvency, and guaranteeing all deposits transfers the loss to the taxpayer. The first step is therefore a rapid valuation of the assets. If the bank is solvent, full insurance for a limited period, combined with a higher liquidity requirement afterwards, addresses the coordination problem. If it is not, the bank should be recapitalised or closed.
+
+\emph{Points for the grader.} The answer (i) relates each measure to $\hat n$, $\pi$ or $\eta$, (ii) recognises that the narrow interval weakens suspension, (iii) separates a run caused by beliefs from one caused by losses, and (iv) names a cost of insurance. Other recommendations are acceptable if they meet these points.
+\end{solution}

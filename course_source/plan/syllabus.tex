@@ -1,0 +1,114 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{coursestyle}
+\setcourse{[COURSE CODE]}{Systemic Risk}
+\setdocument{}{Syllabus}
+\title{\textbf{[COURSE CODE] Systemic Risk}\\[4pt]\large Syllabus, [ACADEMIC YEAR]}
+\author{Mathis Mourey\thanks{The Hague University of Applied Sciences (THUAS), The Hague, The Netherlands; Universit\'e Grenoble Alpes, Grenoble, France.}}
+\date{}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Level & Master \\
+Credits and workload & 5 ECTS (proposed); 10 weeks; one session of 3 hours per week \\
+Prerequisites & Statistics, introductory econometrics, banking or corporate finance, basic Python \\
+Software & Microsoft Excel; Python 3.12 or later \\
+Assessment & Written examination 60\%, group project 40\% (proposed) \\
+Instructor & Mathis Mourey \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\section{Course description}
+Why can the failure of one bank, or a fall in one asset price, impair a whole financial system? The course answers this question in four steps. It first studies the mechanisms: runs on short-term debt, fire sales, and contagion through interbank claims. It then measures systemic risk from market prices with CoVaR, marginal expected shortfall and SRISK. It continues with the regulation that addresses each mechanism, and ends with stress tests, which combine all previous elements.
+
+Each week pairs one model with one study case. The cases include Northern Rock in 2007, Silicon Valley Bank in 2023, sovereign exposures of European banks and the 2025 EU-wide stress test. The course uses the tools of a first course in econometrics and banking, and prepares for a thesis in banking, financial stability or risk management.
+
+\section{Prerequisites}
+You need the following skills on the first day: solve a constrained maximisation problem with a Lagrangian; multiply matrices and solve a linear system; work with the normal distribution function, its inverse and conditional expectations; estimate and interpret a linear regression; read a bank balance sheet; load a table and draw a chart in Python with pandas and matplotlib. Knowledge of GARCH models or graph theory is not required.
+
+\clearpage
+\section{Course learning objectives}
+\begin{objectives}
+By the end of the course, you will be able to:
+\begin{enumerate}[label=CLO\arabic*,leftmargin=3.8em]
+  \item explain systemic risk, the mechanisms that create it, and the externality that justifies regulation.
+  \item derive the conditions under which runs, fire sales and network contagion occur.
+  \item compute the propagation of losses through balance sheets, asset markets and interbank networks.
+  \item estimate market-based measures of systemic risk (CoVaR, MES, SRISK) from data.
+  \item interpret and compare measures of systemic risk, with their assumptions and data limits.
+  \item evaluate macroprudential instruments with models and evidence.
+  \item design a simulation study or stress test and defend its assumptions.
+\end{enumerate}
+\end{objectives}
+\section{Weekly schedule}
+Each week has one problem set (PS), numbered as the week.
+\begin{small}
+\begin{longtable}{@{}L{0.05\linewidth}L{0.23\linewidth}L{0.33\linewidth}L{0.05\linewidth}L{0.22\linewidth}@{}}
+\toprule
+Week & Topic & Main concepts & PS & Study case \\
+\midrule
+\endhead
+1 & Foundations: leverage, common shocks and externalities & Definition of systemic risk; leverage; one-factor default model; externality & 1 & Joint losses of financial industries \\[2pt]
+2 & Liquidity transformation and bank runs & Optimal deposit contract; multiple equilibria; suspension; deposit insurance & 2 & Northern Rock, 2007 \\[2pt]
+3 & Solvency, information and the lender of last resort & Global game; illiquid but solvent bank; critical fundamental; lender of last resort & 3 & Silicon Valley Bank, March 2023 \\[2pt]
+4 & Fire sales and liquidity spirals & Leverage targeting; price impact; spiral multiplier; aggregate vulnerability & 4 & Common sovereign exposures of European banks \\[2pt]
+5 & Interbank networks and clearing payments & Liability matrix; clearing vector; fictitious default algorithm; bankruptcy costs & 5 & Contagion among large European banks \\[2pt]
+6 & Network structure and the limits of diversification & Ring and complete networks; cascade condition; robust yet fragile systems; DebtRank & 6 & Robust yet fragile banking systems \\[2pt]
+7 & Tail risk and CoVaR & VaR; expected shortfall; quantile regression; CoVaR and its change & 7 & Which financial industry matters most for the market tail? \\[2pt]
+8 & Expected capital shortfall: MES and SRISK & Marginal expected shortfall; dynamic volatility and correlation; SRISK; rankings & 8 & Capital shortfalls before and during 2008 \\[2pt]
+9 & Macroprudential regulation & Risk-weighted capital; systemic surcharge; countercyclical buffer; liquidity ratios & 9 & The credit gap as a policy guide \\[2pt]
+10 & Stress testing and synthesis & Scenario; capital depletion; second-round effects; reverse stress test & 10 & Adding second-round losses to the 2025 EU-wide stress test \\[2pt]
+\bottomrule
+\end{longtable}
+\end{small}
+\section{Course materials}
+Each week comes with lecture notes, a problem set with its Excel data, a solution set released after the session on the problem set, and a Jupyter notebook that carries out the study case of the last chapter of the notes. The core textbook is \citet{freixas2015}. The monograph of \citet{hurd2016} supplements weeks 5 and 6. The surveys of \citet{benoit2017} and \citet{glasserman2016} cover the literature on measurement and on networks.
+
+\begin{small}
+\begin{longtable}{@{}L{0.08\linewidth}L{0.86\linewidth}@{}}
+\toprule
+Week & Readings \\
+\midrule
+\endhead
+1 & \citet{freixas2015}, introductory chapters; \citet{benoit2017}; \citet{brunnermeier2013}; \citet{haldane2011} as further reading. \\[2pt]
+2 & \citet{diamond1983}; \citet{shin2009}; \citet{freixas2015}, material on liquidity and crises. \\[2pt]
+3 & \citet{rochet2004}; \citet{goldstein2005}; \citet{jiang2024}; \citet{fed2023svb}. \\[2pt]
+4 & \citet{greenwood2015}; \citet{adrianshin2010}; \citet{brunnermeier2009}. \\[2pt]
+5 & \citet{eisenberg2001}; \citet{rogers2013}; \citet{upper2011}; \citet{hurd2016}, material on static cascade models. \\[2pt]
+6 & \citet{allen2000}; \citet{acemoglu2015}; \citet{gai2010}; \citet{glasserman2016} as a survey. \\[2pt]
+7 & \citet{adrian2016}; \citet{koenker1978}; \citet{danielsson2016}. \\[2pt]
+8 & \citet{acharya2017}; \citet{brownlees2017}; \citet{benoit2017}. \\[2pt]
+9 & \citet{hanson2011}; \citet{bcbs187}; \citet{bcbsrbc40}; \citet{hamilton2018}; \citet{freixas2015}, material on macroprudential policy. \\[2pt]
+10 & \citet{borio2014}; \citet{ebastress}; \citet{glasserman2015}; \citet{upper2011}. \\[2pt]
+\bottomrule
+\end{longtable}
+\end{small}
+
+\section{Software}
+Problem sets use Microsoft Excel with matrix functions and the Solver add-in. Notebooks use Python 3.12 or later with \texttt{numpy}, \texttt{pandas}, \texttt{scipy}, \texttt{statsmodels}, \texttt{matplotlib}, \texttt{networkx} and \texttt{openpyxl}. Each notebook reads its data from the workbook of the week and runs from top to bottom. Only the notebook of week 7 needs an internet connection, because it downloads two copyrighted series from FRED.
+
+\section{Assessment}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}L{0.2\linewidth}lYL{0.24\linewidth}@{}}
+\toprule
+Component & Weight & Timing & Objectives assessed \\
+\midrule
+Group project (3 to 4 students) & 40\% & Topic in week 5, report and notebook in week 10 & CLO3, CLO4, CLO5, CLO7 \\
+Written examination (3 hours) & 60\% & After week 10 & CLO1 to CLO6 \\
+Problem sets & Formative & Weekly & All \\
+\bottomrule
+\end{tabularx}
+\end{table}
+The group project asks students to answer one empirical or simulation question on systemic risk with public data. Three routes are open: a market-based ranking of institutions (weeks 7 and 8), a contagion or fire-sale analysis (weeks 4 to 6), or a stress test (week 10). Each group submits a report of at most 12 pages and an executable notebook. The examination has three parts: part A on concepts, part B on derivations and hand computation, part C on the interpretation of supplied results.
+
+\section{Organisation and policies}
+Attendance: [POLICY: attendance]. Late submission: [POLICY: late submission]. Resits: [POLICY: resit]. Academic integrity and use of generative AI: [POLICY: academic integrity].
+
+\bibliography{references}
+\end{document}

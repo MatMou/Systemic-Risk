@@ -1,0 +1,148 @@
+\providecommand{\Var}{\operatorname{Var}}
+\providecommand{\Cov}{\operatorname{Cov}}
+\providecommand{\E}{\mathbb{E}}
+
+\problem{Leverage and loss absorption}{Chapter 2}{W1.2}{20 min}
+The table shows the assets and equity of four banks, in EUR million. Debt has a fixed face value.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Bank & A & B & C & D \\
+\midrule
+Assets $A_i$ & 200 & 500 & 80 & 1000 \\
+Equity $E_i$ & 20 & 20 & 8 & 25 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{parts}
+  \item Compute the leverage $\ell_i$ and the capital ratio $k_i$ of each bank.
+  \item All assets lose 3\% of their value. Compute the proportional change in equity and the value of equity after the shock.
+  \item State which banks default. Compute the leverage after the shock for the banks that survive.
+  \item Compare banks A and C, and then banks A and B. In one sentence each, state what determines the capacity to absorb a proportional loss and what does not.
+\end{parts}
+\begin{solution}
+\begin{parts}
+  \item By \EqBs, $\ell_i=A_i/E_i$ and $k_i=E_i/A_i$. For bank A, $\ell=200/20=10$ and $k=20/200=10\%$. The table under part (c) gives all values.
+  \item By \EqLev, $\Delta E_i/E_i=\ell_i\times(-3\%)$. By \EqAfter, $E_i'=E_i-0.03A_i$. For bank A, the change is $10\times(-3\%)=-30\%$ and $E'=20-6=14$.
+  \item By \EqDefault, a bank defaults if $3\%>k_i$. This holds only for \textbf{bank D}, whose capital ratio is 2.5\%. By \EqLevafter, the leverage of a surviving bank is $(1-0.03)/(k_i-0.03)$. Amounts are in EUR million.
+  \begin{center}\small
+  \input{tables/sol_p1.tex}
+  \end{center}
+  \item Banks A and C have different sizes and the same capital ratio, so they suffer the same proportional loss of equity: size does not matter. Banks A and B have the same amount of equity and different capital ratios. Bank B loses 75\% of its equity and bank A loses 30\%: the capital ratio matters, not the amount of equity.
+\end{parts}
+\end{solution}
+
+\problem{Variance of the default share}{Chapter 3}{W1.2}{40 min}
+Consider $N$ identical banks. The indicator $\delta_i$ equals 1 if bank $i$ defaults, with $\Pr(\delta_i=1)=PD$. For any two different banks, $\Pr(\delta_i=1,\delta_j=1)=PD_2$. Let $S_N=N^{-1}\sum_{i=1}^N\delta_i$.
+\begin{parts}
+  \item Derive $\E[\delta_i]$, $\Var(\delta_i)$ and $\Cov(\delta_i,\delta_j)$ for $i\ne j$.
+  \item Derive $\Var(S_N)$ and write it as the sum of a term that vanishes as $N\to\infty$ and a term that does not.
+  \item Show that $\Var(S_N)=\frac{PD(1-PD)}{N}\left[1+(N-1)r\right]$, where $r$ is the correlation between two default indicators. Use this form to explain the cases $r=0$ and $r=1$.
+  \item Let $PD=2\%$ and $\rho=0.3$, for which $PD_2-PD^2=0.001264$. Find the smallest $N$ for which the term specific to each bank is at most 10\% of $\Var(S_N)$.
+\end{parts}
+\begin{solution}
+\begin{parts}
+  \item The expectation of an indicator is the probability of its event, so $\E[\delta_i]=PD$. Since $\delta_i^2=\delta_i$, $\Var(\delta_i)=\E[\delta_i]-\E[\delta_i]^2=\boxed{PD(1-PD)}$. The product $\delta_i\delta_j$ is the indicator of a joint default, so $\Cov(\delta_i,\delta_j)=\boxed{PD_2-PD^2}$. These are \EqVarind{} and \EqCovind.
+  \item The variance of a sum is the sum of all variances and covariances. There are $N$ variances and $N(N-1)$ ordered pairs of different banks:
+  \begin{align*}
+    \Var(S_N)&=\frac1{N^2}\left[N\,PD(1-PD)+N(N-1)(PD_2-PD^2)\right]\\
+    &=\boxed{\frac{PD(1-PD)}{N}+\frac{N-1}{N}\left(PD_2-PD^2\right)}.
+  \end{align*}
+  The first term tends to 0. The second tends to $PD_2-PD^2$, because $(N-1)/N\to1$.
+  \item By definition, $r=(PD_2-PD^2)/[PD(1-PD)]$, so $PD_2-PD^2=r\,PD(1-PD)$. Substituting in part (b) and factoring out $PD(1-PD)/N$ gives
+  \[
+    \Var(S_N)=\boxed{\frac{PD(1-PD)}{N}\left[1+(N-1)r\right]}.
+  \]
+  For $r=0$, the bracket equals 1 and the variance is that of an average of independent indicators. For $r=1$, the bracket equals $N$ and $\Var(S_N)=PD(1-PD)$: the system behaves as one bank, and adding banks has no effect.
+  \item Let $v=PD(1-PD)=0.0196$ and $\gamma=PD_2-PD^2=\SolPtwoCov$. The condition is
+  \[
+    \frac vN\le0.1\left[\frac vN+\frac{N-1}{N}\gamma\right].
+  \]
+  Multiplying by $N$ and rearranging gives $0.9\,v\le0.1\,(N-1)\gamma$, so $N\ge1+9v/\gamma=\SolPtwoBound$. The smallest integer is $N=\bm{\SolPtwoN}$. A system with fewer banks still has a sizeable part of its risk that is specific to individual banks.
+\end{parts}
+\end{solution}
+
+\problem{Private and social capital}{Chapter 4}{W1.1}{35 min}
+The default probability of a bank is $PD(k)=e^{-ak}$ with $a>0$. Capital costs $c$ per unit of assets. Default costs the bank $H^p$ and costs third parties $H^x$, both per unit of assets. Assume that $aH^p>c$.
+\begin{parts}
+  \item Write the problem of the bank, derive its first-order condition and solve for $k^p$. Verify the second-order condition and explain the role of the assumption $aH^p>c$.
+  \item Solve for the social optimum $k^s$ and show that $k^s-k^p=\frac1a\ln\left(1+\frac{H^x}{H^p}\right)$.
+  \item State how the gap changes with $H^x$, $H^p$, $a$ and $c$. Give the economic reason for the result on $c$.
+  \item Let $a=60$, $c=1.5$, $H^p=0.4$ and $H^x=0.8$. Compute $k^p$, $k^s$, both default probabilities and the social loss of the private choice.
+\end{parts}
+\begin{solution}
+\begin{parts}
+  \item The bank minimises $J^p(k)=ck+e^{-ak}H^p$. The first-order condition is $c=ae^{-ak^p}H^p$, a special case of \EqFocp. Taking logarithms gives $\boxed{k^p=\frac1a\ln\frac{aH^p}{c}}$. The second derivative, $a^2e^{-ak}H^p$, is positive, so this is a minimum. The assumption $aH^p>c$ ensures $k^p>0$: at $k=0$ the marginal benefit $aH^p$ exceeds the marginal cost, so the bank wants some capital.
+  \item The planner replaces $H^p$ by $H^p+H^x$, so $k^s=\frac1a\ln\frac{a(H^p+H^x)}{c}$. Subtracting, and using that a difference of logarithms is the logarithm of the ratio,
+  \[
+    k^s-k^p=\frac1a\ln\frac{a(H^p+H^x)/c}{aH^p/c}=\boxed{\frac1a\ln\left(1+\frac{H^x}{H^p}\right)}.
+  \]
+  \item The gap increases with $H^x$ and decreases with $H^p$, because it depends on their ratio. It decreases with $a$: if default probability falls quickly with capital, a small addition is enough. It does not depend on $c$, because the bank and the planner face the same cost of capital. A change in $c$ moves both choices by the same amount. This last property is specific to the exponential form.
+  \item The capital ratios are $k^p=\ln(16)/60=\bm{\SolPthreeKp\%}$ and $k^s=\ln(48)/60=\bm{\SolPthreeKs\%}$, a gap of \SolPthreeGap{} percentage points. The default probabilities are $PD(k^p)=1/16=\bm{\SolPthreePDp\%}$ and $PD(k^s)=1/48=\bm{\SolPthreePDs\%}$. By \EqSocialloss, the social loss is
+  \[
+    \left(\tfrac1{16}-\tfrac1{48}\right)\times1.2-1.5\times\tfrac{\ln3}{60}=\bm{\SolPthreeLoss}
+  \]
+  per unit of assets.
+\end{parts}
+\end{solution}
+
+\problem{Simulated default shares}{Chapter 3}{W1.2}{50 min}
+Sheet \sheet{P4\_factor} contains 1,000 simulated scenarios. Column \texttt{F} is the common factor, and columns \texttt{eps\_1} to \texttt{eps\_20} are the specific components of 20 banks. All values are independent standard normal draws. Set $PD=5\%$.
+\begin{parts}
+  \item Compute the default threshold $\Phi^{-1}(PD)$ in Excel.
+  \item For $\rho=0$ and for $\rho=0.3$, construct $X_i$ for each bank and scenario, and compute the default share $S_{20}$ of each scenario.
+  \item For both correlations, report the mean and the variance of $S_{20}$, and the number of scenarios with five or more defaults. Draw the two histograms of the number of defaults in one chart.
+  \item Compute $PD(F)$ for $\rho=0.3$ in each scenario and estimate $PD_2$ by the average of $PD(F)^2$. The exact value is 0.00713. Compute the theoretical variances of $S_{20}$ with the exact value and compare them with part (c).
+\end{parts}
+\begin{solution}
+\begin{parts}
+  \item \texttt{=NORM.S.INV(0.05)} gives $\bm{\SolPfourThr}$.
+  \item The factor is in column B and the specific components are in columns C to V. On a new sheet with the same layout, and with the correlation in cell \texttt{\$Z\$1} and the threshold in \texttt{\$Z\$2}, the formula for bank 1 in scenario 1 follows \EqFactor:
+  \begin{center}\small\texttt{=SQRT(\$Z\$1)*P4\_factor!\$B2+SQRT(1-\$Z\$1)*P4\_factor!C2}\end{center}
+  Copy it to 20 columns and 1,000 rows. The default share is \texttt{=COUNTIF(C2:V2,"<"\&\$Z\$2)/20}.
+  \item The functions \texttt{AVERAGE}, \texttt{VAR.S} and \texttt{=COUNTIF(W2:W1001,">=0.25")}, with the shares in column W, give the following results. The theoretical variance belongs to part (d).
+  \begin{center}\small
+  \begin{tabular}{@{}lrr@{}}
+  \toprule
+   & $\rho=0$ & $\rho=0.3$ \\
+  \midrule
+  Mean of $S_{20}$ (\%) & \SolPfourMeanZero & \SolPfourMeanThree \\
+  Variance of $S_{20}$ & \SolPfourVarZero & \SolPfourVarThree \\
+  Theoretical variance & \SolPfourTheoryZero & \SolPfourTheoryThree \\
+  Scenarios without default & \SolPfourNoneZero & \SolPfourNoneThree \\
+  Scenarios with five or more defaults & \SolPfourTailZero & \SolPfourTailThree \\
+  Largest number of defaults & \SolPfourMaxZero & \SolPfourMaxThree \\
+  \bottomrule
+  \end{tabular}
+
+  \medskip
+  \includegraphics[width=0.8\linewidth]{figures/sol_p4.pdf}
+  \end{center}
+  The means are close to 5\% in both cases, in line with \EqMeanshare. Correlation raises both the number of scenarios without default and the number with many defaults.
+  \item By \EqCondpd, $PD(F)$ is \texttt{=NORM.S.DIST((\$Z\$2-SQRT(0.3)*B2)/SQRT(0.7),TRUE)}. The average of its square is \SolPfourPDtwoSim, against the exact value \SolPfourPDtwo. The difference is simulation error: $PD(F)^2$ is close to zero in most scenarios and large in a few, so its average converges slowly. With the exact value, \EqVarshare{} gives
+  \begin{align*}
+    \rho=0:&\quad \frac{0.05\times0.95}{20}=\bm{\SolPfourTheoryZero},\\
+    \rho=0.3:&\quad \SolPfourTheoryZero+\frac{19}{20}\left(\SolPfourPDtwo-0.0025\right)=\bm{\SolPfourTheoryThree}.
+  \end{align*}
+  The sample variances of part (c) are close to these values.
+\end{parts}
+\end{solution}
+
+\problem{Joint tail days}{Chapters 1 and 3}{W1.3}{35 min}
+Sheet \sheet{P5\_tails} contains the daily returns of US banks and insurers in 2007 and 2008, in percent \citep{frenchdata}. The data are real.
+\begin{parts}
+  \item Compute the 5\% quantile of each series over the whole sample and count the tail days of each industry, that is, the days with a return at or below the quantile.
+  \item Count the days on which both industries are in their tail. Compute the number expected under independence and the ratio of the two.
+  \item Count the tail days of banks and the joint tail days separately for 2007 and 2008.
+  \item A report states: ``Joint tail days occurred only in 2008, so the failure of large banks in that year spread losses to insurers.'' In four to six sentences, assess this statement.
+\end{parts}
+\begin{solution}
+\begin{parts}
+  \item \texttt{=PERCENTILE.INC(B2:B\SolPfiveLast,0.05)} gives $\bm{\SolPfiveQb\%}$ for banks, and the same formula on column C gives $\bm{\SolPfiveQi\%}$ for insurers. With the quantiles in cells \texttt{F1} and \texttt{F2}, \texttt{=COUNTIF(B2:B\SolPfiveLast,"<="\&F1)} gives \textbf{\SolPfiveNb} tail days for banks. The count for insurers is \textbf{\SolPfiveNi}.
+  \item \texttt{=COUNTIFS(B2:B\SolPfiveLast,"<="\&F1,C2:C\SolPfiveLast,"<="\&F2)} gives \textbf{\SolPfiveJoint} joint tail days among \SolPfiveT{} days. Independence would give $\SolPfiveNb\times\SolPfiveNi/\SolPfiveT=\SolPfiveIndep$ days. The ratio is $\bm{\SolPfiveRatio}$. Given a tail day of insurers, banks are in their tail in \SolPfiveCond\% of cases, instead of about 5\%.
+  \item Adding a condition on the date, for example \texttt{A2:A\SolPfiveLast,">="\&DATE(2008,1,1)}, gives \SolPfiveBseven{} tail days of banks in 2007 and \SolPfiveBeight{} in 2008. The joint tail days are \textbf{\SolPfiveJseven} in 2007 and \textbf{\SolPfiveJeight} in 2008.
+  \item \emph{Model answer.} The count is correct, but the conclusion does not follow from it. The threshold is common to both years, and the daily standard deviation of bank returns rose from \SolPfiveSseven\% in 2007 to \SolPfiveSeight\% in 2008. Higher volatility alone moves most tail days, and hence most joint tail days, into 2008. The ratio of part (b) does show strong dependence between the two industries over the whole sample. Dependence can come from a common exposure, for instance to housing and credit markets, without any transmission between firms. Contagion requires that insurers would not have suffered the losses if the banks had remained sound, and a count of joint days contains no information on this counterfactual.
+
+  \emph{Points for the grader.} The answer (i) identifies the effect of volatility with a fixed threshold, (ii) distinguishes common exposure from contagion with the definitions of chapter 1, and (iii) states which evidence would be needed, such as direct claims between firms or the timing of losses within the day.
+\end{parts}
+\end{solution}

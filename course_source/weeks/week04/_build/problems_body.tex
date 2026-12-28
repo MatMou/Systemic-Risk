@@ -1,0 +1,105 @@
+\problem{Sales under partial adjustment}{Chapter 1}{W4.1}{30 min}
+A bank has assets $A$, equity $E=A/\ell$ and a leverage target $\ell$. Its assets lose a proportion $s$. The bank restores its target by two means. It sells assets worth $Q$ and repays debt with the proceeds, and it issues new equity $X$, which it also uses to repay debt.
+\begin{parts}
+  \item Write assets and equity after the adjustment and derive the relation between $Q$ and $X$ that restores the target.
+  \item Let $Q_0=(\ell-1)sA$ be the sales without new equity. The bank sells only $Q=(1-\alpha)Q_0$, with $0\le\alpha\le1$. Derive $X$ as a function of $\alpha$.
+  \item Interpret the limits $\alpha=0$ and $\alpha=1$. Show that one unit of new equity replaces $\ell$ units of sales.
+  \item Let $A=200$, $\ell=20$, $s=2\%$ and $\alpha=0.25$. Compute $Q_0$, $Q$ and $X$.
+\end{parts}
+\begin{solution}
+\begin{parts}
+  \item Assets are $(1-s)A-Q$, because the proceeds of the sale leave the bank when debt is repaid. New equity is used to repay debt, so it does not change assets. Equity is $E-sA+X$. The target requires $(1-s)A-Q=\ell(E-sA+X)$. With $\ell E=A$, this gives
+  \[
+    \boxed{Q=(\ell-1)sA-\ell X}.
+  \]
+  For $X=0$ it is \EqSales.
+  \item Setting $(1-\alpha)Q_0=Q_0-\ell X$ gives $\boxed{X=\alpha Q_0/\ell=\alpha\,\frac{\ell-1}{\ell}\,sA}$.
+  \item For $\alpha=0$, $X=0$ and all the adjustment takes place through sales. For $\alpha=1$, nothing is sold and $X=\frac{\ell-1}{\ell}sA$, slightly less than the loss $sA$, because assets are also smaller by $sA$. From part (a), $\partial Q/\partial X=-\ell$: one unit of equity supports $\ell$ units of assets, which need not be sold.
+  \item $Q_0=19\times0.02\times200=\bm{\SolOneFull}$, $Q=0.75\times\SolOneFull=\bm{\SolOnePart}$ and $X=0.25\times\SolOneFull/20=\bm{\SolOneEq}$. A small amount of equity avoids sales of 19.
+\end{parts}
+\end{solution}
+
+\problem{Spiral multiplier}{Chapter 2}{W4.1}{30 min}
+An asset with price impact $\psi$ is held by banks with total holdings $A$ and a common leverage target $\ell$. An exogenous shock lowers its price by $\delta_0$.
+\begin{parts}
+  \item Derive the price fall caused by sales in round $r$, for $r=1,2,\dots$, and sum the series. State the condition for convergence.
+  \item Derive the critical leverage $\ell^c$ and explain how it depends on $\psi$ and $A$.
+  \item A regulator wants the multiplier not to exceed $\mu>1$. Derive the largest permitted leverage.
+  \item Let $\psi=0.0002$ per EUR billion, $A=400$ and $\ell=10$. Compute $\omega$, the multiplier, the total price fall for $\delta_0=2\%$, the critical leverage, and the leverage that limits the multiplier to 2.
+\end{parts}
+\begin{solution}
+\begin{parts}
+  \item A price fall $x$ causes a loss $xA$, sales $(\ell-1)Ax$ by \EqSales{} and a further price fall $\omega x$ with $\omega=\psi(\ell-1)A$. By induction, round $r$ lowers the price by $\omega^r\delta_0$. The sum is $\delta=\delta_0\sum_{r\ge0}\omega^r=\boxed{\delta_0/(1-\omega)}$, which converges if and only if $\omega<1$.
+  \item The condition $\psi(\ell-1)A<1$ gives $\boxed{\ell^c=1+1/(\psi A)}$. It is lower in illiquid markets and if leveraged investors hold a larger amount of the asset.
+  \item The condition $1/(1-\omega)\le\mu$ is equivalent to $\omega\le1-1/\mu$. Hence $\boxed{\ell\le1+\frac{1-1/\mu}{\psi A}}$. As $\mu$ grows without bound, this tends to $\ell^c$.
+  \item $\omega=0.0002\times9\times400=\bm{\SolTwoOmega}$. The multiplier is $1/(1-0.72)=\bm{\SolTwoMult}$ and the total fall is \textbf{\SolTwoFall\%}. The critical leverage is $\bm{\SolTwoCrit}$. With $\mu=2$, the largest leverage is $1+0.5/0.08=\bm{\SolTwoCap}$.
+\end{parts}
+\end{solution}
+
+\problem{Two banks, two assets}{Chapter 4}{W4.2}{40 min}
+Bank 1 has assets of 200 and equity of 10. Bank 2 has assets of 100 and equity of 10 (EUR billion). Bank 1 holds half of its assets in each of two assets, and bank 2 holds only asset 2. Asset 1 loses 4\% and asset 2 is not shocked. The price impacts are $\psi_1=0.0001$ and $\psi_2=0.0002$ per EUR billion.
+\begin{parts}
+  \item Write $\bm A$, $\bm B$, $\bm W$, $\bm\Psi$ and $\bm s$.
+  \item Compute direct losses, sales by bank, sales by asset and price falls.
+  \item Compute second-round losses, $AV$ and the indirect vulnerability of each bank.
+  \item Split total second-round losses into the part suffered by the seller and the part suffered by the other bank. What is the systemicness of bank 2?
+\end{parts}
+\begin{solution}
+\begin{parts}
+  \item $\bm A=\operatorname{diag}(200,100)$. Leverage is 20 and 10, so $\bm B=\operatorname{diag}(19,9)$. Further,
+  \[
+    \bm W=\begin{pmatrix}0.5&0.5\\0&1\end{pmatrix},\qquad\bm\Psi=\operatorname{diag}(0.0001,0.0002),\qquad\bm s=\begin{pmatrix}0.04\\0\end{pmatrix}.
+  \]
+  \item $\bm W\bm s=(0.02,0)'$, so direct losses are $(4,0)'$. Sales by bank are $(19\times4,\,0)'=(\SolThreeSold,0)'$. By \EqSalesasset, sales by asset are $(\SolThreeS,\SolThreeS)'$, and by \EqFalls{} the price falls are $\bm{\SolThreeFone\%}$ and $\bm{\SolThreeFtwo\%}$.
+  \item Bank 1 holds 100 of each asset and loses $100\times0.0038+100\times0.0076=\SolThreeLone$. Bank 2 loses $100\times0.0076=\SolThreeLtwo$. Hence $AV=1.90/20=\bm{\SolThreeAV\%}$, $IV_1=\bm{\SolThreeIVone\%}$ and $IV_2=\bm{\SolThreeIVtwo\%}$.
+  \item Bank 1 is the only seller. It suffers \SolThreeOwn\% of second-round losses, and \textbf{\SolThreeSpill\%} fall on bank 2. The systemicness of bank 2 is \textbf{zero}, because it has no direct loss and sells nothing. It nevertheless loses \SolThreeIVtwo\% of its equity.
+\end{parts}
+\end{solution}
+
+\problem{Aggregate vulnerability}{Chapter 4}{W4.2}{60 min}
+Sheet \sheet{P4\_system} describes ten simulated banks and five assets. Columns \texttt{A} and \texttt{E} contain assets and equity in EUR billion, and columns \texttt{w\_1} to \texttt{w\_5} contain portfolio weights. The last two rows contain the price impacts $\psi_k$ per EUR billion and the shocks $s_k$.
+\begin{parts}
+  \item Compute the proportional loss $\bm w_i'\bm s$, the direct loss and the sales of each bank. Report total direct losses as a percentage of total equity.
+  \item Compute sales and price falls by asset. Which asset has the largest fall in price?
+  \item Compute aggregate vulnerability and the indirect vulnerability of each bank.
+  \item Compute the linkage $\nu_i$ and the systemicness $SY_i$ of each bank. Verify that the values add up to $AV$ and rank the banks.
+  \item Explain the rank of the largest bank and of bank 9 with the four factors of systemicness.
+\end{parts}
+\begin{solution}
+\begin{parts}
+  \item The banks are in rows 2 to 11, with \texttt{A} in column B, \texttt{E} in column C and the weights in columns D to H. Price impacts are in row 12 and shocks in row 13. In row 2, enter \texttt{=SUMPRODUCT(D2:H2,\$D\$13:\$H\$13)} for $\bm w_i'\bm s$ (column J), \texttt{=B2*J2} for the direct loss (column K) and \texttt{=(B2/C2-1)*K2} for sales (column L). Direct losses are \textbf{\SolFourDirect\%} of equity and total sales are \SolFourSales{} billion.
+  \item In row 15, \texttt{=SUMPRODUCT(D2:D11,\$L\$2:\$L\$11)} gives the sales of asset 1, and \texttt{=D12*D15} in row 16 gives its price fall. Asset \textbf{\SolFourMaxAsset} has the largest fall, \SolFourMaxFall\%, although it was not shocked: it is the least liquid.
+  \item The second-round loss of a bank is \texttt{=B2*SUMPRODUCT(D2:H2,\$D\$16:\$H\$16)}. The sum divided by total equity gives $AV=\bm{\SolFourAV\%}$. Bank \SolFourIVbank{} has the largest indirect vulnerability, \SolFourIV\%.
+  \item Total holdings $H_k$ are \texttt{=SUMPRODUCT(D2:D11,\$B\$2:\$B\$11)} in row 17, and $\psi_kH_k$ is their product with row 12, in row 18. The linkage is \texttt{=SUMPRODUCT(D2:H2,\$D\$18:\$H\$18)}. By \EqSy, systemicness is sales times linkage divided by total equity. The sum equals $AV$.
+  \begin{center}\small
+  \input{tables/sol_p4.tex}
+  \end{center}
+  The first three banks account for \SolFourThree\% of $AV$. The rank correlation between systemicness and assets is \SolFourCorr.
+  \item Bank \SolFourBig{} is the largest and ranks only third, because its exposure to the shocked asset is low. Bank 9 is small and has a low exposure, but its leverage is above 26 and it holds mostly the illiquid asset 5, so its linkage is high. It is also the most vulnerable bank to the sales of others.
+\end{parts}
+\end{solution}
+
+\problem{Policy experiment}{Chapter 4}{W4.3}{30 min}
+Use the system of problem 4. The regulator can require additional equity, which replaces debt and leaves assets and weights unchanged. It compares two measures of the same total cost. Measure U caps the leverage of all banks at 20. Measure T requires the same total amount of equity only from the three most systemic banks of problem 4, through a common leverage cap for these three. For comparability, $AV$ is expressed in percent of the initial equity of the system.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & Initial & Measure U & Measure T \\
+\midrule
+Additional equity (EUR billion) & 0 & \SolFiveCost & \SolFiveCostTop \\
+Leverage cap & none & 20 (all banks) & \SolFiveCap{} (three banks) \\
+$AV$ (\%), shock to asset 4 as in problem 4 & \SolFourAV & \SolFiveAVcap & \SolFiveAVtop \\
+Reduction in $AV$ if asset 1 is shocked by 2\% instead (\%) & & \SolFiveOcap & \SolFiveOtop \\
+\bottomrule
+\end{tabular}
+\end{center}
+In about 200 words, compare the two measures and recommend one. Use the four factors of systemicness and the last row of the table.
+\begin{solution}
+\emph{Model answer.} For the shock of problem 4, the two measures reduce $AV$ by almost the same amount, about \SolFiveDcap\%. Measure T acts on the banks that contribute most, but their leverage was not extreme (between 17 and 21), so the additional equity changes the factor $\ell_i-1$ moderately. Measure U acts on banks \SolFiveBoundNames, whose leverage exceeds 20 and falls more, although some of them hold little of the shocked asset.
+
+The last row separates the measures. If asset 1 is shocked, measure U reduces $AV$ by \SolFiveOcap\% and measure T by only \SolFiveOtop\%. Systemicness depends on the exposure $\bm w_i'\bm s$, and therefore on the shock. The ranking behind measure T was computed for one scenario and does not identify the relevant banks in another. Leverage enters the systemicness of a bank for every shock.
+
+The regulator does not know which asset will be shocked. Measure U is therefore the more robust choice at the same cost. Measure T would be preferable if the ranking were stable across plausible shocks, which should be tested before it is used.
+
+\emph{Points for the grader.} The answer (i) explains which factor each measure changes, (ii) recognises that systemicness depends on the scenario, (iii) weighs effectiveness against robustness, and (iv) names a limit of the experiment, such as constant portfolios or simulated data.
+\end{solution}
