@@ -1,0 +1,80 @@
+% Problem set / solution set wrapper (course-builder skill).
+% Filled by scripts/build_problem_set.py; do not edit the %%MARKERS%%.
+\documentclass[11pt,a4paper]{article}
+\usepackage[]{coursestyle}
+
+\setcourse{}{Systemic Risk}
+\setdocument{Week 1}{Problem set}
+\InputIfFileExists{solution_numbers.tex}{}{}
+
+\title{\textbf{Week 1: Foundations: leverage, common shocks and externalities}\\[4pt]\large Problem set}
+\author{Mathis Mourey\thanks{The Hague University of Applied Sciences (THUAS), The Hague, The Netherlands; Universit\'e Grenoble Alpes, Grenoble, France.}}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\noindent This problem set practises the lecture notes of week 1. Show every step of your work. Data problems use the workbook \texttt{week01\_data.xlsx}; each problem names the sheet it uses.
+
+\providecommand{\Var}{\operatorname{Var}}
+\providecommand{\Cov}{\operatorname{Cov}}
+\providecommand{\E}{\mathbb{E}}
+
+\problem{Leverage and loss absorption}{Chapter 2}{W1.2}{20 min}
+The table shows the assets and equity of four banks, in EUR million. Debt has a fixed face value.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Bank & A & B & C & D \\
+\midrule
+Assets $A_i$ & 200 & 500 & 80 & 1000 \\
+Equity $E_i$ & 20 & 20 & 8 & 25 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{parts}
+  \item Compute the leverage $\ell_i$ and the capital ratio $k_i$ of each bank.
+  \item All assets lose 3\% of their value. Compute the proportional change in equity and the value of equity after the shock.
+  \item State which banks default. Compute the leverage after the shock for the banks that survive.
+  \item Compare banks A and C, and then banks A and B. In one sentence each, state what determines the capacity to absorb a proportional loss and what does not.
+\end{parts}
+
+\problem{Variance of the default share}{Chapter 3}{W1.2}{40 min}
+Consider $N$ identical banks. The indicator $\delta_i$ equals 1 if bank $i$ defaults, with $\Pr(\delta_i=1)=PD$. For any two different banks, $\Pr(\delta_i=1,\delta_j=1)=PD_2$. Let $S_N=N^{-1}\sum_{i=1}^N\delta_i$.
+\begin{parts}
+  \item Derive $\E[\delta_i]$, $\Var(\delta_i)$ and $\Cov(\delta_i,\delta_j)$ for $i\ne j$.
+  \item Derive $\Var(S_N)$ and write it as the sum of a term that vanishes as $N\to\infty$ and a term that does not.
+  \item Show that $\Var(S_N)=\frac{PD(1-PD)}{N}\left[1+(N-1)r\right]$, where $r$ is the correlation between two default indicators. Use this form to explain the cases $r=0$ and $r=1$.
+  \item Let $PD=2\%$ and $\rho=0.3$, for which $PD_2-PD^2=0.001264$. Find the smallest $N$ for which the term specific to each bank is at most 10\% of $\Var(S_N)$.
+\end{parts}
+
+\problem{Private and social capital}{Chapter 4}{W1.1}{35 min}
+The default probability of a bank is $PD(k)=e^{-ak}$ with $a>0$. Capital costs $c$ per unit of assets. Default costs the bank $H^p$ and costs third parties $H^x$, both per unit of assets. Assume that $aH^p>c$.
+\begin{parts}
+  \item Write the problem of the bank, derive its first-order condition and solve for $k^p$. Verify the second-order condition and explain the role of the assumption $aH^p>c$.
+  \item Solve for the social optimum $k^s$ and show that $k^s-k^p=\frac1a\ln\left(1+\frac{H^x}{H^p}\right)$.
+  \item State how the gap changes with $H^x$, $H^p$, $a$ and $c$. Give the economic reason for the result on $c$.
+  \item Let $a=60$, $c=1.5$, $H^p=0.4$ and $H^x=0.8$. Compute $k^p$, $k^s$, both default probabilities and the social loss of the private choice.
+\end{parts}
+
+\problem{Simulated default shares}{Chapter 3}{W1.2}{50 min}
+Sheet \sheet{P4\_factor} contains 1,000 simulated scenarios. Column \texttt{F} is the common factor, and columns \texttt{eps\_1} to \texttt{eps\_20} are the specific components of 20 banks. All values are independent standard normal draws. Set $PD=5\%$.
+\begin{parts}
+  \item Compute the default threshold $\Phi^{-1}(PD)$ in Excel.
+  \item For $\rho=0$ and for $\rho=0.3$, construct $X_i$ for each bank and scenario, and compute the default share $S_{20}$ of each scenario.
+  \item For both correlations, report the mean and the variance of $S_{20}$, and the number of scenarios with five or more defaults. Draw the two histograms of the number of defaults in one chart.
+  \item Compute $PD(F)$ for $\rho=0.3$ in each scenario and estimate $PD_2$ by the average of $PD(F)^2$. The exact value is 0.00713. Compute the theoretical variances of $S_{20}$ with the exact value and compare them with part (c).
+\end{parts}
+
+\problem{Joint tail days}{Chapters 1 and 3}{W1.3}{35 min}
+Sheet \sheet{P5\_tails} contains the daily returns of US banks and insurers in 2007 and 2008, in percent \citep{frenchdata}. The data are real.
+\begin{parts}
+  \item Compute the 5\% quantile of each series over the whole sample and count the tail days of each industry, that is, the days with a return at or below the quantile.
+  \item Count the days on which both industries are in their tail. Compute the number expected under independence and the ratio of the two.
+  \item Count the tail days of banks and the joint tail days separately for 2007 and 2008.
+  \item A report states: ``Joint tail days occurred only in 2008, so the failure of large banks in that year spread losses to insurers.'' In four to six sentences, assess this statement.
+\end{parts}
+
+\bibliography{references}
+\end{document}

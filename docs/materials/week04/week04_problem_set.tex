@@ -1,0 +1,74 @@
+% Problem set / solution set wrapper (course-builder skill).
+% Filled by scripts/build_problem_set.py; do not edit the %%MARKERS%%.
+\documentclass[11pt,a4paper]{article}
+\usepackage[]{coursestyle}
+
+\setcourse{}{Systemic Risk}
+\setdocument{Week 4}{Problem set}
+\InputIfFileExists{solution_numbers.tex}{}{}
+
+\title{\textbf{Week 4: Fire sales and liquidity spirals}\\[4pt]\large Problem set}
+\author{Mathis Mourey\thanks{The Hague University of Applied Sciences (THUAS), The Hague, The Netherlands; Universit\'e Grenoble Alpes, Grenoble, France.}}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\noindent This problem set practises the lecture notes of week 4. Show every step of your work. Data problems use the workbook \texttt{week04\_data.xlsx}; each problem names the sheet it uses.
+
+\problem{Sales under partial adjustment}{Chapter 1}{W4.1}{30 min}
+A bank has assets $A$, equity $E=A/\ell$ and a leverage target $\ell$. Its assets lose a proportion $s$. The bank restores its target by two means. It sells assets worth $Q$ and repays debt with the proceeds, and it issues new equity $X$, which it also uses to repay debt.
+\begin{parts}
+  \item Write assets and equity after the adjustment and derive the relation between $Q$ and $X$ that restores the target.
+  \item Let $Q_0=(\ell-1)sA$ be the sales without new equity. The bank sells only $Q=(1-\alpha)Q_0$, with $0\le\alpha\le1$. Derive $X$ as a function of $\alpha$.
+  \item Interpret the limits $\alpha=0$ and $\alpha=1$. Show that one unit of new equity replaces $\ell$ units of sales.
+  \item Let $A=200$, $\ell=20$, $s=2\%$ and $\alpha=0.25$. Compute $Q_0$, $Q$ and $X$.
+\end{parts}
+
+\problem{Spiral multiplier}{Chapter 2}{W4.1}{30 min}
+An asset with price impact $\psi$ is held by banks with total holdings $A$ and a common leverage target $\ell$. An exogenous shock lowers its price by $\delta_0$.
+\begin{parts}
+  \item Derive the price fall caused by sales in round $r$, for $r=1,2,\dots$, and sum the series. State the condition for convergence.
+  \item Derive the critical leverage $\ell^c$ and explain how it depends on $\psi$ and $A$.
+  \item A regulator wants the multiplier not to exceed $\mu>1$. Derive the largest permitted leverage.
+  \item Let $\psi=0.0002$ per EUR billion, $A=400$ and $\ell=10$. Compute $\omega$, the multiplier, the total price fall for $\delta_0=2\%$, the critical leverage, and the leverage that limits the multiplier to 2.
+\end{parts}
+
+\problem{Two banks, two assets}{Chapter 4}{W4.2}{40 min}
+Bank 1 has assets of 200 and equity of 10. Bank 2 has assets of 100 and equity of 10 (EUR billion). Bank 1 holds half of its assets in each of two assets, and bank 2 holds only asset 2. Asset 1 loses 4\% and asset 2 is not shocked. The price impacts are $\psi_1=0.0001$ and $\psi_2=0.0002$ per EUR billion.
+\begin{parts}
+  \item Write $\bm A$, $\bm B$, $\bm W$, $\bm\Psi$ and $\bm s$.
+  \item Compute direct losses, sales by bank, sales by asset and price falls.
+  \item Compute second-round losses, $AV$ and the indirect vulnerability of each bank.
+  \item Split total second-round losses into the part suffered by the seller and the part suffered by the other bank. What is the systemicness of bank 2?
+\end{parts}
+
+\problem{Aggregate vulnerability}{Chapter 4}{W4.2}{60 min}
+Sheet \sheet{P4\_system} describes ten simulated banks and five assets. Columns \texttt{A} and \texttt{E} contain assets and equity in EUR billion, and columns \texttt{w\_1} to \texttt{w\_5} contain portfolio weights. The last two rows contain the price impacts $\psi_k$ per EUR billion and the shocks $s_k$.
+\begin{parts}
+  \item Compute the proportional loss $\bm w_i'\bm s$, the direct loss and the sales of each bank. Report total direct losses as a percentage of total equity.
+  \item Compute sales and price falls by asset. Which asset has the largest fall in price?
+  \item Compute aggregate vulnerability and the indirect vulnerability of each bank.
+  \item Compute the linkage $\nu_i$ and the systemicness $SY_i$ of each bank. Verify that the values add up to $AV$ and rank the banks.
+  \item Explain the rank of the largest bank and of bank 9 with the four factors of systemicness.
+\end{parts}
+
+\problem{Policy experiment}{Chapter 4}{W4.3}{30 min}
+Use the system of problem 4. The regulator can require additional equity, which replaces debt and leaves assets and weights unchanged. It compares two measures of the same total cost. Measure U caps the leverage of all banks at 20. Measure T requires the same total amount of equity only from the three most systemic banks of problem 4, through a common leverage cap for these three. For comparability, $AV$ is expressed in percent of the initial equity of the system.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & Initial & Measure U & Measure T \\
+\midrule
+Additional equity (EUR billion) & 0 & \SolFiveCost & \SolFiveCostTop \\
+Leverage cap & none & 20 (all banks) & \SolFiveCap{} (three banks) \\
+$AV$ (\%), shock to asset 4 as in problem 4 & \SolFourAV & \SolFiveAVcap & \SolFiveAVtop \\
+Reduction in $AV$ if asset 1 is shocked by 2\% instead (\%) & & \SolFiveOcap & \SolFiveOtop \\
+\bottomrule
+\end{tabular}
+\end{center}
+In about 200 words, compare the two measures and recommend one. Use the four factors of systemicness and the last row of the table.
+
+
+\end{document}

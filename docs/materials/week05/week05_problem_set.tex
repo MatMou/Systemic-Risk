@@ -1,0 +1,62 @@
+% Problem set / solution set wrapper (course-builder skill).
+% Filled by scripts/build_problem_set.py; do not edit the %%MARKERS%%.
+\documentclass[11pt,a4paper]{article}
+\usepackage[]{coursestyle}
+
+\setcourse{}{Systemic Risk}
+\setdocument{Week 5}{Problem set}
+\InputIfFileExists{solution_numbers.tex}{}{}
+
+\title{\textbf{Week 5: Interbank networks and clearing payments}\\[4pt]\large Problem set}
+\author{Mathis Mourey\thanks{The Hague University of Applied Sciences (THUAS), The Hague, The Netherlands; Universit\'e Grenoble Alpes, Grenoble, France.}}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\noindent This problem set practises the lecture notes of week 5. Show every step of your work. Data problems use the workbook \texttt{week05\_data.xlsx}; each problem names the sheet it uses.
+
+\problem{Existence of a clearing vector}{Chapter 2}{W5.1}{40 min}
+Let $F(\bm p)=\min(\bar{\bm p},\ \bm e+\bm\Pi'\bm p)$ with $\bm e\ge\bm0$ and $\bm\Pi\ge\bm0$.
+\begin{parts}
+  \item Show that $\bm0\le F(\bm p)\le\bar{\bm p}$ whenever $\bm0\le\bm p\le\bar{\bm p}$, and that $F$ is monotone. Conclude that a clearing vector exists.
+  \item Define $\bm p^{(0)}=\bar{\bm p}$ and $\bm p^{(r+1)}=F(\bm p^{(r)})$. Show by induction that the sequence is decreasing and that every element is at least as large as any clearing vector. What does this imply for its limit?
+  \item Assume that every bank has outside debt. Use the conservation of value to show that the clearing vector is unique.
+  \item Two banks owe 10 to each other, have no outside debt and no external assets. Find all clearing vectors, and explain which assumption fails.
+\end{parts}
+
+\problem{Clearing three banks}{Chapter 3}{W5.2}{40 min}
+Three banks have liabilities $L_{12}=12$, $L_{23}=6$ and $L_{31}=4$, outside debts $(6,12,8)$ and external assets $\bm e=(6,8,7)$.
+\begin{parts}
+  \item Compute $\bar{\bm p}$, the relevant elements of $\bm\Pi$ and the equity of each bank if everyone pays. Which banks can default by contagion according to the bound?
+  \item Run the fictitious default algorithm. Report the default set, the payments and the assets at each step.
+  \item Classify each default as fundamental or contagious.
+  \item Compute the payments to outside creditors and verify the conservation of value.
+\end{parts}
+
+\problem{Clearing twelve banks}{Chapter 3}{W5.2}{60 min}
+Sheet \sheet{P3\_network} describes twelve simulated banks: external assets \texttt{e}, liabilities \texttt{L\_1} to \texttt{L\_12} (the debtor is in the row, the creditor in the column) and \texttt{outside\_debt}, in EUR billion.
+\begin{parts}
+  \item Compute $\bar{\bm p}$, the matrix $\bm\Pi$ and the equity of each bank if everyone pays.
+  \item Implement the iteration $\bm p^{(r+1)}=\min(\bar{\bm p},\bm e+\bm\Pi'\bm p^{(r)})$ in a worksheet, with one column per round. Verify that no bank defaults without a shock.
+  \item Reduce the external assets of bank 1 by 10\%, 50\% and 80\%. For each shock, report the banks in default, the order in which they default, and the payment of bank 1.
+  \item Explain why bank 6 is the first to default by contagion. Compare its interbank assets with its equity and look at its claims on bank 1.
+\end{parts}
+
+\problem{Bankruptcy costs}{Chapter 4}{W5.2}{40 min}
+Use the network of problem 3 with the shock of 10\% to bank 1.
+\begin{parts}
+  \item Clear the network with $\alpha=\beta=0.7$. Compare the defaults with those of problem 3.
+  \item Compute the value destroyed and compare it with the initial loss.
+  \item Repeat for $\alpha=\beta=0.6$. Then draw the value destroyed and the number of defaults for recovery rates between 50\% and 100\%.
+  \item Explain why a small change in the recovery rate can change the outcome completely. Which starting point must the iteration use, and why?
+\end{parts}
+
+\problem{Reading a reconstructed network}{Chapter 4}{W5.3}{25 min}
+A consultant reconstructs the interbank network of a country by maximum entropy \citep{upperworms2004}, lets each bank fail in turn and finds no contagious default. The report concludes that the interbank market poses no systemic risk.
+
+In about 200 words, assess the conclusion. State the likely direction of the error, one case in which the direction could reverse, and two steps that would improve the analysis without access to bilateral data.
+
+\bibliography{references}
+\end{document}

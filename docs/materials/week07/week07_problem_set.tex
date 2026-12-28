@@ -1,0 +1,69 @@
+% Problem set / solution set wrapper (course-builder skill).
+% Filled by scripts/build_problem_set.py; do not edit the %%MARKERS%%.
+\documentclass[11pt,a4paper]{article}
+\usepackage[]{coursestyle}
+
+\setcourse{}{Systemic Risk}
+\setdocument{Week 7}{Problem set}
+\InputIfFileExists{solution_numbers.tex}{}{}
+
+\title{\textbf{Week 7: Tail risk and CoVaR}\\[4pt]\large Problem set}
+\author{Mathis Mourey\thanks{The Hague University of Applied Sciences (THUAS), The Hague, The Netherlands; Universit\'e Grenoble Alpes, Grenoble, France.}}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\noindent This problem set practises the lecture notes of week 7. Show every step of your work. Data problems use the workbook \texttt{week07\_data.xlsx}; each problem names the sheet it uses.
+
+\problem{The quantile as an optimal reserve}{Chapter 2}{W7.2}{35 min}
+A firm holds a reserve $k$ against a loss $l$ with a continuous distribution. Each unit of reserve that is not needed costs $\kappa_h>0$. Each unit of loss above the reserve costs $\kappa_s>\kappa_h$. The expected cost is
+\[
+  C(k)=\kappa_h\,\mathbb E\left[\max(k-l,0)\right]+\kappa_s\,\mathbb E\left[\max(l-k,0)\right].
+\]
+\begin{parts}
+  \item Differentiate $C(k)$ and show that the optimal reserve satisfies $\Pr(l>k)=\kappa_h/(\kappa_h+\kappa_s)$.
+  \item With $r=-l$ and $c=-k$, write the cost as a multiple of an expected check loss. Which tail probability $q$ does the firm choose, and what is the name of the optimal reserve?
+  \item Let $\kappa_h=1$ and $\kappa_s=19$, and let $l$ be normal with mean $-0.2$ and standard deviation 3. Compute $q$ and $k$. Repeat for $\kappa_s=38$.
+  \item Ten observed losses are $-4,-2,-1,0,1,1,2,3,5,9$. Let $\kappa_h=1$ and $\kappa_s=3$. Compute the total cost for $k=2$, $k=3$ and $k=5$, and explain why $k=3$ is the minimiser.
+\end{parts}
+
+\problem{Gaussian CoVaR and two rankings}{Chapters 3 and 4}{W7.2}{40 min}
+Returns are jointly normal with means of zero, $\sigma_m=2\%$ and $q=5\%$. Institution A has $\sigma_A=2.5\%$ and $\rho_{Am}=0.8$. Institution B has $\sigma_B=6\%$ and $\rho_{Bm}=0.5$.
+\begin{parts}
+  \item Starting from the conditional distribution of $r_m$ given $r_i=x$, derive $CoVaR^{m\mid r_i=x}$ and $\Delta CoVaR_i$.
+  \item Compute VaR and $\Delta CoVaR$ of both institutions and rank them by each measure. Explain the difference.
+  \item Compute the slope $b_q$ of a quantile regression for each institution and verify the estimator of the notes.
+  \item Exchange the roles of institution and system. Compute $\Delta CoVaR^{\,i\mid m}$ and its ratio to $\Delta CoVaR_i$. What does the ratio show?
+\end{parts}
+
+\problem{VaR, expected shortfall and a backtest}{Chapter 1}{W7.1}{50 min}
+Sheet \sheet{P3\_returns} contains 1,000 simulated daily returns of an institution (\texttt{r\_i}) and of the system (\texttt{r\_m}), in percent. Use days 1 to 500 for estimation and days 501 to 1,000 for the test, with $q=5\%$.
+\begin{parts}
+  \item Compute the historical VaR and ES of both series from the first 500 days.
+  \item Compute VaR and ES under a normal distribution with the mean and the standard deviation of the first 500 days.
+  \item Count the exceptions of both VaR forecasts in days 501 to 1,000 and apply the coverage test. State your decisions.
+  \item For which numbers of exceptions does the test not reject a model in 500 days? What do your results imply about the choice between the two methods?
+\end{parts}
+
+\problem{CoVaR by quantile regression}{Chapter 3}{W7.2}{50 min}
+Use all 1,000 observations of sheet \sheet{P3\_returns} and $q=5\%$. The returns were simulated from a bivariate Student distribution with 4 degrees of freedom and a correlation of 0.6.
+\begin{parts}
+  \item Compute the least squares line of $r_m$ on $r_i$. Then minimise the sum of check losses with Solver, starting from the least squares values. Report $\hat a_q$, $\hat b_q$ and the minimum.
+  \item How many observations lie below the line? Compare with the expected number.
+  \item Compute VaR and the median of the institution, CoVaR in both states and $\Delta CoVaR$.
+  \item Compute the Gaussian $\Delta CoVaR$ and explain the difference with the help of the two factors of the estimator.
+\end{parts}
+
+\problem{What CoVaR does not say}{Chapter 4}{W7.3}{25 min}
+A newspaper writes: ``The $\Delta CoVaR$ of Bank X is the highest in the country. Bank X is therefore the main source of systemic risk, and its capital requirement should be raised.''
+\begin{parts}
+  \item Specify two processes for $(r_i,r_m)$ with normal shocks. In the first, the bank affects the system, and in the second, the system affects the bank. Choose the parameters so that both have the same standard deviations and the same correlation.
+  \item Show that $\Delta CoVaR_i$ is the same in both processes. What would a higher capital requirement for Bank X achieve in each case?
+  \item Name two kinds of evidence that would help to distinguish the processes.
+  \item Rewrite the statement of the newspaper in one or two sentences so that it is correct.
+\end{parts}
+
+
+\end{document}

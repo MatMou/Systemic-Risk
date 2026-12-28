@@ -1,0 +1,495 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{coursestyle}
+\setcourse{}{Systemic Risk}
+\setdocument{Week 1}{Lecture notes}
+\InputIfFileExists{numbers.tex}{}{}
+\InputIfFileExists{theory_numbers.tex}{}{}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\1}{\mathbf{1}}
+
+\title{\textbf{Week 1: Foundations: leverage, common shocks and externalities}\\[4pt]\large Lecture notes}
+\author{Mathis Mourey\thanks{The Hague University of Applied Sciences (THUAS), The Hague, The Netherlands; Universit\'e Grenoble Alpes, Grenoble, France.}}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{objectives}
+By the end of this week, you will be able to:
+\begin{enumerate}[label={W1.\arabic*},leftmargin=3.8em]
+  \item explain why the private choice of bank capital ignores part of the cost of failure (Bloom: Understand; serves CLO1);
+  \item compute the effect of an asset shock on leveraged equity and the variance of the share of failing banks (Bloom: Apply; serves CLO3);
+  \item interpret changes in joint tail events across financial industries (Bloom: Analyse; serves CLO5).
+\end{enumerate}
+\end{objectives}
+
+\paragraph{Prerequisites.}
+The notes use the variance and covariance of random variables, the normal distribution, conditional expectations and first-order conditions. Chapter 2 introduces the balance sheet notation that every later week reuses.
+
+\paragraph{Notation.}
+\Cref{tab:notation} lists the symbols of the week. Losses are positive numbers. A capital letter without a bank index refers to a system of identical banks.
+
+\begin{table}[H]
+\centering\small
+\caption{Notation introduced in week 1.}\label{tab:notation}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Symbol & Meaning & Unit or domain \\
+\midrule
+$i=1,\dots,N$ & Banks, number of banks & index \\
+$A_i,\ D_i,\ E_i$ & Total assets, debt, equity & currency \\
+$\ell_i=A_i/E_i$ & Leverage & ratio, $\ell_i\ge1$ \\
+$k_i=E_i/A_i$ & Capital ratio & $(0,1]$ \\
+$s$ & Proportional loss on assets & $[0,1]$ \\
+$X_i,\ F,\ \varepsilon_i$ & Asset value (standardised), common and specific component & std.\ dev. \\
+$\rho$ & Correlation of asset values between two banks & $[0,1)$ \\
+$PD,\ PD_2$ & Default probability of one bank, of two banks jointly & $(0,1)$ \\
+$PD(F)$ & Default probability conditional on the factor & $(0,1)$ \\
+$\delta_i,\ S_N$ & Default indicator, share of defaulting banks & $\{0,1\}$, $[0,1]$ \\
+$\Phi,\ \varphi,\ \Phi_2(\cdot,\cdot;\rho)$ & Normal distribution function, density, bivariate distribution function & \\
+$\mu,\ \sigma$ & Mean and standard deviation of the asset return & ratio \\
+$c$ & Cost of capital per unit of assets & ratio \\
+$H^p,\ H^x$ & Private and external cost of failure per unit of assets & ratio \\
+$k^p,\ k^s$ & Private and social choice of the capital ratio & $(0,1)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{Defining systemic risk}\label{sec:ch1}
+This chapter defines systemic risk and separates it from the risk of a single institution. It needs only the notion of a default probability.
+
+\begin{definition}[Systemic risk]\label{def:sysrisk}
+Systemic risk is the risk that the financial system fails to provide credit, payment or insurance services on a scale that harms the real economy.
+\end{definition}
+
+The definition contains two conditions. The first concerns the financial system: the failure affects a function and not only a firm. The second concerns the consequence: households and firms outside the financial system bear part of the loss. The default of one bank does not satisfy the definition if other banks take over its customers at no cost. \citet{freixas2015} develop the definition and its policy implications, and \citet{benoit2017} survey the literature that measures it.
+
+Two related terms must be kept apart.
+
+\begin{definition}[Systematic and idiosyncratic risk]
+Systematic risk is the part of the variation in the value of an asset or a bank that comes from factors common to all of them. Idiosyncratic risk is the remaining part, which is specific to one asset or bank.
+\end{definition}
+
+Systematic risk is a property of returns. It exists in a system without defaults and without debt. Systemic risk is a property of the system. Systematic risk contributes to it, because a common factor can weaken all banks at once, but the two terms are not synonyms.
+
+\subsection{Three sources of joint failure}
+Banks can fail together for three reasons, which we define in turn.
+
+\begin{definition}[Common exposure]\label{def:common}
+Two banks have a common exposure if the value of their assets depends on the same factor or on the same asset.
+\end{definition}
+
+Under common exposure, one shock hits both banks directly. No loss passes from one bank to the other.
+
+\begin{definition}[Contagion]\label{def:contagion}
+Contagion occurs if the distress of one bank causes a loss at another bank that this second bank would not have suffered otherwise.
+\end{definition}
+
+Contagion requires a channel between the two banks, such as a claim of one on the other or the sale of an asset that both hold. The definition is counterfactual: it compares the loss of the second bank with its loss in a world where the first bank is sound. An observed sequence of failures is therefore not sufficient evidence of contagion.
+
+\begin{definition}[Amplification]\label{def:amplification}
+Amplification occurs if the total loss of the system exceeds the initial loss caused by the shock.
+\end{definition}
+
+Common exposure explains why losses occur at the same time. Contagion explains how they travel. Amplification explains why their sum can grow. The three can be present together. \citet{brunnermeier2013} review models of amplification, and \citet{haldane2011} compare financial systems with ecological networks in which the same distinction arises.
+
+\subsection{Individual risk does not determine systemic risk}
+Consider $N$ banks that each default with probability $PD$ over one year. Let $\delta_i$ equal 1 if bank $i$ defaults and 0 otherwise, and define the share of defaulting banks as
+\begin{equation}\label{eq:share}
+  S_N=\frac1N\sum_{i=1}^N\delta_i .
+\end{equation}
+The expectation of an indicator is the probability of its event, so $\E[\delta_i]=PD$. The linearity of the expectation operator then gives
+\begin{equation}\label{eq:meanshare}
+  \E[S_N]=\frac1N\sum_{i=1}^N\E[\delta_i]=PD .
+\end{equation}
+Equation \eqref{eq:meanshare} holds for any dependence between defaults, because linearity does not require independence. The expected number of failures is thus the same in every system with these individual probabilities.
+
+The probability that all banks fail together is not the same. If defaults are independent, the joint probability is the product of the individual ones. If all banks hold the same portfolio, they all default in the same states. Hence
+\begin{equation}\label{eq:allfail}
+  \Pr(S_N=1)=\begin{cases}PD^N&\text{if defaults are independent,}\\ PD&\text{if portfolios are identical.}\end{cases}
+\end{equation}
+With non-negative dependence, the joint probability lies between these two values. Chapter 3 studies the intermediate cases.
+
+\begin{keyresult}[Key result 1: individual and systemic risk]
+The expected share of failing banks depends only on the individual default probability, $\E[S_N]=PD$. The probability of a joint failure depends on the dependence between banks. For non-negative dependence, it lies between $PD^N$ (independent defaults) and $PD$ (identical portfolios).
+\end{keyresult}
+
+\paragraph{Reading the formula.}
+The key result separates a mean from a tail. Supervision that measures only the soundness of each bank controls $\E[S_N]$. It leaves $\Pr(S_N=1)$ undetermined. As $N$ grows, $PD^N$ tends to zero, whereas $PD$ does not change. The number of banks therefore offers protection against joint failure only if defaults are not driven by the same factor.
+
+\begin{illustration}\label{ill:two}
+Let $N=10$ and $PD=2\%$. In both systems, the expected number of failures is $10\times0.02=0.2$. In the independent system, the probability that at least one bank fails is $1-0.98^{10}\approx\ToyOneInd\%$, and the probability that all fail is $0.02^{10}\approx1.0\times10^{-17}$. In the system with identical portfolios, both probabilities equal 2\%. The second system has fewer episodes of failure, and each episode is total.
+\end{illustration}
+
+\begin{checkpoint}
+Why can two systems with identical individual risk differ in systemic risk? Which of the two systems of Illustration~\ref{ill:two} would a depositor of one bank prefer, and which one would a government prefer?
+\end{checkpoint}
+
+% =====================================================================
+\section{Balance sheets and leverage}\label{sec:ch2}
+This chapter introduces the balance sheet of a bank and derives the loss that it can absorb. It explains when the indicator $\delta_i$ of chapter 1 takes the value 1.
+
+\begin{definition}[Balance sheet, leverage, capital ratio]\label{def:bs}
+Bank $i$ holds assets of value $A_i$, financed by debt $D_i$ and equity $E_i$. Equity is the residual claim: its value is what remains of the assets after the debt. Formally,
+\begin{equation}\label{eq:bs}
+  A_i=D_i+E_i,\qquad \ell_i=\frac{A_i}{E_i},\qquad k_i=\frac{E_i}{A_i}=\frac1{\ell_i}.
+\end{equation}
+Leverage $\ell_i$ and the capital ratio $k_i$ carry the same information. Leverage measures assets per unit of equity, and the capital ratio measures equity per unit of assets.
+\end{definition}
+
+\subsection{The effect of a loss on equity}
+\begin{assumption}[Fixed debt]\label{ass:debt}
+The face value of debt $D_i$ does not change when the value of assets changes.
+\end{assumption}
+
+The assumption describes standard debt: creditors are owed a fixed amount and do not share losses as long as the bank can pay. Taking changes on both sides of the balance sheet identity \eqref{eq:bs} gives
+\begin{equation}\label{eq:delta}
+  \Delta A_i=\Delta D_i+\Delta E_i=\Delta E_i ,
+\end{equation}
+where the second equality uses $\Delta D_i=0$. Each unit of asset loss reduces equity by one unit. We divide by $E_i$ to obtain a proportional change, and multiply and divide by $A_i$:
+\begin{align}
+  \frac{\Delta E_i}{E_i}&=\frac{\Delta A_i}{E_i}=\frac{A_i}{E_i}\cdot\frac{\Delta A_i}{A_i} \notag\\
+  &=\ell_i\,\frac{\Delta A_i}{A_i}. \label{eq:lev}
+\end{align}
+Leverage is therefore the elasticity of equity with respect to assets. A bank with $\ell_i=10$ loses 10\% of its equity when its assets lose 1\%.
+
+\subsection{The loss that exhausts equity}
+Write the shock as a proportional loss $s=-\Delta A_i/A_i\ge0$. Equity after the shock is
+\begin{equation}\label{eq:after}
+  E_i'=E_i-sA_i=(k_i-s)A_i ,
+\end{equation}
+where the second equality uses $E_i=k_iA_i$.
+
+\begin{definition}[Default]\label{def:default}
+Bank $i$ defaults if the value of its assets falls below the face value of its debt, that is, if $E_i'<0$. The indicator $\delta_i$ equals 1 in this case.
+\end{definition}
+
+Since $A_i>0$, the sign of $E_i'$ in \eqref{eq:after} is the sign of $k_i-s$. It follows that
+\begin{equation}\label{eq:default}
+  \delta_i=1\iff s>k_i .
+\end{equation}
+The capital ratio is the largest proportional loss that the bank survives.
+
+\subsection{Leverage after a loss}
+A loss changes both assets and equity, so it changes leverage as well. Dividing $A_i'=(1-s)A_i$ by \eqref{eq:after} gives, for $s<k_i$,
+\begin{equation}\label{eq:levafter}
+  \ell_i'=\frac{(1-s)A_i}{(k_i-s)A_i}=\frac{1-s}{k_i-s}.
+\end{equation}
+To see the direction of the change, we differentiate with respect to $s$ with the quotient rule:
+\begin{equation}\label{eq:dlev}
+  \frac{\partial\ell_i'}{\partial s}=\frac{-(k_i-s)+(1-s)}{(k_i-s)^2}=\frac{1-k_i}{(k_i-s)^2}>0 .
+\end{equation}
+The derivative is positive whenever the bank has some debt ($k_i<1$). Leverage rises after a loss and falls after a gain, unless the bank acts to change its balance sheet. The increase becomes unbounded as $s$ approaches $k_i$.
+
+\begin{keyresult}[Key result 2: leverage and loss absorption]
+With fixed debt,
+\begin{equation*}
+  \frac{\Delta E_i}{E_i}=\ell_i\,\frac{\Delta A_i}{A_i}\qquad\text{and}\qquad \text{bank }i\text{ defaults}\iff s>k_i=\frac1{\ell_i}.
+\end{equation*}
+\end{keyresult}
+
+\paragraph{Reading the formula.}
+The first expression has two factors. The second factor is the return on assets, which depends on what the bank holds. The first factor depends only on how the bank is financed. At $\ell_i=1$ the bank has no debt, equity moves one for one with assets, and default would require a loss of 100\%. As $\ell_i$ increases, the same asset loss removes a larger share of equity and the survival threshold $1/\ell_i$ falls towards zero. The threshold is a convex function of leverage: moving from $\ell_i=5$ to $10$ lowers it by 10 percentage points, and moving from $20$ to $25$ lowers it by one point.
+
+\begin{illustration}\label{ill:lev}
+Let $A=100$ and $E=8$, so that $D=92$, $k=8\%$ and $\ell=12.5$. An asset loss of $s=5\%$ reduces assets to 95. By \eqref{eq:lev}, equity changes by $12.5\times(-5\%)=-62.5\%$, from 8 to 3. The bank survives, since $5\%<8\%$. By \eqref{eq:levafter}, its leverage rises to $0.95/0.03\approx31.7$. Its remaining threshold is $3/95\approx3.2\%$, so a second loss of 5\% would cause default.
+\end{illustration}
+
+\begin{checkpoint}
+Which capital ratio limits the equity loss to one half for an asset loss of 5\%? A bank and its competitor hold the same assets, and the bank has twice the leverage. How do their thresholds compare?
+\end{checkpoint}
+
+% =====================================================================
+\section{Joint defaults in a one-factor model}\label{sec:ch3}
+Chapter 1 showed that joint failure depends on dependence, and chapter 2 showed that default occurs when the loss exceeds the capital ratio. This chapter combines both elements. It describes the losses of $N$ banks with one common factor and derives the variance of the default share.
+
+\subsection{The model}
+Let the return on the assets of bank $i$ be $\mu+\sigma X_i$, where $X_i$ is a standardised random variable. The loss is $s_i=-(\mu+\sigma X_i)$. Substituting it in the default condition \eqref{eq:default} gives
+\begin{equation}\label{eq:thresholdX}
+  \delta_i=1\iff -(\mu+\sigma X_i)>k\iff X_i<-\frac{k+\mu}{\sigma}.
+\end{equation}
+Default occurs when the standardised asset value falls below a threshold set by capital, the mean return and volatility.
+
+\begin{assumption}[One-factor structure]\label{ass:factor}
+All banks have the same $k$, $\mu$ and $\sigma$. The standardised asset values are
+\begin{equation}\label{eq:factor}
+  X_i=\sqrt{\rho}\,F+\sqrt{1-\rho}\,\varepsilon_i,\qquad i=1,\dots,N,
+\end{equation}
+where $F,\varepsilon_1,\dots,\varepsilon_N$ are independent standard normal variables and $0\le\rho<1$.
+\end{assumption}
+
+The factor $F$ represents the state that all banks share, and $\varepsilon_i$ represents events specific to bank $i$. We first verify the properties that the weights $\sqrt\rho$ and $\sqrt{1-\rho}$ imply. The variance of a sum of independent variables is the sum of the variances, so
+\begin{equation}\label{eq:varX}
+  \Var(X_i)=\rho\Var(F)+(1-\rho)\Var(\varepsilon_i)=\rho+(1-\rho)=1 .
+\end{equation}
+For two different banks $i\ne j$, only the common term contributes to the covariance:
+\begin{equation}\label{eq:covX}
+  \Cov(X_i,X_j)=\Cov\!\left(\sqrt\rho F,\sqrt\rho F\right)=\rho\Var(F)=\rho .
+\end{equation}
+Each $X_i$ is therefore standard normal, and $\rho$ is the correlation of asset values between any two banks. The individual default probability follows from \eqref{eq:thresholdX}:
+\begin{equation}\label{eq:pdk}
+  PD=\Phi\!\left(-\frac{k+\mu}{\sigma}\right),\qquad\text{equivalently}\qquad -\frac{k+\mu}{\sigma}=\Phi^{-1}(PD).
+\end{equation}
+The probability does not contain $\rho$. The correlation affects how defaults coincide, and not how likely each of them is.
+
+\subsection{Default probability conditional on the factor}
+Suppose that the value of $F$ is known. By \eqref{eq:thresholdX}, \eqref{eq:factor} and \eqref{eq:pdk}, bank $i$ defaults if $\sqrt\rho F+\sqrt{1-\rho}\,\varepsilon_i<\Phi^{-1}(PD)$. Solving the inequality for $\varepsilon_i$, the only remaining random term, gives
+\begin{equation}\label{eq:condineq}
+  \varepsilon_i<\frac{\Phi^{-1}(PD)-\sqrt\rho\,F}{\sqrt{1-\rho}} .
+\end{equation}
+Since $\varepsilon_i$ is standard normal and independent of $F$, the conditional default probability is
+\begin{equation}\label{eq:condpd}
+  PD(F)=\Phi\!\left(\frac{\Phi^{-1}(PD)-\sqrt\rho\,F}{\sqrt{1-\rho}}\right).
+\end{equation}
+Given $F$, the defaults of different banks depend only on $\varepsilon_1,\dots,\varepsilon_N$, which are independent. Defaults are thus independent conditional on the factor, and dependent without this conditioning. \citet{gordy2003} uses this property to derive capital requirements for loan portfolios.
+
+\Cref{fig:condpd} plots $PD(F)$ for three correlations. For $\rho=0$ the curve is flat at $PD$, because the factor carries no information. A higher correlation raises the conditional probability in bad states (low $F$) and lowers it in good states. The average over $F$ is the same for all three curves.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{figures/theory_condpd.pdf}
+\caption{Conditional default probability $PD(F)$ of equation \eqref{eq:condpd} for an unconditional default probability of 2\% and three asset correlations. The horizontal axis is the common factor in standard deviations.}\label{fig:condpd}
+\end{figure}
+
+\subsection{Variance of the default share}
+The mean of $S_N$ is $PD$ by \eqref{eq:meanshare}. We now derive its variance. The indicator $\delta_i$ takes the values 0 and 1, so $\delta_i^2=\delta_i$ and
+\begin{equation}\label{eq:varind}
+  \Var(\delta_i)=\E[\delta_i^2]-\E[\delta_i]^2=PD-PD^2=PD(1-PD).
+\end{equation}
+The product $\delta_i\delta_j$ equals 1 only if both banks default. Let $PD_2$ be the probability of this event. Then, for $i\neq j$,
+\begin{equation}\label{eq:covind}
+  \Cov(\delta_i,\delta_j)=\E[\delta_i\delta_j]-\E[\delta_i]\E[\delta_j]=PD_2-PD^2 .
+\end{equation}
+Both $X_i$ and $X_j$ are standard normal with correlation $\rho$, so the joint probability is the bivariate normal distribution function at the default threshold:
+\begin{equation}\label{eq:pd2}
+  PD_2=\Phi_2\!\left(\Phi^{-1}(PD),\Phi^{-1}(PD);\rho\right).
+\end{equation}
+The variance of the average \eqref{eq:share} contains $N$ variances and $N(N-1)$ covariances, each divided by $N^2$:
+\begin{align}
+  \Var(S_N)&=\frac1{N^2}\left[\sum_{i=1}^N\Var(\delta_i)+\sum_{i=1}^N\sum_{j\ne i}\Cov(\delta_i,\delta_j)\right]\notag\\
+  &=\frac1{N^2}\left[N\,PD(1-PD)+N(N-1)\left(PD_2-PD^2\right)\right]\notag\\
+  &=\frac{PD(1-PD)}{N}+\frac{N-1}{N}\left(PD_2-PD^2\right).\label{eq:varshare}
+\end{align}
+The second line uses that all banks are identical, and the third line simplifies the powers of $N$.
+
+\subsection{Large systems}
+In \eqref{eq:varshare}, the first term tends to zero as $N$ grows and the factor $(N-1)/N$ tends to one. Therefore
+\begin{equation}\label{eq:limit}
+  \lim_{N\to\infty}\Var(S_N)=PD_2-PD^2 .
+\end{equation}
+The limit has a direct interpretation. Conditional on $F$, the default share is an average of independent indicators with mean $PD(F)$, so by the law of large numbers it converges to $PD(F)$. In a large system, the default share is a function of the factor alone, and the variance of this function is the limit \eqref{eq:limit}. We can confirm the equality. Conditional independence implies $\E[\delta_i\delta_j\mid F]=PD(F)^2$, and taking expectations over $F$ gives
+\begin{align}
+  PD_2&=\E\!\left[PD(F)^2\right],\label{eq:pd2f}\\
+  PD_2-PD^2&=\E\!\left[PD(F)^2\right]-\E\!\left[PD(F)\right]^2=\Var\!\left(PD(F)\right).\notag
+\end{align}
+Equation \eqref{eq:pd2f} also offers a simple way to compute $PD_2$: average the square of the conditional probability over draws of $F$.
+
+\begin{keyresult}[Key result 3: variance of the default share]
+\begin{equation*}
+  \Var(S_N)=\underbrace{\frac{PD(1-PD)}{N}}_{\text{specific to each bank}}+\underbrace{\frac{N-1}{N}\left(PD_2-PD^2\right)}_{\text{common factor}}\ \xrightarrow[N\to\infty]{}\ PD_2-PD^2=\Var\!\left(PD(F)\right).
+\end{equation*}
+\end{keyresult}
+
+\paragraph{Reading the formula.}
+The first term is the variance under independence. It falls at the rate $1/N$: with many banks, specific events average out. The second term is the covariance between two defaults. It is zero for $\rho=0$, since $PD_2=PD^2$ in that case, and it increases with $\rho$. It does not fall when banks are added. A larger number of banks thus removes specific risk from the system and leaves common risk unchanged. As $\rho$ tends to one, $PD_2$ tends to $PD$, the covariance tends to $PD(1-PD)$, and the variance becomes that of a single bank whatever the value of $N$. This limit is the system with identical portfolios of chapter 1.
+
+\begin{illustration}\label{ill:var}
+Let $PD=2\%$ and $\rho=0.3$. The bivariate normal distribution gives $PD_2\approx\ToyPDtwo$, about four times $PD^2=0.0004$. The covariance of two defaults is $PD_2-PD^2\approx\ToyCov$, and their correlation is $\ToyCov/(0.02\times0.98)\approx\ToyDefCorr$, far below the asset correlation of 0.3. The next table reports the standard deviation of $S_N$ in percentage points.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & $N=10$ & $N=1000$ & $N\to\infty$ \\
+\midrule
+$\rho=0$ & \ToySdTenInd & \ToySdThousandInd & 0 \\
+$\rho=0.3$ & \ToySdTen & \ToySdThousand & \ToySdLimit \\
+\bottomrule
+\end{tabular}
+\end{center}
+With ten banks, the correlation raises the standard deviation by about a quarter. With a thousand banks, it accounts for almost all of it. The effect on the tail is visible even in the small system: with $N=10$, the probability of three or more defaults is \ToyThreeInd\% for $\rho=0$ and \ToyThreeFac\% for $\rho=0.3$, whereas the probability of at least one default falls from \ToyOneInd\% to \ToyOneFac\%. If the factor takes its 1\% quantile ($F\approx-2.33$), the conditional default probability \eqref{eq:condpd} is \ToyCondBad\%; at $F=0$ it is \ToyCondMid\%.
+\end{illustration}
+
+\begin{checkpoint}
+What does the addition of banks to the system remove, and what does it leave? Why is the default correlation smaller than the asset correlation when $PD$ is small?
+\end{checkpoint}
+
+% =====================================================================
+\section{Capital choice and the systemic externality}\label{sec:ch4}
+Chapter 2 took the capital ratio as given. This chapter derives the ratio that a bank chooses and compares it with the ratio that is best for society. It uses the relation between capital and default probability obtained in \eqref{eq:pdk}.
+
+\subsection{Capital and default probability}
+Write $PD(k)$ for the default probability as a function of the capital ratio, and let $\zeta=(k+\mu)/\sigma$, the number of standard deviations between the mean return and default. By \eqref{eq:pdk}, $PD(k)=\Phi(-\zeta)$. Differentiating with the chain rule, and using $\varphi(-\zeta)=\varphi(\zeta)$ and $\varphi'(\zeta)=-\zeta\varphi(\zeta)$, gives
+\begin{equation}\label{eq:pdprime}
+  PD'(k)=-\frac{\varphi(\zeta)}{\sigma}<0,\qquad PD''(k)=\frac{\zeta\,\varphi(\zeta)}{\sigma^2}>0\ \text{ if }\ \zeta>0 .
+\end{equation}
+More capital lowers the default probability, at a decreasing rate. The condition $\zeta>0$ means that default requires a return below its mean, which is the relevant case. The derivation below needs only these two signs.
+
+\begin{assumption}[Costs]\label{ass:costs}
+All amounts are per unit of assets. Capital costs $c>0$ per unit. A default costs the owners and managers of the bank $H^p>0$ and costs third parties $H^x>0$. Agents are risk neutral, $PD(k)$ satisfies $PD'<0$ and $PD''>0$, and both optimisation problems below have an interior solution.
+\end{assumption}
+
+The unit cost $c$ is the additional cost of equity compared with debt from the point of view of the bank. We take it as given. The private cost $H^p$ includes the loss of future profits.
+
+\begin{definition}[Systemic externality]\label{def:ext}
+The systemic externality is the part $H^x$ of the cost of default that falls on parties outside the bank and that the bank does not pay for.
+\end{definition}
+
+The three sources of joint failure of chapter 1 give content to $H^x$. A default can cause losses at other banks (contagion), lower the prices of assets that others hold (amplification), or occur when other banks are also weak (common exposure), so that no one can take over the function of the failed bank. \citet{acharya2017} build a measure of systemic risk on the same principle: the contribution of a bank matters when the system as a whole is short of capital.
+
+\subsection{The private choice}
+The bank minimises the sum of the cost of capital and its own expected cost of default:
+\begin{equation}\label{eq:private}
+  \min_k\ J^p(k)=c\,k+PD(k)\,H^p .
+\end{equation}
+Setting the derivative equal to zero gives the first-order condition
+\begin{equation}\label{eq:focp}
+  c=-PD'(k^p)\,H^p .
+\end{equation}
+The left-hand side is the marginal cost of capital. The right-hand side is its marginal benefit to the bank: the reduction in default probability times the private cost of default. The second derivative of the objective is $PD''(k)H^p>0$, so the condition identifies a minimum.
+
+\subsection{The social choice}
+A planner who takes all costs into account solves the same problem with the full cost of default:
+\begin{equation}\label{eq:social}
+  \min_k\ J^s(k)=c\,k+PD(k)\,(H^p+H^x),
+\end{equation}
+which gives the first-order condition
+\begin{equation}\label{eq:focs}
+  c=-PD'(k^s)\,(H^p+H^x).
+\end{equation}
+To compare the two solutions, we isolate the derivative of the default probability in \eqref{eq:focp} and \eqref{eq:focs}:
+\begin{equation}\label{eq:compare}
+  -PD'(k^s)=\frac{c}{H^p+H^x}<\frac{c}{H^p}=-PD'(k^p).
+\end{equation}
+The inequality holds because $H^x>0$. Since $PD''>0$, the function $-PD'(k)$ is strictly decreasing. A smaller value of $-PD'$ therefore corresponds to a larger $k$, and we conclude that $k^s>k^p$.
+
+\subsection{The size of the gap and the social loss}
+The sign of $k^s-k^p$ does not depend on the form of $PD(k)$, but its size does. The exponential function $PD(k)=e^{-ak}$ with $a>0$ satisfies $PD'<0$ and $PD''>0$ and leads to a closed form. Its derivative is $PD'(k)=-ae^{-ak}$, so \eqref{eq:focp} becomes $c=ae^{-ak^p}H^p$. Taking logarithms and solving for the capital ratio gives
+\begin{equation}\label{eq:kexp}
+  k^p=\frac1a\ln\frac{aH^p}{c},\qquad k^s=\frac1a\ln\frac{a(H^p+H^x)}{c}.
+\end{equation}
+The second expression follows in the same way from \eqref{eq:focs}. Their difference is
+\begin{equation}\label{eq:gap}
+  k^s-k^p=\frac1a\ln\!\left(1+\frac{H^x}{H^p}\right).
+\end{equation}
+The gap depends on the ratio of external to private costs and not on the cost of capital $c$, which affects both choices equally. The loss to society from the private choice is the difference in the social objective:
+\begin{equation}\label{eq:socialloss}
+  J^s(k^p)-J^s(k^s)=\left[PD(k^p)-PD(k^s)\right](H^p+H^x)-c\,(k^s-k^p).
+\end{equation}
+The first term is the reduction in the expected cost of default that the additional capital would bring. The second is the cost of this capital. The difference is positive, because $k^s$ minimises $J^s$ and $k^p\ne k^s$.
+
+\begin{keyresult}[Key result 4: private and social capital]
+If default imposes a cost $H^x>0$ on third parties, the bank chooses less capital than society prefers:
+\begin{equation*}
+  -PD'(k^p)=\frac{c}{H^p}>\frac{c}{H^p+H^x}=-PD'(k^s)\quad\Longrightarrow\quad k^s>k^p .
+\end{equation*}
+\end{keyresult}
+
+\paragraph{Reading the formula.}
+Each side of the first-order conditions has an economic meaning. The bank adds capital until the last unit brings a private benefit equal to its cost. At that point, the same unit still brings a benefit $-PD'(k^p)H^x$ to others, which the bank ignores. If $H^x=0$, both conditions coincide and there is no reason to regulate capital on this ground. If $H^x$ grows without bound, the social capital ratio also increases, while the private one does not change. A higher $H^p$ reduces the gap in \eqref{eq:gap}, since a bank that bears more of the cost of its own failure behaves more like the planner. \Cref{fig:capital} shows both choices as intersections of a downward-sloping benefit curve with the constant marginal cost.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{figures/theory_capital.pdf}
+\caption{Private and social choice of the capital ratio with $PD(k)=e^{-50k}$, $c=1$, $H^p=0.5$ and $H^x=1$. Each choice is the capital ratio at which the marginal benefit equals the marginal cost.}\label{fig:capital}
+\end{figure}
+
+\begin{illustration}\label{ill:cap}
+Let $a=50$, $c=1$, $H^p=0.5$ and $H^x=1$. By \eqref{eq:kexp}, $k^p=\ln(25)/50\approx6.44\%$ and $k^s=\ln(75)/50\approx8.63\%$. The gap is $\ln(3)/50\approx2.20$ percentage points. The default probabilities are $PD(k^p)=1/25=4\%$ and $PD(k^s)=1/75\approx1.33\%$. By \eqref{eq:socialloss}, the social loss is $(0.0400-0.0133)\times1.5-0.0220\approx0.0180$ per unit of assets. The parameters are chosen for simple arithmetic and are not estimates.
+\end{illustration}
+
+\begin{checkpoint}
+Which quantity must a regulator estimate to set $k^s$, in addition to those that the bank already uses? Would a bank with $k\ge k^s$ still contribute to systemic risk?
+\end{checkpoint}
+
+\begin{summarybox}
+\begin{tabularx}{\linewidth}{@{}Xl@{}}
+Mean of the default share, for any dependence & \eqref{eq:meanshare} \\
+Balance sheet identity, leverage and capital ratio & \eqref{eq:bs} \\
+Leverage as the elasticity of equity & \eqref{eq:lev} \\
+Default condition $s>k_i$ & \eqref{eq:default} \\
+One-factor model and conditional default probability & \eqref{eq:factor}, \eqref{eq:condpd} \\
+Variance of the default share and its limit & \eqref{eq:varshare}, \eqref{eq:limit} \\
+Joint default probability & \eqref{eq:pd2}, \eqref{eq:pd2f} \\
+Private and social first-order conditions & \eqref{eq:focp}, \eqref{eq:focs} \\
+Gap between social and private capital, exponential case & \eqref{eq:gap} \\
+\end{tabularx}
+\end{summarybox}
+
+% =====================================================================
+\section{Study case: joint losses of financial industries}\label{sec:case}
+
+\subsection{The question}
+The financial stability department of a central bank monitors a portfolio of exposures to banks, insurers, real estate firms and trading firms. Its members disagree on whether the four industries diversify one another when losses are large. The question is: did extreme losses of the four industries become more synchronised in 2007 to 2009, 2020 and 2023 than in calm periods? Chapter 3 provides the tools. A day of extreme loss takes the place of default, and the joint probability $PD_2$ measures synchronisation.
+
+\subsection{Data}
+The data are real. Sheet \sheet{Case} of \texttt{week01\_data.xlsx} contains \CaseDays{} daily value-weighted returns from January 2000 to December 2025 for four of the 49 US industry portfolios of \citet{frenchdata}, together with the return on the US market. The industry called Trading contains securities firms, funds and other financial firms. \Cref{tab:summary} describes the series. The notebook \texttt{week01\_case\_study.ipynb} contains all computations.
+
+\begin{table}[H]
+\centering\small
+\caption{Daily returns of four US financial industries and of the market, January 2000 to December 2025, in percent.}\label{tab:summary}
+\input{tables/case_summary.tex}
+\end{table}
+
+\subsection{Method}
+\textbf{Step 1: tail days.} A tail day of industry $i$ is a day on which its return lies at or below its 5\% quantile, estimated on the full sample. The indicator $\delta_i$ of \eqref{eq:share} equals 1 on such a day, with $q=5\%$ in the role of $PD$.
+
+\textbf{Step 2: joint tail ratio.} For a pair of industries, the frequency of days with $\delta_i\delta_j=1$ estimates $PD_2$ in \eqref{eq:covind}. We divide it by $q^2$, its value under independence, and average over the six pairs. A ratio of 1 indicates independence, and the maximum is $1/q=20$ when each industry has exactly 5\% of tail days.
+
+\textbf{Step 3: a second threshold.} A fixed threshold mixes two effects. In a volatile period, every industry crosses it more often, which raises the joint frequency even if dependence is unchanged. The ratio can then exceed 20. We therefore compute the ratio again with quantiles estimated inside each sub-period, so that each industry has about 5\% of tail days in every period. A block bootstrap with blocks of 20 days gives a 95\% interval for this second ratio.
+
+\textbf{Step 4: implied correlation.} We solve \eqref{eq:pd2} for the $\rho$ that reproduces the average joint frequency of each sub-period, and compare it with the average sample correlation of returns.
+
+\subsection{Results}
+\Cref{fig:rolling} shows that common tail days are concentrated in time. All four industries are in their tail on \CaseAllFour{} days. Under independence, equation \eqref{eq:allfail} would predict $q^4$ times the number of days, which is \CaseIndepAll{} days. Of the \CaseAllFour{} days, \CaseAllFourShare\% fall between 2007 and 2009. The 250-day count reaches its maximum of \CaseMaxRolling{} in \CaseMaxRollingDate.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{figures/case_rolling.pdf}
+\caption{Number of days, within the last 250 trading days, on which the returns of banks, insurers, real estate and trading firms were all at or below their full-sample 5\% quantile. United States, 2000 to 2025.}\label{fig:rolling}
+\end{figure}
+
+\Cref{tab:periods,fig:ratios} compare the two thresholds. With the full-sample threshold, the ratio is \CaseCalmFixed{} in 2000 to 2006, \CaseCrisisFixed{} in 2007 to 2009, \CaseCovidFixed{} in 2020 and \CaseRecentFixed{} in 2023. With the within-period threshold, the corresponding values are \CaseCalmWithin, \CaseCrisisWithin, \CaseCovidWithin{} and \CaseRecentWithin.
+
+\begin{table}[H]
+\centering\small
+\caption{Joint tail days by sub-period. Volatility is the annualised standard deviation of the market return in percent. ``One tail'' is the average share of days on which a given industry is below its full-sample 5\% quantile, and ``All four'' is the share of days on which all are, both in percent. ``Fixed'' and ``Within'' are the joint tail ratios with full-sample and within-period thresholds. The interval refers to the within-period ratio (block bootstrap, 1,000 replications).}\label{tab:periods}
+\input{tables/case_periods.tex}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{figures/case_ratios.pdf}
+\caption{Average joint tail ratio of the six pairs of industries by sub-period, with a full-sample and a within-period threshold. Error bars are 95\% block bootstrap intervals. The dashed line is the value under independence.}\label{fig:ratios}
+\end{figure}
+
+\Cref{fig:corr} reports the correlations of step 4. The implied correlation exceeds the sample correlation in every sub-period. For the full sample, the values are \CaseFullImplied{} and \CaseFullSample. A normal model with the sample correlation predicts a ratio of \CaseNormalRatio, whereas the observed ratio is \CaseFullRatio.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{figures/case_correlation.pdf}
+\caption{Average correlation of the six pairs of industries by sub-period: value implied by the joint tail frequency through equation \eqref{eq:pd2}, and sample correlation of daily returns.}\label{fig:corr}
+\end{figure}
+
+\subsection{Interpretation}
+\textbf{Joint losses were more frequent in 2007 to 2009 and in 2020, but dependence explains only part of the increase.} In 2007 to 2009, each industry was in its full-sample tail on \CaseCrisisSingle\% of days instead of 5\%, because market volatility was about \CaseCrisisVol\% per year. Once the threshold adapts to each period, the ratio falls from \CaseCrisisFixed{} to \CaseCrisisWithin.
+
+\textbf{Dependence was higher in 2007 to 2009 than before.} The interval for 2007 to 2009, [\CaseCrisisLow, \CaseCrisisHigh], does not overlap with that of 2000 to 2006, [\CaseCalmLow, \CaseCalmHigh]. However, the ratio stayed at \CaseTenWithin{} in 2010 to 2019, a period with low average volatility. The data are thus more consistent with a lasting change in dependence than with a change limited to crises. For the department, the period from 2000 to 2006 is a poor guide to the diversification available later.
+
+\textbf{The year 2023 does not show higher synchronisation at the industry level.} The ratio is \CaseRecentWithin, and its interval, [\CaseRecentLow, \CaseRecentHigh], is wide because one year contains few tail days (5\% of about 250 days per industry). The failure of several US banks in March 2023 does not contradict this result. Industry portfolios are weighted by market value, and stress that is concentrated in some banks can leave little trace in them.
+
+\textbf{The normal one-factor model understates joint extremes.} An implied correlation above the sample correlation means that large losses coincide more often than a normal model with constant correlation predicts. Changes of volatility within a period can produce this pattern, and so can dependence that is stronger in the tail.
+
+None of these results identifies contagion in the sense of \cref{def:contagion}. The four industries share exposures to interest rates, credit and the business cycle, and co-movement alone cannot separate these common exposures from losses transmitted between firms.
+
+\subsection{Questions for discussion}
+\begin{enumerate}
+  \item The within-period threshold removes differences in volatility between sub-periods, but not changes of volatility inside a sub-period. How could such changes raise the joint tail ratio even if dependence were constant?
+  \item Which additional data would you need to distinguish contagion from common exposure among the four industries?
+  \item A colleague concludes from the results for 2023 that the bank failures of that year had no systemic relevance. Give two reasons why the data do not support this conclusion.
+\end{enumerate}
+
+\bibliography{references}
+\end{document}

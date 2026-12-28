@@ -1,0 +1,477 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{coursestyle}
+\setcourse{}{Systemic Risk}
+\setdocument{Week 7}{Lecture notes}
+\InputIfFileExists{numbers.tex}{}{}
+\InputIfFileExists{theory_numbers.tex}{}{}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\med}{med}
+\DeclareMathOperator*{\argmin}{arg\,min}
+
+\title{\textbf{Week 7: Tail risk and CoVaR}\\[4pt]\large Lecture notes}
+\author{Mathis Mourey\thanks{The Hague University of Applied Sciences (THUAS), The Hague, The Netherlands; Universit\'e Grenoble Alpes, Grenoble, France.}}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{objectives}
+By the end of this week, you will be able to:
+\begin{enumerate}[label={W7.\arabic*},leftmargin=3.8em]
+  \item compute VaR and expected shortfall and backtest VaR (Bloom: Apply; serves CLO4);
+  \item estimate CoVaR by quantile regression, unconditional and conditional on state variables (Bloom: Apply; serves CLO4);
+  \item interpret CoVaR as a measure of association and not of cause (Bloom: Analyse; serves CLO5).
+\end{enumerate}
+\end{objectives}
+
+\paragraph{Prerequisites.}
+Weeks 2 to 6 studied mechanisms of systemic risk with balance sheet data. This week measures systemic risk with market prices, which are public and available every day. The mechanism is then no longer observed. Week 1 introduced the common factor and the correlation of industry returns. Week 6 introduced the standard error of a frequency (week 6, eq.~(4.1)) and the comparison of scenarios with common random numbers.
+
+\paragraph{Notation.}
+\Cref{tab:notation} lists the symbols of the week. Returns are in percent. VaR, ES and CoVaR are positive numbers for losses.
+
+\begin{table}[H]
+\centering\small
+\caption{Notation introduced in week 7.}\label{tab:notation}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Symbol & Meaning & Unit or domain \\
+\midrule
+$r_i,\ r_m$ & Return of institution $i$ and of the system & percent \\
+$q$ & Tail probability & $(0,1)$, usually 5\% \\
+$Q_q(\cdot)$ & $q$-quantile of a random variable & as the variable \\
+$VaR_i^q,\ ES_i^q$ & Value at risk, expected shortfall & percent \\
+$z_q$ & $\Phi^{-1}(1-q)=-\Phi^{-1}(q)$, for example $z_{0.05}=\ToyZ$ & positive number \\
+$\phi,\ \Phi$ & Density and distribution function of the standard normal & \\
+$T,\ X$ & Number of periods, number of exceptions & integer \\
+$\chi_q$ & Check function & \\
+$a_q,\ b_q$ & Constant and slope of a quantile regression & percent; ratio \\
+$\sigma_i,\ \sigma_m,\ \rho_{im}$ & Standard deviations and correlation & percent; $[-1,1]$ \\
+$\bm z_{t-1}$ & State variables, known one period before & \\
+$w_i$ & Weight of institution $i$ in the system & $[0,1]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{Value at risk and expected shortfall}\label{sec:ch1}
+This chapter defines two measures of the loss of a single institution and shows how to test one of them.
+
+\subsection{Definitions}
+\begin{definition}[Value at risk]\label{def:var}
+The value at risk of institution $i$ with tail probability $q$ is minus the $q$-quantile of its return. For a continuous distribution,
+\begin{equation}\label{eq:var}
+  \Pr\left(r_i\le-VaR_i^q\right)=q .
+\end{equation}
+\end{definition}
+
+A one-week VaR of 5\% with $q=5\%$ means that a loss of 5\% or more occurs in one week out of twenty on average. VaR says nothing about the size of the loss in that week.
+
+\begin{definition}[Expected shortfall]\label{def:es}
+The expected shortfall is the average loss in the tail. For a continuous distribution,
+\begin{equation}\label{eq:es}
+  ES_i^q=-\mathbb E\left[r_i\mid r_i\le-VaR_i^q\right].
+\end{equation}
+\end{definition}
+
+Expected shortfall can also be written as an average of VaR. The quantile $Q_s(r_i)$ with $s$ uniform on $(0,1)$ has the same distribution as $r_i$. The tail event corresponds to $s\le q$, so
+\begin{equation}\label{eq:esint}
+  ES_i^q=-\frac1q\int_0^qQ_s(r_i)\,ds=\frac1q\int_0^qVaR_i^s\,ds .
+\end{equation}
+Since $VaR_i^s\ge VaR_i^q$ for $s\le q$, expected shortfall is never below VaR. Equation \eqref{eq:esint} is also the general definition when the distribution has jumps.
+
+\subsection{The normal case}
+Let $r_i=\mu_i+\sigma_i\varepsilon$ with $\varepsilon$ standard normal. The quantile of $r_i$ is $\mu_i+\sigma_i\Phi^{-1}(q)=\mu_i-\sigma_iz_q$, so
+\begin{equation}\label{eq:varnormal}
+  VaR_i^q=\sigma_iz_q-\mu_i .
+\end{equation}
+For expected shortfall, we need the mean of $\varepsilon$ below $-z_q$. Because $\phi'(x)=-x\phi(x)$, the integral $\int_{-\infty}^{-z_q}x\phi(x)\,dx$ equals $-\phi(z_q)$. Dividing by the probability $q$ gives the conditional mean $-\phi(z_q)/q$, and
+\begin{equation}\label{eq:esnormal}
+  ES_i^q=\sigma_i\frac{\phi(z_q)}q-\mu_i .
+\end{equation}
+For $q=5\%$ and $\mu_i=0$, $VaR=\ToyZ\,\sigma_i$ and $ES=\ToyESfactor\,\sigma_i$. The ratio $ES/VaR$ is \ToyESratio{} for every normal distribution with mean zero. A larger ratio in the data indicates a tail that is heavier than normal.
+
+\subsection{Diversification and coherence}
+\citet{artzner1999} list properties that a measure of risk should have. A measure with these properties is called coherent. One of them is subadditivity: the risk of a sum should not exceed the sum of the risks. Expected shortfall in the form \eqref{eq:esint} is coherent. VaR is not, as the following illustration shows.
+
+\begin{illustration}\label{ill:loans}
+Two independent loans of 100 each default with a probability of 4\% and are then lost entirely. For one loan, the probability of a loss is below $q=5\%$, so $VaR=0$. For the portfolio, exactly one default occurs with probability $2\times0.04\times0.96=\ToyLoanOne\%$ and two with probability \ToyLoanTwo\%. A loss of at least 100 has probability $\ToyLoanAny\%>5\%$, so $VaR=100$. VaR reports a higher risk for the diversified portfolio than for the two loans together. Expected shortfall of one loan is $0.04\times100/0.05=\ToyLoanSingle$. For the portfolio, the worst 5\% of outcomes contain two defaults with probability 0.16\% and one default with the remaining 4.84\%. Hence $ES=(0.0016\times200+0.0484\times100)/0.05=\ToyLoanES$, below $80+80=160$.
+\end{illustration}
+
+\subsection{Estimation}
+The historical VaR is minus the $q$-quantile of the observed returns. The historical expected shortfall is minus the average of the returns at or below this quantile. Both use only the $qT$ observations in the tail.
+
+The precision of the historical VaR follows from the standard error of a frequency. The share of observations below a fixed value $v$ has the variance $F(v)[1-F(v)]/T$, where $F$ is the distribution function. Near the quantile, a change in $v$ by one unit changes the share by the density $f(-VaR^q)$. Dividing the standard error of the share by this slope gives
+\begin{equation}\label{eq:sevar}
+  \mathrm{se}\left(\widehat{VaR}{}^q\right)\approx\frac1{f(-VaR^q)}\sqrt{\frac{q(1-q)}T}.
+\end{equation}
+The density is small in the tail, so an extreme quantile is estimated with low precision. For normal returns with $\sigma=2\%$ and $T=250$, the standard error of a VaR of \ToyVaR\% is \ToySeVaR\%.
+
+\subsection{Backtesting}
+\begin{definition}[Exception]\label{def:exception}
+An exception is a period in which the return is below $-VaR^q$, where VaR was forecast before the period.
+\end{definition}
+
+\begin{assumption}[Correct model]\label{ass:backtest}
+Under the null hypothesis, exceptions are independent and each has probability $q$.
+\end{assumption}
+
+The number of exceptions $X$ in $T$ periods then follows a binomial distribution. For an exception probability $\pi$, the likelihood of the observed sequence is
+\begin{equation}\label{eq:lik}
+  \mathcal L(\pi)=(1-\pi)^{T-X}\pi^X .
+\end{equation}
+It is largest at the observed share $\hat q=X/T$. The likelihood ratio test of \citet{kupiec1995} compares the likelihood at $q$ with this maximum:
+\begin{equation}\label{eq:kupiec}
+  LR=-2\ln\frac{(1-q)^{T-X}q^X}{(1-\hat q)^{T-X}\hat q^X}\ \overset{a}{\sim}\ \chi^2_1 .
+\end{equation}
+We reject the model at the 5\% level if $LR>\ToyCrit$. The test rejects for too many and for too few exceptions. It does not examine whether exceptions occur in clusters, which is a separate violation of Assumption~\ref{ass:backtest}. The forecast must be made before the period. If VaR is computed from the same sample, the share of exceptions equals $q$ by construction and the test has no content.
+
+\begin{keyresult}[Key result 1: measures of individual tail risk]
+VaR is minus the $q$-quantile of the return, and expected shortfall is the average of VaR over all tail probabilities up to $q$. For a normal distribution with mean zero,
+\begin{equation*}
+  VaR^q=z_q\,\sigma,\qquad ES^q=\frac{\phi(z_q)}q\,\sigma .
+\end{equation*}
+A VaR model is rejected if the share of exceptions differs too much from $q$ according to \eqref{eq:kupiec}.
+\end{keyresult}
+
+\paragraph{Reading the formula.}
+Both measures are proportional to volatility in the normal case, so they rank institutions in the same order. They can differ if tails have different shapes. In the test, $LR$ is zero if $\hat q=q$ and increases with the distance between the two. For a given distance it increases in proportion to $T$, so a short sample rarely rejects a poor model.
+
+\begin{illustration}\label{ill:lr}
+A bank reports $X=20$ exceptions in $T=250$ days for $q=5\%$. The expected number is 12.5, and $\hat q=8\%$. Equation \eqref{eq:kupiec} gives $LR=\ToyLR$, with a $p$-value of \ToyLRp\%. The model is rejected at the 5\% level. All values of $X$ from \ToyLow{} to \ToyHigh{} are compatible with the model.
+\end{illustration}
+
+\begin{checkpoint}
+Why does VaR ignore the size of extreme losses? A model has 12 exceptions in 250 days, all in the same month. What does the test conclude, and is this conclusion satisfactory?
+\end{checkpoint}
+
+% =====================================================================
+\section{Quantile regression}\label{sec:ch2}
+CoVaR is a conditional quantile. This chapter introduces the regression that estimates conditional quantiles, following \citet{koenker1978}. \citet{koenker2001} give an accessible introduction.
+
+\subsection{The quantile as a minimiser}
+The mean of a sample minimises the sum of squared deviations. The median minimises the sum of absolute deviations. A quantile minimises a sum of absolute deviations with unequal weights.
+
+\begin{definition}[Check function]\label{def:check}
+For $q\in(0,1)$, the check function is
+\begin{equation}\label{eq:check}
+  \chi_q(u)=u\left(q-\mathbf 1\{u<0\}\right)=\begin{cases}q\,u&\text{if }u\ge0,\\(1-q)\,|u|&\text{if }u<0.\end{cases}
+\end{equation}
+\end{definition}
+
+For $q=5\%$, a negative deviation costs 19 times as much as a positive one of the same size (\cref{fig:check}, left panel). The minimiser therefore lies low in the distribution, so that few observations lie below it.
+
+Let $y$ have a continuous distribution function $F$ with density $f$. The expected loss of a constant $c$ is
+\begin{equation*}
+  \mathbb E\left[\chi_q(y-c)\right]=(1-q)\int_{-\infty}^c(c-y)f(y)\,dy+q\int_c^\infty(y-c)f(y)\,dy .
+\end{equation*}
+Both integrands are zero at $y=c$, so the derivative with respect to $c$ contains only the derivatives of the integrands:
+\begin{equation}\label{eq:foc}
+  \frac{d}{dc}\,\mathbb E\left[\chi_q(y-c)\right]=(1-q)F(c)-q\left[1-F(c)\right]=F(c)-q .
+\end{equation}
+It is zero at $F(c)=q$. The second derivative is $f(c)\ge0$, so this is a minimum. The minimiser is the $q$-quantile.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/theory_check.pdf}
+\caption{Left: check function for two values of $q$. Right: sum of check losses for the five observations of Illustration~\ref{ill:five}. All constants in the shaded interval are minimisers.}\label{fig:check}
+\end{figure}
+
+\subsection{The regression}
+\begin{assumption}[Linear conditional quantile]\label{ass:linear}
+The conditional quantile of $r_m$ given $r_i$ is linear:
+\begin{equation}\label{eq:condq}
+  Q_q(r_m\mid r_i)=a_q+b_q\,r_i .
+\end{equation}
+\end{assumption}
+
+The parameters are estimated by replacing the constant with the line and the expectation with the sum over the sample:
+\begin{equation}\label{eq:qr}
+  (\hat a_q,\hat b_q)=\argmin_{a,b}\sum_{t=1}^T\chi_q\left(r_{m,t}-a-b\,r_{i,t}\right).
+\end{equation}
+The objective is convex but has kinks, so there is no formula as for least squares. The problem can be written as a linear programme. We split each residual into its positive part $u_t^+$ and its negative part $u_t^-$:
+\begin{equation}\label{eq:lp}
+  \min_{a,b,\,u^+,\,u^-\ge0}\ \sum_{t=1}^T\left[q\,u_t^++(1-q)\,u_t^-\right]\quad\text{subject to}\quad r_{m,t}=a+b\,r_{i,t}+u_t^+-u_t^- .
+\end{equation}
+Any solver for linear programmes finds the exact solution, and Excel Solver can minimise \eqref{eq:qr} directly for small samples. The fitted line passes through at least two observations if the regression has two parameters. A share of about $q$ of the observations lies below it.
+
+\subsection{Interpretation}
+The slope $b_q$ is the change of the $q$-quantile of $r_m$ when $r_i$ is higher by one percentage point. It can differ from the slope at the mean. Suppose that
+\begin{equation}\label{eq:locscale}
+  r_m=a+b\,r_i+(c_0+c_1r_i)\,\varepsilon,\qquad c_0+c_1r_i>0,
+\end{equation}
+with $\varepsilon$ independent of $r_i$ and with mean zero. The conditional quantile is linear with slope
+\begin{equation*}
+  b_q=b+c_1Q_q(\varepsilon).
+\end{equation*}
+If $c_1=0$, the lines for all $q$ are parallel, and the quantile regression adds no information about the slope. If $c_1<0$, the dispersion of $r_m$ increases when $r_i$ falls. Since $Q_{0.05}(\varepsilon)<0$, the slope in the lower tail is then above $b$. The difference between $b_{0.05}$ and $b_{0.5}$ thus shows whether the association is stronger in the tail.
+
+\subsection{Precision}
+The argument of \eqref{eq:sevar} extends to the slope. If the residual $u=r_m-a_q-b_qr_i$ is independent of $r_i$ and has the density $f_u(0)$ at the fitted quantile, then in large samples
+\begin{equation}\label{eq:seb}
+  \mathrm{se}(\hat b_q)\approx\frac{\sqrt{q(1-q)}}{f_u(0)}\cdot\frac1{\sqrt T\,\sigma_i}.
+\end{equation}
+Financial returns violate the conditions of this formula, because volatile periods follow each other. The study case therefore uses a block bootstrap \citep{kunsch1989}. It draws blocks of consecutive periods with replacement until the sample has its original length, estimates the parameter in each new sample, and reports the quantiles of the estimates. The blocks preserve the dependence between neighbouring periods.
+
+\begin{keyresult}[Key result 2: quantile regression]
+The $q$-quantile minimises the expected check loss. The linear quantile regression
+\begin{equation*}
+  (\hat a_q,\hat b_q)=\argmin_{a,b}\sum_t\chi_q(r_{m,t}-a-b\,r_{i,t})
+\end{equation*}
+estimates the conditional quantile $Q_q(r_m\mid r_i)=a_q+b_qr_i$.
+\end{keyresult}
+
+\paragraph{Reading the formula.}
+The weights $q$ and $1-q$ determine which part of the distribution the line describes. For $q=1/2$, both weights are equal and the line describes the conditional median. The size of a residual enters linearly, not quadratically. Moving an observation that lies above the line further up does not change the estimate. The method is therefore robust to outliers in $r_m$, but not to outliers in $r_i$.
+
+\begin{illustration}\label{ill:five}
+Take the observations $-6,-3,-1,2,5$ and $q=0.2$. At $c=-3$, the deviations are $-3,0,2,5,8$, and the loss is $0.8\times3+0.2\times(0+2+5+8)=\ToyLossC$. At $c=-6$, the loss is $0.2\times(0+3+5+8+11)=\ToyLossA$, and at $c=-1$ it is $0.8\times(5+2)+0.2\times(3+6)=\ToyLossD$. Every value between $-6$ and $-3$ gives \ToyLossB. The minimiser is not unique because $qT=1$ is an integer: exactly one observation lies below any point in the interval (\cref{fig:check}, right panel).
+\end{illustration}
+
+\begin{checkpoint}
+How does $\hat b_{0.05}$ differ in meaning from a least squares slope? What does it mean if the lines for $q=5\%$ and $q=50\%$ are parallel?
+\end{checkpoint}
+
+% =====================================================================
+\section{CoVaR}\label{sec:ch3}
+VaR describes an institution in isolation. CoVaR describes the system when the institution is in a given state.
+
+\subsection{Definitions}
+\begin{definition}[CoVaR]\label{def:covar}
+The CoVaR of the system, conditional on the return $x$ of institution $i$, is minus the conditional $q$-quantile of the system return:
+\begin{equation}\label{eq:covar}
+  \Pr\left(r_m\le-CoVaR^{m\mid r_i=x}\ \middle|\ r_i=x\right)=q .
+\end{equation}
+\end{definition}
+
+\begin{definition}[Change in CoVaR]\label{def:dcovar}
+The change in CoVaR compares the distress of institution $i$ with its median state:
+\begin{equation}\label{eq:dcovar}
+  \Delta CoVaR_i=CoVaR^{m\mid r_i=-VaR_i^q}-CoVaR^{m\mid r_i=\med(r_i)} .
+\end{equation}
+\end{definition}
+
+Both definitions follow \citet{adrian2016}. The median state serves as a benchmark. Without it, a high CoVaR could reflect a volatile system and not a relation with institution $i$.
+
+\subsection{The Gaussian case}
+\begin{assumption}[Joint normality]\label{ass:normal}
+The returns $r_i$ and $r_m$ are jointly normal with means $\mu_i,\mu_m$, standard deviations $\sigma_i,\sigma_m$ and correlation $\rho_{im}$.
+\end{assumption}
+
+Under this assumption, we can write
+\begin{equation}\label{eq:decomp}
+  r_m=\mu_m+\frac{\rho_{im}\sigma_m}{\sigma_i}(r_i-\mu_i)+\sigma_m\sqrt{1-\rho_{im}^2}\;\varepsilon,
+\end{equation}
+where $\varepsilon$ is standard normal and independent of $r_i$. The right-hand side has the correct mean, variance and covariance with $r_i$. Given $r_i=x$, the $q$-quantile of $\varepsilon$ is $-z_q$, and
+\begin{equation}\label{eq:covarx}
+  CoVaR^{m\mid r_i=x}=-\mu_m-\frac{\rho_{im}\sigma_m}{\sigma_i}(x-\mu_i)+z_q\,\sigma_m\sqrt{1-\rho_{im}^2}.
+\end{equation}
+In distress, $x-\mu_i=-z_q\sigma_i$ by \eqref{eq:varnormal}. With $\mu_m=0$,
+\begin{equation}\label{eq:covard}
+  CoVaR^{m\mid r_i=-VaR_i^q}=z_q\,\sigma_m\left(\rho_{im}+\sqrt{1-\rho_{im}^2}\right).
+\end{equation}
+In the median state, $x=\mu_i$ and only the last term of \eqref{eq:covarx} remains. It cancels in the difference:
+\begin{equation}\label{eq:gauss}
+  \Delta CoVaR_i=z_q\,\rho_{im}\,\sigma_m .
+\end{equation}
+
+\subsection{Level and change}
+The level \eqref{eq:covard} and the change \eqref{eq:gauss} respond differently to the correlation. The change increases in proportion to $\rho_{im}$. The derivative of the bracket in \eqref{eq:covard} is $1-\rho_{im}/\sqrt{1-\rho_{im}^2}$, which is positive for $\rho_{im}<1/\sqrt2\approx0.71$ and negative above. Beyond this value, a stronger association \emph{lowers} the CoVaR in distress (\cref{fig:covar}). The reason is that conditioning on an exact value of $r_i$ removes uncertainty. If $\rho_{im}=1$, the system return is known once $r_i$ is known, and CoVaR equals $VaR_m$.
+
+\citet{mainik2014} analyse this property. They show that it disappears if one conditions on the event $r_i\le-VaR_i^q$ instead of $r_i=-VaR_i^q$. The version with equality remains common, because quantile regression estimates it directly. With this version, $\Delta CoVaR$ should be used for comparisons and not the level.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.70\linewidth]{figures/theory_covar.pdf}
+\caption{CoVaR in distress \eqref{eq:covard} and change in CoVaR \eqref{eq:gauss} for normal returns and $q=5\%$, as multiples of $\sigma_m$. The vertical line marks $\rho_{im}=1/\sqrt2$.}\label{fig:covar}
+\end{figure}
+
+\subsection{Estimation by quantile regression}
+Under Assumption~\ref{ass:linear}, $CoVaR^{m\mid r_i=x}=-(a_q+b_qx)$. Inserting the two states in \eqref{eq:dcovar}, the constant cancels:
+\begin{equation}\label{eq:est}
+  \Delta CoVaR_i=\hat b_q\left(\med(r_i)+VaR_i^q\right).
+\end{equation}
+The estimator needs three numbers: the slope of the quantile regression, the VaR and the median of the institution. It requires a linear conditional quantile but not normality. If returns are jointly normal, then $b_q=\rho_{im}\sigma_m/\sigma_i$ and $\med(r_i)+VaR_i^q=z_q\sigma_i$. The product is \eqref{eq:gauss}, so both formulas agree.
+
+\begin{keyresult}[Key result 3: change in CoVaR]
+With a linear conditional quantile, $\Delta CoVaR_i=b_q\left(\med(r_i)+VaR_i^q\right)$. For jointly normal returns,
+\begin{equation*}
+  \Delta CoVaR_i=z_q\,\rho_{im}\,\sigma_m .
+\end{equation*}
+\end{keyresult}
+
+\paragraph{Reading the formula.}
+The first formula multiplies a sensitivity by the size of the distress. An institution can have a high $\Delta CoVaR$ because the system responds strongly to it or because its own distress is severe. In the Gaussian formula, the volatility of the institution cancels. A higher $\sigma_i$ makes distress larger, but it lowers the slope by the same factor. For $\rho_{im}=0$ the change is zero. The ranking of institutions then depends only on their correlation with the system, whereas the ranking by VaR depends only on their volatility. The two rankings can be completely different.
+
+\begin{illustration}\label{ill:covar}
+Let $\rho_{im}=0.6$, $\sigma_m=1.5\%$, $\sigma_i=3\%$, means of zero and $q=5\%$. Then $VaR_m=\ToyVaRm\%$ and $VaR_i=\ToyVaRi\%$. CoVaR is \ToyMed\% in the median state and \ToyCoVaR\% in distress, so $\Delta CoVaR_i=\ToyDelta\%$. The slope is $0.6\times1.5/3=\ToyB$, and $\ToyB\times\ToyVaRi\%=\ToyDelta\%$. For $\rho_{im}=0.95$, the CoVaR in distress falls to \ToyCoVaRnine\%, although the association is stronger.
+\end{illustration}
+
+\begin{checkpoint}
+Why does the volatility of institution $i$ not appear in the Gaussian formula? Two institutions have the same CoVaR in distress. Do they have the same $\Delta CoVaR$?
+\end{checkpoint}
+
+% =====================================================================
+\section{Time variation and limits}\label{sec:ch4}
+The estimates of chapter 3 are constant over the sample. This chapter lets them vary over time and then states what they do not show.
+
+\subsection{State variables}
+\begin{definition}[State variables]\label{def:state}
+State variables $\bm z_{t-1}$ are observable quantities, known at the end of period $t-1$, that describe the condition of financial markets.
+\end{definition}
+
+Examples are implied volatility, the slope of the yield curve and the credit spread. The procedure of \citet{adrian2016} has three steps. First, quantile regressions of the institution's return on the state variables give its conditional VaR and median:
+\begin{equation}\label{eq:step1}
+  VaR_{i,t}^q=-\left(\hat\alpha_q+\hat{\bm\gamma}_q'\bm z_{t-1}\right),\qquad \med_t(r_i)=\hat\alpha_{0.5}+\hat{\bm\gamma}_{0.5}'\bm z_{t-1}.
+\end{equation}
+Second, the state variables enter the regression of the system return:
+\begin{equation}\label{eq:step2}
+  r_{m,t}=a_q+b_q\,r_{i,t}+\bm c_q'\bm z_{t-1}+u_t,\qquad Q_q(u_t\mid r_{i,t},\bm z_{t-1})=0 .
+\end{equation}
+Third, both states are inserted. The terms with $\bm z_{t-1}$ cancel in the difference:
+\begin{equation}\label{eq:step3}
+  \Delta CoVaR_{i,t}=\hat b_q\left(\med_t(r_i)+VaR_{i,t}^q\right).
+\end{equation}
+The slope is constant in this specification. All variation of $\Delta CoVaR_{i,t}$ over time therefore comes from the distance between the median and the VaR of the institution. The measure rises in volatile periods because distress is then a larger loss, not because the system has become more sensitive.
+
+The state variables are lagged, so the estimate for period $t$ uses values known before $t$. The coefficients, however, are estimated from the whole sample. The series is a description of the past and not a forecast that was available at the time.
+
+\subsection{Association and cause}
+In equation \eqref{eq:covar}, conditioning selects the periods in which institution $i$ has a low return. It does not state why the return was low. A common factor is sufficient for a positive value. Let
+\begin{equation*}
+  r_i=\beta_iF+\eta_i,\qquad r_m=\beta_mF+\eta_m,
+\end{equation*}
+with $F$, $\eta_i$ and $\eta_m$ independent and normal. The institution has no effect on the system, but $\Cov(r_i,r_m)=\beta_i\beta_m\Var(F)>0$ for positive betas, so $\rho_{im}>0$ and $\Delta CoVaR_i>0$ by \eqref{eq:gauss}. A measure based only on the joint distribution of $r_i$ and $r_m$ cannot distinguish this case from one in which losses spread from $i$ to the system.
+
+The direction of conditioning also matters. Exchanging the two returns in \eqref{eq:gauss} gives
+\begin{equation}\label{eq:reverse}
+  \Delta CoVaR^{\,i\mid m}=z_q\,\rho_{im}\,\sigma_i .
+\end{equation}
+The ratio of the two values is $\sigma_i/\sigma_m$. The value conditional on the institution is smaller whenever the institution is more volatile than the system. This ratio reflects volatilities and gives no information about the direction of an effect.
+
+\subsection{The mechanical link}
+If institution $i$ belongs to the system, part of the association is an identity. Let $r_m=w_ir_i+(1-w_i)r_R$, where $r_R$ is the return of the rest of the system with standard deviation $\sigma_R$. Since $\rho_{im}\sigma_m=\Cov(r_i,r_m)/\sigma_i$ and $\Cov(r_i,r_m)=w_i\sigma_i^2+(1-w_i)\rho_{iR}\sigma_i\sigma_R$, equation \eqref{eq:gauss} becomes
+\begin{equation}\label{eq:mech}
+  \Delta CoVaR_i=z_q\left[w_i\sigma_i+(1-w_i)\rho_{iR}\,\sigma_R\right].
+\end{equation}
+The first term is positive even if the institution is independent of all others. It increases with its size and volatility. The second term is the association with the rest of the system. A comparison of large and small institutions should separate the two terms, for example by excluding institution $i$ from the system return.
+
+\subsection{Precision in the tail}
+Only few observations inform an estimate in the tail. For normal residuals with standard deviation $\sigma_u$, the density at the $q$-quantile is $\phi(z_q)/\sigma_u$. The standard error of the least squares slope is $\sigma_u/(\sqrt T\sigma_i)$. Dividing \eqref{eq:seb} by it gives
+\begin{equation}\label{eq:rel}
+  \frac{\mathrm{se}(\hat b_q)}{\mathrm{se}(\hat b_{OLS})}=\frac{\sqrt{q(1-q)}}{\phi(z_q)} .
+\end{equation}
+The ratio is \ToyRelHalf{} at the median, \ToyRelFive{} at $q=5\%$ and \ToyRelOne{} at $q=1\%$. An estimate at $q=1\%$ has the precision of least squares only with $\ToyRelOne^2\approx\ToyRelOneSq$ times as many observations. Differences between models add to this sampling error. \citet{danielsson2016} find that common risk models disagree most during crises, when their results are needed. A ranking of institutions without confidence intervals is therefore incomplete.
+
+\begin{keyresult}[Key result 4: what $\Delta CoVaR$ does not show]
+$\Delta CoVaR$ is a function of the joint distribution of two returns. It is positive if the institution affects the system, if a common factor affects both, or if the institution is part of the system. In the last case,
+\begin{equation*}
+  \Delta CoVaR_i=z_q\left[w_i\sigma_i+(1-w_i)\rho_{iR}\,\sigma_R\right]
+\end{equation*}
+for normal returns.
+\end{keyresult}
+
+\paragraph{Reading the formula.}
+With $w_i=0$, only the association with the rest of the system remains. With $w_i=1$, the institution is the system and $\Delta CoVaR_i=z_q\sigma_i=VaR_i$. Between these cases, the formula mixes size and association. Neither term identifies a cause: $\rho_{iR}$ can come from contagion, as in weeks 4 to 6, or from a common exposure, as in week 1. The distinction matters for policy. A capital requirement for one institution reduces contagion from it but leaves a common exposure of the others unchanged.
+
+\begin{illustration}\label{ill:mech}
+Let $w_i=10\%$, $\sigma_i=4\%$, $\sigma_R=2.5\%$ and $q=5\%$. If the institution is independent of the rest, $\Delta CoVaR_i=\ToyZ\times0.1\times4\%=\ToyMechZero\%$. If $\rho_{iR}=0.5$, the value is \ToyMechHalf\%, of which \ToyMechShare\% is due to the mechanical link.
+\end{illustration}
+
+\begin{checkpoint}
+Can an institution that causes no losses have a high $\Delta CoVaR$? In equation \eqref{eq:step3}, which quantity changes from week to week?
+\end{checkpoint}
+
+\begin{summarybox}
+\begin{tabularx}{\linewidth}{@{}Xl@{}}
+Value at risk and expected shortfall & \eqref{eq:var}, \eqref{eq:es} \\
+Normal case & \eqref{eq:varnormal}, \eqref{eq:esnormal} \\
+Standard error of a historical VaR and coverage test & \eqref{eq:sevar}, \eqref{eq:kupiec} \\
+Check function and quantile regression & \eqref{eq:check}, \eqref{eq:qr}, \eqref{eq:lp} \\
+CoVaR and its change & \eqref{eq:covar}, \eqref{eq:dcovar} \\
+$\Delta CoVaR$ in the Gaussian case and by quantile regression & \eqref{eq:gauss}, \eqref{eq:est} \\
+$\Delta CoVaR$ with state variables & \eqref{eq:step1} to \eqref{eq:step3} \\
+Reversed conditioning and mechanical link & \eqref{eq:reverse}, \eqref{eq:mech} \\
+Relative precision of a quantile regression & \eqref{eq:rel} \\
+\end{tabularx}
+\end{summarybox}
+
+% =====================================================================
+\section{Study case: which financial industry matters most for the market tail?}\label{sec:case}
+
+\subsection{The question}
+A securities regulator considers whether insurers and trading firms deserve the same attention as banks. It asks: which of the four US financial industries has the largest association with the lower tail of the market, and is the ranking stable over time?
+
+\subsection{Data}
+All data are real. Sheet \sheet{Case} of \texttt{week07\_data.xlsx} contains \CaseWeeks{} weekly returns from January 2000 to December 2025. They are compounded from the daily industry and market returns of \citet{frenchdata} that week 1 used. The industries are banking, insurance, real estate and trading. The last one contains securities firms, funds and other financial firms. Three state variables come from \citet{fred}: the volatility index VIX, the difference between the ten-year and the three-month Treasury yield, and the difference between the Baa corporate yield and the ten-year Treasury yield. Each is the last value of the previous week. One week with a single trading day, in September 2001, is excluded.
+
+\subsection{Method}
+\textbf{Step 1: individual risk.} We compute historical VaR and ES at $q=5\%$. For the test \eqref{eq:kupiec}, VaR is forecast every week from the previous 260 weeks, which leaves \CaseTest{} forecasts.
+
+\textbf{Step 2: quantile regressions.} We estimate \eqref{eq:qr} for the market return at $q=5\%$ and at the median.
+
+\textbf{Step 3: change in CoVaR.} We compute \eqref{eq:est} for the whole sample and for two sub-periods of equal length, and compare it with the Gaussian value \eqref{eq:gauss}. Intervals come from 1,000 bootstrap samples with blocks of 13 weeks. All industries use the same blocks, so their differences are estimated from pairs.
+
+\textbf{Step 4: state variables.} We estimate \eqref{eq:step1} to \eqref{eq:step3}.
+
+\subsection{Results}
+\Cref{tab:var} shows the individual measures. Trading, real estate and banking have a VaR between \CaseBanksVaR\% and \CaseFinVaR\% per week, and insurance has the lowest value. The ratio of ES to VaR lies between \CaseFinRatio{} and \CaseRlEstRatio, above the normal value of \ToyESratio. The test expects \CaseExpected{} exceptions. It rejects the historical forecast for banking and real estate and does not reject it for insurance and trading.
+
+\begin{table}[H]
+\centering\small
+\caption{VaR and ES in percent per week ($q=5\%$, whole sample), and coverage test of rolling VaR forecasts (\CaseTest{} weeks).}\label{tab:var}
+\input{tables/case_var.tex}
+\end{table}
+
+\Cref{fig:regression} shows the regression lines for two industries, and \cref{tab:covar} reports the estimates. For trading, $\Delta CoVaR$ is \CaseFinD\%: the 5\% quantile of the market return is lower by this amount when the industry is in distress than when it is in its median state. The values of the other industries lie between \CaseRlEstD\% and \CaseBanksD\%. The Gaussian values are higher in the whole sample. The main reason is that the standard deviation of heavy-tailed returns, multiplied by \ToyZ, exceeds the distance between their median and their 5\% quantile.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\linewidth]{figures/case_regression.pdf}
+\caption{Weekly returns of two industries and of the market, with quantile regression lines at the median and at 5\%. The dotted line marks the return at $-VaR$ of the industry.}\label{fig:regression}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Slopes of the quantile regressions (whole sample) and $\Delta CoVaR$ in percent per week, with 95\% block bootstrap intervals in brackets.}\label{tab:covar}
+\input{tables/case_covar.tex}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.84\linewidth]{figures/case_intervals.pdf}
+\caption{$\Delta CoVaR$ of the four industries for three samples, with 95\% block bootstrap intervals.}\label{fig:intervals}
+\end{figure}
+
+\Cref{fig:intervals} compares the samples. The intervals of the industries overlap in every sample. The estimate for real estate in 2000 to 2012 is especially imprecise.
+
+\Cref{fig:path} shows the conditional estimates. Both series reach their maximum in the last week of October 2008, at \CaseBanksMax\% for banking and \CaseFinMax\% for trading. Trading has the highest value of the four industries in \CaseFinLeader\% of the weeks. Banking ranks first in \CaseBankWeeks{} weeks, in which the VIX was \CaseVixBanks{} on average, against \CaseVixOther{} in all other weeks.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.90\linewidth]{figures/case_path.pdf}
+\caption{Conditional $\Delta CoVaR$ of banking and trading, estimated with state variables from the whole sample.}\label{fig:path}
+\end{figure}
+
+\subsection{Interpretation}
+\textbf{Trading has the highest estimate, but the ranking below it is not established.} Trading ranks first in \CaseFinFirst\% of the bootstrap samples. The interval for its difference to insurance, from \CaseGapFinInsurLow{} to \CaseGapFinInsurHigh{} percentage points, excludes zero. The intervals for the differences to banking ($\CaseGapFinBanksLow$ to \CaseGapFinBanksHigh) and to real estate ($\CaseGapFinRlEstLow$ to \CaseGapFinRlEstHigh) include zero. The data do not support an order among the other three industries. The regulator should not treat small differences between point estimates as a ranking.
+
+\textbf{VaR and $\Delta CoVaR$ answer different questions.} Real estate and trading have almost the same VaR, \CaseRlEstVaR\% and \CaseFinVaR\%, but trading has a higher $\Delta CoVaR$. Insurance has the lowest VaR by a wide margin, but its $\Delta CoVaR$ is close to that of banking and real estate. As in \eqref{eq:gauss}, the volatility of an industry explains little of its association with the market tail.
+
+\textbf{The order of banking changes over time.} Banking has the lowest estimate in 2000 to 2012 and the second highest, close to trading, in 2013 to 2025. The intervals of the two periods overlap, and each period contains only about \CaseTailHalf{} observations in the tail. The change is therefore a hypothesis and not a finding. The conditional estimates add one element: banking leads when market volatility is extreme.
+
+\textbf{The association is not specific to the tail.} The slopes at 5\% and at the median are similar. The market falls with each industry in bad weeks about as strongly as it moves with it in normal weeks. In this sample, $\Delta CoVaR$ is close to a rescaled correlation, and the Gaussian formula gives a similar order.
+
+Three limits apply. The industries are part of the market, so \eqref{eq:mech} implies a mechanical contribution, which is larger for industries with a large market value. The trading industry includes funds and holding companies with diversified assets, whose returns resemble the market for this reason. Finally, the estimates describe association. They do not show that distress in one industry caused market losses, and the conditional series uses coefficients from the whole sample. A decision about supervision needs evidence on the channels of weeks 4 to 6 in addition.
+
+\subsection{Questions for discussion}
+\begin{enumerate}
+  \item How could the mechanical link between industry and market be removed? Which data would you need?
+  \item Would daily data change the answer? Consider the number of tail observations and the horizon that matters to a regulator.
+  \item The regulator plans to publish a yearly ranking of the four industries by $\Delta CoVaR$. Which information should accompany it?
+\end{enumerate}
+
+\bibliography{references}
+\end{document}

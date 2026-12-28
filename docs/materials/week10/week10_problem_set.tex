@@ -1,0 +1,77 @@
+% Problem set / solution set wrapper (course-builder skill).
+% Filled by scripts/build_problem_set.py; do not edit the %%MARKERS%%.
+\documentclass[11pt,a4paper]{article}
+\usepackage[]{coursestyle}
+
+\setcourse{}{Systemic Risk}
+\setdocument{Week 10}{Problem set}
+\InputIfFileExists{solution_numbers.tex}{}{}
+
+\title{\textbf{Week 10: Stress testing and synthesis}\\[4pt]\large Problem set}
+\author{Mathis Mourey\thanks{The Hague University of Applied Sciences (THUAS), The Hague, The Netherlands; Universit\'e Grenoble Alpes, Grenoble, France.}}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\noindent This problem set practises the lecture notes of week 10. Show every step of your work. Data problems use the workbook \texttt{week10\_data.xlsx}; each problem names the sheet it uses.
+
+\problem{Reverse stress test}{Chapter 3}{W10.2}{40 min}
+The loss of a bank is $\bm w'\bm s$ for two risk factors with mean zero, standard deviations of 5\% and 3\% and a correlation of 0.6. The equity of the bank is $E=6$.
+\begin{parts}
+  \item Solve $\min_{\bm s}\bm s'\bm\Sigma^{-1}\bm s$ subject to $\bm w'\bm s=E$ with a Lagrangian. Derive $\bm s^*$ and the distance $\delta^*$.
+  \item Show that $\bm s^*$ is the conditional expectation of $\bm s$ given a loss of $E$, if the factors are jointly normal.
+  \item Compute $\bm s^*$, $\delta^*$ and the probability of a loss of at least $E$ for $\bm w=(50,0)$. Why does the second factor move?
+  \item Repeat (c) for $\bm w=(50,30)$. How much equity would the bank need for the distance found in (c)?
+\end{parts}
+
+\problem{Capital projection}{Chapter 1}{W10.1}{30 min}
+A bank has a loan portfolio of 200 with $LGD=40\%$, CET1 capital of 14 and risk-weighted assets of 110. In the adverse scenario, the default probabilities of the three years are 1.5\%, 4\% and 3\%. Income before credit losses is 2.5 per year, and risk-weighted assets rise to 118 at the end of the horizon. The balance sheet is static.
+\begin{parts}
+  \item Compute the credit losses of each year.
+  \item Compute the CET1 ratio at the end of the horizon, and decompose its change into the two sources of the notes.
+  \item The requirement is 10\%. What is the minimum income per year? By how much could the projected income fall?
+  \item The bank argues that it passes the test because its capital increases. Comment.
+\end{parts}
+
+\problem{A system-wide stress test}{Chapter 2}{W10.1}{70 min}
+Sheet \sheet{P3\_system} contains eight simulated banks: CET1 capital, risk-weighted assets, marketable assets \texttt{A}, portfolio weights \texttt{w\_1} to \texttt{w\_4} and interbank liabilities \texttt{L\_1} to \texttt{L\_8} (debtor in the row, creditor in the column), in EUR billion. The last two rows contain price impacts and the shock. Total assets are the marketable assets plus interbank claims, and all liabilities have the same seniority.
+\begin{parts}
+  \item Compute the first-round losses, and the sales, price falls and losses of the second round. Banks restore the leverage $A/CET1$ with proportional sales.
+  \item Which bank fails after two rounds? Would it have failed because of the scenario alone? Compute the critical multiple of the price impact.
+  \item Compute the third round by clearing, first without default costs and then with a loss of 30\% of the assets of a defaulting bank. Why does no second bank fail?
+  \item Report the amplification factor after each round. Which assumption would you vary first?
+\end{parts}
+
+\problem{Severity and plausibility of scenarios}{Chapter 3}{W10.2}{40 min}
+Sheet \sheet{P4\_factors} contains quarterly data for France since 2006: GDP growth over four quarters, the change of the unemployment rate over four quarters, house price growth over four quarters and the yield spread to Germany. A bank loses 1.5 for each percentage point of lower GDP growth, 2.0 per point of higher unemployment, 0.5 per point of lower house price growth and 4.0 per point of a higher spread, relative to the means of the sample. Three scenarios are considered. A contains the values of the adverse scenario of the 2025 EU-wide stress test for France in 2026.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Scenario & GDP growth & Unemployment (change) & House prices & Spread \\
+\midrule
+A & $-3.94$ & 2.51 & $-6.42$ & 1.35 \\
+B & 2.00 & 1.80 & 6.00 & 1.20 \\
+C & $-1.50$ & 0.80 & $-4.00$ & 0.90 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{parts}
+  \item Compute the means and the covariance matrix of the four factors.
+  \item Compute the severity and the Mahalanobis distance of the three scenarios. Which scenario can be discarded, and why?
+  \item Repeat the calculation without the years 2020 and 2021. Explain the changes.
+  \item The bank has an equity of 12. Compute the most plausible scenario that exhausts it, for both samples, and compare the two results.
+\end{parts}
+
+\problem{Design brief}{Chapter 4}{W10.3}{35 min}
+You advise the central bank of a small country. The banking sector has five large banks with similar mortgage portfolios, funded to one third by short-term wholesale debt. Interbank claims inside the country are small. Write a brief of one page for a stress test of the sector.
+\begin{parts}
+  \item State the decision that the result will support, and name the two mechanisms of the course that the test must contain. Which mechanism can be left out?
+  \item Describe the scenario and how you would justify its severity and its plausibility.
+  \item Describe the rounds, the reactions of banks and the data that you need.
+  \item Name the two assumptions that are most open to criticism, the range over which you would vary them, and the form in which you would publish the result.
+\end{parts}
+
+
+\end{document}

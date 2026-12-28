@@ -1,0 +1,145 @@
+% Problem set / solution set wrapper (course-builder skill).
+% Filled by scripts/build_problem_set.py; do not edit the %%MARKERS%%.
+\documentclass[11pt,a4paper]{article}
+\usepackage[solutions]{coursestyle}
+
+\setcourse{}{Systemic Risk}
+\setdocument{Week 9}{Solution set}
+\InputIfFileExists{solution_numbers.tex}{}{}
+
+\title{\textbf{Week 9: Macroprudential regulation}\\[4pt]\large Solution set}
+\author{Mathis Mourey\thanks{The Hague University of Applied Sciences (THUAS), The Hague, The Netherlands; Universit\'e Grenoble Alpes, Grenoble, France.}}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\noindent Worked solutions to the problem set of week 9. Equation numbers refer to the lecture notes. Numerical answers are computed from \texttt{week09\_data.xlsx}; final answers are highlighted.
+
+\problem{Surcharge from equal expected impact}{Chapter 3}{W9.2}{35 min}
+The return on risk-weighted assets is normal with mean $\mu$ and standard deviation $\sigma$. The reference bank holds $k_R$.
+\begin{parts}
+  \item Derive $k_S$ from the principle of equal expected impact, and show that it increases with $H_S/H_R$.
+  \item Compute the default probabilities of both banks and the surcharge for $k_R=8\%$, $\mu=1.5\%$, $\sigma=3.5\%$ and $H_S=5H_R$.
+  \item Show that the surcharge increases with $\sigma$ if $k_R+\mu>0$. You may use that the ratio $\phi(z)/\Phi(-z)$ increases with $z$. Compute the surcharge for $\sigma=4.5\%$.
+  \item A colleague uses $PD(k)=e^{-60k}$ instead. Compute the surcharge for $H_S=5H_R$. What do you conclude about the role of the assumption?
+\end{parts}
+\begin{solution}
+\begin{parts}
+  \item The principle (\EqEqual) requires $\Phi(-(k_S+\mu)/\sigma)=(H_R/H_S)\,\Phi(-(k_R+\mu)/\sigma)$. Applying $\Phi^{-1}$ to both sides and solving for $k_S$ gives
+  \[
+    \boxed{k_S=-\mu-\sigma\,\Phi^{-1}\!\left(\tfrac{H_R}{H_S}\,\Phi\!\left(-\tfrac{k_R+\mu}\sigma\right)\right)} .
+  \]
+  If $H_S/H_R$ rises, the argument of $\Phi^{-1}$ falls. Since $\Phi^{-1}$ is increasing, $\Phi^{-1}(\cdot)$ falls and $k_S$ rises.
+  \item The reference bank has $(k_R+\mu)/\sigma=\SolOneZ$ and a default probability of \textbf{\SolOnePd\%}. The systemic bank may have \textbf{\SolOnePdS\%}, which corresponds to $z_S=\SolOneZs$. Hence $k_S=-1.5\%+3.5\%\times\SolOneZs=\SolOneK\%$, and the surcharge is \textbf{\SolOneS{} percentage points}.
+  \item Let $a=(k_R+\mu)/\sigma$, $n=H_S/H_R>1$, and define $z_S$ by $\Phi(-z_S)=\Phi(-a)/n$. The surcharge is $s=\sigma(z_S-a)$ with $z_S>a$. Differentiating the definition of $z_S$ gives
+  \[
+    \frac{dz_S}{da}=\frac{\phi(a)}{n\,\phi(z_S)}=\frac{\phi(a)/\Phi(-a)}{\phi(z_S)/\Phi(-z_S)}<1,
+  \]
+  because the ratio $\phi(z)/\Phi(-z)$ increases with $z$. With $da/d\sigma=-a/\sigma$,
+  \[
+    \frac{ds}{d\sigma}=(z_S-a)+\sigma\left(\frac{dz_S}{da}-1\right)\left(-\frac a\sigma\right)=(z_S-a)+a\left(1-\frac{dz_S}{da}\right)>0
+  \]
+  for $a>0$. For $\sigma=4.5\%$, the surcharge is \textbf{\SolOneSv{} points}.
+  \item By \EqExpsur, $k_S-k_R=\ln5/60=\bm{\SolOneExp}$ percentage points. The result depends strongly on the form of $PD(k)$ in the tail, which is difficult to estimate. The surcharge should be reported with the assumptions behind it.
+\end{parts}
+\end{solution}
+
+\problem{Total capital requirement}{Chapters 2 and 3}{W9.1}{30 min}
+A bank has risk-weighted assets of EUR 450 billion, a total exposure of EUR 1,500 billion and Tier 1 capital of EUR 55 billion. Its indicator shares in the five categories of systemic importance are 420, 310, 380, 720 and 290 basis points, where the fourth category is substitutability. The countercyclical buffer is 1\%.
+\begin{parts}
+  \item Compute the score and the surcharge.
+  \item Compute the required CET1 ratio and the required Tier 1 capital according to risk weights and according to the leverage ratio.
+  \item Which requirement binds? Verify your answer with the density.
+  \item Compute the shortage of Tier 1 capital. How much exposure would the bank have to reduce if it does not raise capital? Which of the two options is preferable from a macroprudential point of view?
+\end{parts}
+\begin{solution}
+\begin{parts}
+  \item The fourth category is limited to 500 points. The score is $(420+310+380+500+290)/5=\bm{\SolTwoScore}$. This is in the bucket from 330 to 429, so $\bm{s_G=2\%}$.
+  \item By \EqCetOne, the CET1 ratio is $4.5\%+2.5\%+2\%+1\%=\bm{\SolTwoCet\%}$. The Tier 1 ratio is $6\%+2.5\%+2\%+1\%=\SolTwoKr\%$, or EUR \textbf{\SolTwoTr{} billion}. The leverage requirement is $3\%+1\%=\SolTwoKl\%$ (\EqLev), or $0.04\times1500=\bm{\SolTwoTl}$ billion.
+  \item \textbf{The leverage ratio binds.} The density is $450/1500=\SolTwoDens\%$, below the critical value $4\%/11.5\%=\SolTwoCrit\%$ (\EqBinding).
+  \item The shortage is $60-55=\bm{\SolTwoNeed}$ billion. By \EqRestore, a reduction of exposure of $5/0.04=\bm{\SolTwoSell}$ billion would be necessary. New equity is preferable from a macroprudential point of view, because a sale of assets or a reduction of loans of this size affects prices and borrowers, especially if other banks do the same.
+\end{parts}
+\end{solution}
+
+\problem{The capital formula applied to a portfolio}{Chapter 2}{W9.1}{45 min}
+Sheet \sheet{P3\_loans} contains 200 simulated corporate loans with exposure at default (EUR million), default probability, loss given default and asset correlation.
+\begin{parts}
+  \item Compute $K$ for the first loan by hand from its values in the sheet, and check it with Excel.
+  \item Compute the capital requirement of the portfolio, the expected loss, the risk-weighted assets and the density.
+  \item Compare the requirement with a flat rule of 8\% of exposure. Which loans become more expensive under risk weights?
+  \item In a recession, all default probabilities rise by a factor of 1.5. How does the requirement change? What does this imply for the credit cycle?
+\end{parts}
+\begin{solution}
+\begin{parts}
+  \item The first loan has $PD=\SolThreePone\%$, $LGD=\SolThreeLone\%$ and $\rho=\SolThreeRone$. By \EqIrb, $K=\bm{\SolThreeFirst\%}$. With \texttt{PD} in column C, \texttt{LGD} in D and \texttt{rho} in E, enter in F2:
+  \begin{center}\footnotesize\texttt{=D2*(NORM.S.DIST((NORM.S.INV(C2)+SQRT(E2)*NORM.S.INV(0.999))/SQRT(1-E2),TRUE)-C2)}\end{center}
+  \item The sum of $EAD_jK_j$ (\EqAdd) is \texttt{=SUMPRODUCT(B2:B201,F2:F201)}, EUR \textbf{\SolThreeCap{} million}, or \SolThreeRel\% of the total exposure of \SolThreeEad{} million. The expected loss is \textbf{\SolThreeEl{} million}. Risk-weighted assets are $12.5\times\SolThreeCap=\bm{\SolThreeRwa}$ \textbf{million}, and the density is \SolThreeDens\%.
+  \item The flat rule requires \textbf{\SolThreeFlat{} million}, more than the formula. $K$ varies from \SolThreeMin\% to \SolThreeMax\%. Under risk weights, \textbf{\SolThreeAbove{} loans} with \SolThreeAboveEad\% of the exposure need more than 8\%. These are loans with a high $PD$, a high $LGD$ or both. The flat rule gives an incentive to replace safe loans by risky ones. The formula removes this incentive if its inputs are correct.
+  \begin{center}\includegraphics[width=0.68\linewidth]{figures/sol_p3.pdf}\end{center}
+  \item The requirement rises to \SolThreeCapTwo{} million, by \textbf{\SolThreeRise\%}. Banks need more capital when losses reduce it, so they reduce lending. The requirement is \textbf{procyclical}. Default probabilities estimated as averages over a cycle or a buffer that is released in a recession weaken this effect.
+\end{parts}
+\end{solution}
+
+\problem{Two rules for the countercyclical buffer}{Chapter 4}{W9.3}{50 min}
+Sheet \sheet{P4\_credit} contains the credit-to-GDP ratio of the United States, its one-sided trend and the gap since 1980, as published by the Bank for International Settlements. The \emph{gap rule} is the guide of the notes. The \emph{growth rule} uses the change $\Delta_{12}x_t=x_t-x_{t-12}$ of the ratio over three years: the buffer is $0.25\,(\Delta_{12}x_t-5)$ percent, limited to the range from 0 to 2.5\%.
+\begin{parts}
+  \item Compute both buffers for all quarters. At which values of $\Delta_{12}x_t$ does the growth rule start and reach its maximum?
+  \item The financial crisis started in the United States in the summer of 2007. Report both buffers in 2007 Q2. For the spell of positive values that contains this quarter, report the first and the last quarter.
+  \item When would each rule have released the buffer? Is this early enough?
+  \item What do the rules recommend in the last quarter? Compare their information requirements, and state which rule you would present to a policy committee.
+\end{parts}
+\begin{solution}
+\begin{parts}
+  \item With \texttt{credit\_gdp} in column C and \texttt{gap} in E, enter the two formulas in F2 and, for the growth rule, in G14:
+  \begin{center}\small\texttt{=MIN(2.5,MAX(0,2.5/8*(E2-2)))}\qquad\texttt{=MIN(2.5,MAX(0,0.25*(C14-C2-5)))}\end{center}
+  The growth rule starts at a change of \textbf{5 points} and reaches 2.5\% at \textbf{15 points}.
+  \item In 2007 Q2, the gap is \SolFourGap{} points and the change over three years \SolFourChange{} points. Both buffers are at the maximum of \textbf{2.5\%}.
+  \begin{center}\small
+  \begin{tabular}{@{}lrrr@{}}
+  \toprule
+  Rule & First quarter & Maximum reached (after 2000) & Last quarter \\
+  \midrule
+  Gap rule & \textbf{\SolFourGStart} & \SolFourGTop & \textbf{\SolFourGEnd} \\
+  Growth rule & \textbf{\SolFourRStart} & \SolFourRTop & \textbf{\SolFourREnd} \\
+  \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{center}\includegraphics[width=0.74\linewidth]{figures/sol_p4.pdf}\end{center}
+  Both rules would have required a buffer for more than eight years before the crisis. Their correlation over the whole sample is \SolFourCorr.
+  \item The rules become zero after \SolFourGEnd{} and \SolFourREnd. This is \textbf{more than two years after the start of the crisis} and too late. Losses occurred in 2007 and 2008, when both rules still required a high buffer. The release needs other indicators than credit.
+  \item In \SolFourLast, the gap is $\SolFourLastGap$ points and the change $\SolFourLastChange$ points, so both buffers are \textbf{zero}. The growth rule needs only two observations of the ratio, is easy to explain and has no trend that remains high after a boom. Its thresholds were chosen for this exercise and have no empirical basis. The gap rule is an international standard and permits comparison between countries. Since both give similar signals here, the answer depends on whether simplicity or comparability matters more. The choice should be justified and tested with other countries.
+\end{parts}
+\end{solution}
+
+\problem{Matching instruments to failures}{Chapter 1}{W9.1}{30 min}
+Consider four failures: (1) creditors run on solvent banks, (2) banks with common assets sell them at the same time, (3) the default of one bank causes the default of others, and (4) credit grows excessively in a boom.
+\begin{parts}
+  \item For each failure, name the week in which it was analysed, the parameter that measures its severity and one instrument that acts on this parameter.
+  \item For one instrument of your choice, explain how it could worsen another failure.
+  \item A government proposes to replace all instruments by one capital requirement of 20\% of total assets. Give one argument for and two arguments against the proposal.
+\end{parts}
+\begin{solution}
+Answers may differ. The following elements are expected.
+\begin{parts}
+  \item One possible set of answers is:
+  \begin{center}\footnotesize
+  \begin{tabular}{@{}p{0.17\linewidth}p{0.12\linewidth}p{0.29\linewidth}p{0.30\linewidth}@{}}
+  \toprule
+  Failure & Weeks & Severity & Instrument \\
+  \midrule
+  Runs & 2 and 3 & Demandable debt relative to cash, $(1-g)D-C$ & Deposit insurance, liquidity coverage ratio, lender of last resort \\
+  Fire sales & 4 & Leverage, price impact, overlap of portfolios & Leverage ratio, buffers that are released in a crisis \\
+  Network contagion & 5 and 6 & Interbank assets relative to equity & Limits on single exposures, surcharge for systemic banks \\
+  Credit boom & 9 & Credit gap & Countercyclical buffer \\
+  \bottomrule
+  \end{tabular}
+  \end{center}
+  \item Example: a risk-weighted requirement with a fixed level protects a single bank. After a common shock, all banks must restore their ratios at the same time, and those that sell assets create fire sales (\EqRestore). Second example: a liquidity requirement that cannot be used in a stress forces banks to keep their liquid assets and to sell others.
+  \item \emph{For:} high capital lowers the severity of several failures at once. It reduces doubts about solvency and therefore runs, the leverage that drives fire sales, and contagious defaults. \emph{Against:} a requirement without risk weights gives an incentive to hold riskier assets, and a constant requirement does not respond to the credit cycle. It also does not remove pure illiquidity, and activities can move to institutions that are not regulated. A good answer states which of the arguments it considers decisive and why.
+\end{parts}
+\end{solution}
+
+
+\end{document}

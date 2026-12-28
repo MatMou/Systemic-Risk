@@ -1,0 +1,65 @@
+% Problem set / solution set wrapper (course-builder skill).
+% Filled by scripts/build_problem_set.py; do not edit the %%MARKERS%%.
+\documentclass[11pt,a4paper]{article}
+\usepackage[]{coursestyle}
+
+\setcourse{}{Systemic Risk}
+\setdocument{Week 9}{Problem set}
+\InputIfFileExists{solution_numbers.tex}{}{}
+
+\title{\textbf{Week 9: Macroprudential regulation}\\[4pt]\large Problem set}
+\author{Mathis Mourey\thanks{The Hague University of Applied Sciences (THUAS), The Hague, The Netherlands; Universit\'e Grenoble Alpes, Grenoble, France.}}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\noindent This problem set practises the lecture notes of week 9. Show every step of your work. Data problems use the workbook \texttt{week09\_data.xlsx}; each problem names the sheet it uses.
+
+\problem{Surcharge from equal expected impact}{Chapter 3}{W9.2}{35 min}
+The return on risk-weighted assets is normal with mean $\mu$ and standard deviation $\sigma$. The reference bank holds $k_R$.
+\begin{parts}
+  \item Derive $k_S$ from the principle of equal expected impact, and show that it increases with $H_S/H_R$.
+  \item Compute the default probabilities of both banks and the surcharge for $k_R=8\%$, $\mu=1.5\%$, $\sigma=3.5\%$ and $H_S=5H_R$.
+  \item Show that the surcharge increases with $\sigma$ if $k_R+\mu>0$. You may use that the ratio $\phi(z)/\Phi(-z)$ increases with $z$. Compute the surcharge for $\sigma=4.5\%$.
+  \item A colleague uses $PD(k)=e^{-60k}$ instead. Compute the surcharge for $H_S=5H_R$. What do you conclude about the role of the assumption?
+\end{parts}
+
+\problem{Total capital requirement}{Chapters 2 and 3}{W9.1}{30 min}
+A bank has risk-weighted assets of EUR 450 billion, a total exposure of EUR 1,500 billion and Tier 1 capital of EUR 55 billion. Its indicator shares in the five categories of systemic importance are 420, 310, 380, 720 and 290 basis points, where the fourth category is substitutability. The countercyclical buffer is 1\%.
+\begin{parts}
+  \item Compute the score and the surcharge.
+  \item Compute the required CET1 ratio and the required Tier 1 capital according to risk weights and according to the leverage ratio.
+  \item Which requirement binds? Verify your answer with the density.
+  \item Compute the shortage of Tier 1 capital. How much exposure would the bank have to reduce if it does not raise capital? Which of the two options is preferable from a macroprudential point of view?
+\end{parts}
+
+\problem{The capital formula applied to a portfolio}{Chapter 2}{W9.1}{45 min}
+Sheet \sheet{P3\_loans} contains 200 simulated corporate loans with exposure at default (EUR million), default probability, loss given default and asset correlation.
+\begin{parts}
+  \item Compute $K$ for the first loan by hand from its values in the sheet, and check it with Excel.
+  \item Compute the capital requirement of the portfolio, the expected loss, the risk-weighted assets and the density.
+  \item Compare the requirement with a flat rule of 8\% of exposure. Which loans become more expensive under risk weights?
+  \item In a recession, all default probabilities rise by a factor of 1.5. How does the requirement change? What does this imply for the credit cycle?
+\end{parts}
+
+\problem{Two rules for the countercyclical buffer}{Chapter 4}{W9.3}{50 min}
+Sheet \sheet{P4\_credit} contains the credit-to-GDP ratio of the United States, its one-sided trend and the gap since 1980, as published by the Bank for International Settlements. The \emph{gap rule} is the guide of the notes. The \emph{growth rule} uses the change $\Delta_{12}x_t=x_t-x_{t-12}$ of the ratio over three years: the buffer is $0.25\,(\Delta_{12}x_t-5)$ percent, limited to the range from 0 to 2.5\%.
+\begin{parts}
+  \item Compute both buffers for all quarters. At which values of $\Delta_{12}x_t$ does the growth rule start and reach its maximum?
+  \item The financial crisis started in the United States in the summer of 2007. Report both buffers in 2007 Q2. For the spell of positive values that contains this quarter, report the first and the last quarter.
+  \item When would each rule have released the buffer? Is this early enough?
+  \item What do the rules recommend in the last quarter? Compare their information requirements, and state which rule you would present to a policy committee.
+\end{parts}
+
+\problem{Matching instruments to failures}{Chapter 1}{W9.1}{30 min}
+Consider four failures: (1) creditors run on solvent banks, (2) banks with common assets sell them at the same time, (3) the default of one bank causes the default of others, and (4) credit grows excessively in a boom.
+\begin{parts}
+  \item For each failure, name the week in which it was analysed, the parameter that measures its severity and one instrument that acts on this parameter.
+  \item For one instrument of your choice, explain how it could worsen another failure.
+  \item A government proposes to replace all instruments by one capital requirement of 20\% of total assets. Give one argument for and two arguments against the proposal.
+\end{parts}
+
+
+\end{document}

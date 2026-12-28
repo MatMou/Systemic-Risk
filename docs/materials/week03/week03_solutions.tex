@@ -1,0 +1,137 @@
+% Problem set / solution set wrapper (course-builder skill).
+% Filled by scripts/build_problem_set.py; do not edit the %%MARKERS%%.
+\documentclass[11pt,a4paper]{article}
+\usepackage[solutions]{coursestyle}
+
+\setcourse{}{Systemic Risk}
+\setdocument{Week 3}{Solution set}
+\InputIfFileExists{solution_numbers.tex}{}{}
+
+\title{\textbf{Week 3: Solvency, information and the lender of last resort}\\[4pt]\large Solution set}
+\author{Mathis Mourey\thanks{The Hague University of Applied Sciences (THUAS), The Hague, The Netherlands; Universit\'e Grenoble Alpes, Grenoble, France.}}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\noindent Worked solutions to the problem set of week 3. Equation numbers refer to the lecture notes. Numerical answers are computed from \texttt{week03\_data.xlsx}; final answers are highlighted.
+
+\problem{Failure condition}{Chapter 2}{W3.1}{35 min}
+A bank holds cash $C$ and risky assets with par value $I$. It owes uninsured short-term debt $D>C$ and stable debt $S$. A share $n$ of uninsured creditors withdraws at date 1. Risky assets sell at $\theta/(1+\kappa)$ per unit of par.
+\begin{parts}
+  \item For $nD>C$, compute the volume of assets sold and the value at date 2 of the assets that remain.
+  \item Derive the failure condition at date 2 and write it with $\theta_s$.
+  \item Show that a bank that cannot meet withdrawals at date 1 also satisfies the condition of part (b).
+  \item Suppose that the market buys at most half of the risky assets at the price above. Derive the additional condition under which the bank fails at date 1.
+\end{parts}
+\begin{solution}
+\begin{parts}
+  \item The bank must raise $nD-C$ at the price $\theta/(1+\kappa)$, so it sells $v=(1+\kappa)(nD-C)/\theta$ units of par. The remaining units are worth $\theta(I-v)=\boxed{\theta I-(1+\kappa)(nD-C)}$.
+  \item The remaining debt is $(1-n)D+S$. The bank fails if $\theta I-(1+\kappa)(nD-C)<(1-n)D+S$. Moving the sales term to the right and cancelling $nD$ gives $\theta I<D+S-C+\kappa(nD-C)$. Dividing by $I$,
+  \[
+    \boxed{\theta<\theta_s+\kappa\,\frac{nD-C}{I}},\qquad\theta_s=\frac{D+S-C}{I},
+  \]
+  which is \EqFail{} for $nD>C$.
+  \item The bank cannot meet withdrawals if the sale of all assets raises less than $nD-C$: $\theta I<(1+\kappa)(nD-C)$. Then $\theta I-(1+\kappa)(nD-C)<0\le(1-n)D+S$, which is the first form of the condition in part (b).
+  \item The bank can sell at most $I/2$ units, which raises $\theta I/[2(1+\kappa)]$. It fails at date 1 if this is below $nD-C$:
+  \[
+    \boxed{\theta<\frac{2(1+\kappa)(nD-C)}{I}}.
+  \]
+  The bank then fails if $\theta$ is below this value or below that of part (b). Unlike in part (c), the new condition can bind first, because a bank with valuable assets may be unable to sell enough of them.
+\end{parts}
+\end{solution}
+
+\problem{Equilibrium threshold}{Chapter 3}{W3.1}{40 min}
+Creditors observe $x_j=\theta+\sigma_\varepsilon\varepsilon_j$ and withdraw if $x_j<x^*$. The prior is diffuse. A creditor withdraws if the probability of failure exceeds $g$. The bank fails for $\theta<\theta^*$.
+\begin{parts}
+  \item Without using the uniform belief of chapter 1, write the indifference condition of the creditor with signal $x^*$ and solve it for $x^*$.
+  \item Substitute the result in $n(\theta^*)$ and show that $n(\theta^*)=1-g$. Obtain $\theta^*$.
+  \item Assume $(1-g)D>C$. Derive the signs of the derivatives of $\theta^*$ with respect to $\kappa$ and $g$, and the effect of replacing one unit of $D$ by one unit of $S$.
+  \item Creditors gain $w$ if they stay and the bank survives, and lose $l$ if it fails. The bank raises the interest rate on its short-term debt, which increases $w$. Which two opposite effects does this have on $\theta^*$? One of them is absent from the model.
+\end{parts}
+\begin{solution}
+\begin{parts}
+  \item With a diffuse prior, $\theta\mid x^*\sim N(x^*,\sigma_\varepsilon^2)$. Indifference requires $\Phi\left((\theta^*-x^*)/\sigma_\varepsilon\right)=g$. Applying $\Phi^{-1}$ and solving, $x^*=\theta^*-\sigma_\varepsilon\Phi^{-1}(g)=\boxed{\theta^*+\sigma_\varepsilon\Phi^{-1}(1-g)}$, where the last step uses $-\Phi^{-1}(g)=\Phi^{-1}(1-g)$.
+  \item By \EqNx, $n(\theta^*)=\Phi\left((x^*-\theta^*)/\sigma_\varepsilon\right)=\Phi\left(\Phi^{-1}(1-g)\right)=\boxed{1-g}$. Inserting it in the failure condition gives $\theta^*=\theta_s+\kappa[(1-g)D-C]^+/I$, which is \EqThetastar.
+  \item The derivatives are
+  \[
+    \frac{\partial\theta^*}{\partial\kappa}=\frac{(1-g)D-C}{I}>0,\qquad\frac{\partial\theta^*}{\partial g}=-\frac{\kappa D}{I}<0 .
+  \]
+  Replacing one unit of $D$ by one unit of $S$ leaves $\theta_s$ unchanged and changes $\theta^*$ by $\boxed{-\kappa(1-g)/I}$. The failure threshold falls, although equity and assets are the same.
+  \item By \EqG, $g=w/(w+l)$ increases with $w$. A higher $g$ lowers $\theta^*$: creditors tolerate a higher probability of failure. The opposite effect is that interest increases the debt to be repaid at date 2 and raises $\theta_s$. The model omits this effect, because its debt pays no interest. A bank under pressure that offers a higher rate therefore gains time and loses solvency.
+\end{parts}
+\end{solution}
+
+\problem{Three banks}{Chapters 3 and 4}{W3.2}{30 min}
+Three banks have the following balance sheets, in EUR billion. For all of them, $\kappa=0.2$ and $g=0.3$.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Bank & $C$ & $I$ & $D$ & $S$ & $\theta$ \\
+\midrule
+A & 15 & 90 & 60 & 35 & 0.97 \\
+B & 5 & 100 & 85 & 12 & 0.96 \\
+C & 30 & 70 & 40 & 55 & 0.92 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{parts}
+  \item Compute equity at par, $\theta_s$ and $\theta^*$, and classify each bank as insolvent, solvent but illiquid, or sound.
+  \item Bank B converts part of its uninsured debt into stable debt. Down to which level must $D$ fall for $\theta^*=\theta_s$?
+  \item The risky assets of bank A have a duration of 4 years and are initially worth par. Compute the increase in the interest rate at which the bank fails and the increase at which it becomes insolvent.
+  \item Explain in two sentences why the bank with the largest cash holding is the one that is insolvent.
+\end{parts}
+\begin{solution}
+\begin{parts}
+  \item By \EqThetas{} and \EqThetastar:
+  \begin{center}\small
+  \input{tables/sol_p3.tex}
+  \end{center}
+  For bank B, $\theta^*$ exceeds 1: the bank fails even if its assets are worth par.
+  \item The condition is $(1-g)D\le C$, so $D\le5/0.7=\bm{\SolThreeDB}$ billion. Almost all uninsured debt would have to be replaced.
+  \item By \EqMaxrise, the bank fails at $\Delta i^*=(1-\SolThreeAStar)/4=\bm{\SolThreeRiseStar}$ percentage points. It becomes insolvent at $\Delta i_s=(1-\SolThreeASol)/4=\bm{\SolThreeRiseS}$ percentage points. (The values use unrounded thresholds.)
+  \item Cash protects bank C against withdrawals, so its two thresholds coincide. Its equity is only 5 for 70 of risky assets, and the loss of 8\% on these assets exceeds it: liquidity does not replace capital.
+\end{parts}
+\end{solution}
+
+\problem{Liquidity requirement}{Chapter 4}{W3.3}{50 min}
+Sheet \sheet{P4\_banks} describes 40 simulated banks, with cash \texttt{C}, risky assets \texttt{I}, uninsured debt \texttt{D} and stable debt \texttt{S} in EUR million, and the parameters \texttt{kappa}, \texttt{g} and \texttt{theta}.
+\begin{parts}
+  \item Compute $\theta_s$ and $\theta^*$ for each bank and count the banks in each class.
+  \item Compute the cash shortfall $[(1-g)D-C]^+$. Report the number of banks with a shortfall, the total, and the total as a share of all assets.
+  \item Cash earns 1.5\% per year less than risky assets. Compute the annual cost of removing the shortfall as a percentage of equity at par. Draw it against the uninsured share of debt, $D/(D+S)$, and report the correlation.
+  \item Suppose that each bank had removed its shortfall before the shock by selling risky assets at par. Repeat the classification. Explain why the number of insolvent banks changes.
+  \item Compare the requirement with last-resort loans to the solvent but illiquid banks only. How large are these loans in total, as a share of the total shortfall?
+\end{parts}
+\begin{solution}
+\begin{parts}
+  \item The columns are \texttt{bank} (A), \texttt{C} (B), \texttt{I} (C), \texttt{D} (D), \texttt{S} (E), \texttt{kappa} (F), \texttt{g} (G) and \texttt{theta} (H). In row 2, enter \texttt{=(D2+E2-B2)/C2} for $\theta_s$ in column I, \texttt{=MAX(0,(1-G2)*D2-B2)} for the shortfall in column J, and \texttt{=I2+F2*J2/C2} for $\theta^*$ in column K. The class is
+  \begin{center}\small
+  \texttt{=IF(H2<I2,"insolvent",IF(H2<K2,"illiquid","sound"))}
+  \end{center}
+  There are \textbf{\SolFourIns} insolvent, \textbf{\SolFourIll} solvent but illiquid and \textbf{\SolFourSound} sound banks. The average uninsured share is \SolFourIllShare\% among the illiquid and \SolFourSoundShare\% among the sound banks.
+  \item \textbf{\SolFourShortN} banks have a shortfall. The total is \textbf{\SolFourShort} million, or \textbf{\SolFourShortPct\%} of all assets.
+  \item The cost is \texttt{=1.5*J2/(B2+C2-D2-E2)}, in percent of equity. The average is \SolFourMeanCost\% and the maximum is \SolFourMaxCost\%. The correlation with the uninsured share is \textbf{\SolFourCorr}: the requirement is most expensive for banks financed by uninsured debt.
+  \begin{center}
+  \includegraphics[width=0.76\linewidth]{figures/sol_p4.pdf}
+  \end{center}
+  \item With $C+J$ in place of $C$ and $I-J$ in place of $I$, $\theta^*=\theta_s$ for every bank. There are now \textbf{\SolFourAfterIns} insolvent and \textbf{\SolFourAfterSound} sound banks. No solvent bank fails. The number of insolvent banks falls because a bank with fewer risky assets loses less for the same $\theta$: by \EqThetasE, $\theta_s=1-E_0/I$ decreases when $I$ decreases.
+  \item The loans amount to $(1-g)D-C$ for the illiquid banks, in total \textbf{\SolFourLoan} million, or \textbf{\SolFourLoanPct\%} of the total shortfall. The loan is given only to banks that need it, and only when they need it. The requirement ties up liquidity in \SolFourShortN{} banks at all times. The loan, however, requires that the central bank identifies the \SolFourIll{} illiquid banks among the \SolFourIns{} insolvent ones. The data are simulated, so the numbers illustrate the method only.
+\end{parts}
+\end{solution}
+
+\problem{Lending under uncertainty}{Chapter 4}{W3.3}{30 min}
+During a run, a central bank must decide within hours whether to lend to a bank. Its estimate of $\theta$ lies slightly above $\theta_s$, with an error of about the same size as the distance $\theta^*-\theta_s$.
+
+In about 200 words, state how this uncertainty changes the case for last-resort lending. Discuss both possible errors, the choice of the interest rate and collateral, and one measure that could have been taken before the run.
+\begin{solution}
+\emph{Model answer.} With a known $\theta\ge\theta_s$, the central bank should lend, because the bank fails only through illiquidity. With an uncertain $\theta$, two errors are possible. If the central bank refuses and the bank is solvent, society bears the cost of a failure that destroys value, including the external cost $H^x$ of week 1. If it lends and the bank is insolvent, assets do not cover debt. The shortfall $(\theta_s-\theta)I$ falls on the central bank or on the creditors who stayed, and those who left early are paid in full. Close to $\theta_s$ this shortfall is small, whereas the cost of a failure is not. The first error is therefore likely to be more expensive for a large bank, unless lending only delays a failure while losses grow.
+
+Collateral protects the central bank but shifts losses to unsecured creditors, including the deposit insurer. A high interest rate discourages unnecessary use, but by \EqLolr{} it keeps part of the illiquid region. A liquidity requirement before the run reduces the loan and gives more time to value the assets. Regular valuation at market prices would have reduced the error itself.
+
+\emph{Points for the grader.} The answer (i) names both errors and who bears their cost, (ii) uses the distance to $\theta_s$ to compare them, (iii) explains the role of $i_L$ and of collateral, and (iv) proposes a measure before the run that acts on $C$, $D$ or the information about $\theta$.
+\end{solution}
+
+
+\end{document}

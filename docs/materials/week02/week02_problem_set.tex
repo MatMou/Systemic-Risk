@@ -1,0 +1,66 @@
+% Problem set / solution set wrapper (course-builder skill).
+% Filled by scripts/build_problem_set.py; do not edit the %%MARKERS%%.
+\documentclass[11pt,a4paper]{article}
+\usepackage[]{coursestyle}
+
+\setcourse{}{Systemic Risk}
+\setdocument{Week 2}{Problem set}
+\InputIfFileExists{solution_numbers.tex}{}{}
+
+\title{\textbf{Week 2: Liquidity transformation and bank runs}\\[4pt]\large Problem set}
+\author{Mathis Mourey\thanks{The Hague University of Applied Sciences (THUAS), The Hague, The Netherlands; Universit\'e Grenoble Alpes, Grenoble, France.}}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\noindent This problem set practises the lecture notes of week 2. Show every step of your work. Data problems use the workbook \texttt{week02\_data.xlsx}; each problem names the sheet it uses.
+
+\problem{Deriving the deposit contract}{Chapter 2}{W2.1}{45 min}
+A bank collects one unit of deposits per consumer. A known share $\pi$ of consumers is impatient. The long asset returns $R>1$ at date 2, and utility is $u(c)=c^{1-\gamma}/(1-\gamma)$ with $\gamma>1$.
+\begin{parts}
+  \item Explain in two sentences why the bank holds the liquid asset only for impatient consumers. Write the resource constraint of the bank in a single equation.
+  \item Derive the first-order condition and solve for $c_1^*$ and $c_2^*$.
+  \item Prove that $1<c_1^*<c_2^*<R$.
+  \item The certainty equivalent $c^e$ is the certain consumption that gives the same expected utility as the contract. Show that
+  \[
+    c^e=\left[\pi (c_1^*)^{1-\gamma}+(1-\pi)(c_2^*)^{1-\gamma}\right]^{1/(1-\gamma)}.
+  \]
+  Then use part (b) to show that $c^e=(c_1^*)^{\gamma/(\gamma-1)}$.
+\end{parts}
+
+\problem{Run threshold}{Chapter 3}{W2.2}{30 min}
+Let $R=1.6$, $\gamma=3$, $\pi=0.3$ and $\lambda=0.5$.
+\begin{parts}
+  \item Compute $c_1^*$, $c_2^*$ and the liquid investment $y$.
+  \item Verify that a run equilibrium exists. Compute $\hat n$ and $\bar n$.
+  \item A patient depositor expects 40\% of depositors to withdraw. Compute the payoff from waiting and state the best action. Can the bank pay all withdrawals in this case?
+  \item Another bank wants to exclude runs without insurance or suspension. It keeps $y=\pi c_1$. Show that the largest payment it can promise is $c_1=\lambda/[1-\pi(1-\lambda)]$, compute this value and the corresponding $c_2$, and state what depositors give up.
+\end{parts}
+
+\problem{Contract and fragility}{Chapter 3}{W2.2}{50 min}
+Sheet \sheet{P3\_grid} contains 48 combinations of $\gamma$ and $\lambda$ (columns \texttt{gamma} and \texttt{lambda}), with $R=1.5$ and $\pi=0.25$. The formulas for $c_1^*$, $y$ and $\hat n$ also hold for $\gamma\le1$.
+\begin{parts}
+  \item Compute $c_1^*$, $y$, the resources at date 1 and $\hat n$ for each row. Create a column that equals 1 if a run equilibrium exists.
+  \item Draw $\hat n$ against $\lambda$, with one line per value of $\gamma$. Set values of $\hat n$ above 1 equal to 1.
+  \item Report the combinations without a run equilibrium. Explain why none of them has $\gamma>1$.
+  \item In one paragraph, describe the trade-off between insurance and stability that the chart shows.
+\end{parts}
+
+\problem{Funding structure}{Chapter 4}{W2.2}{45 min}
+Sheet \sheet{P4\_banks} describes 30 simulated banks. All amounts are shares of total assets. The columns give liquid assets \texttt{y}, long-term assets \texttt{long\_assets}, their liquidation value \texttt{lambda}, deposits payable on demand \texttt{deposits} and the uninsured share of deposits \texttt{eta}. Each unit of deposits is a claim of 1 at date 1, so $\bar n$ is resources at date 1 divided by deposits. The normal withdrawal share is $\pi=0.10$.
+\begin{parts}
+  \item Compute $\bar n$ for each bank and its average. How many banks could pay all deposits at date 1?
+  \item Compute the critical uninsured share $\bar\eta$, limited to the interval from 0 to 1, and the margin $\bar\eta-\eta$. List the five banks with the smallest margin. For how many banks would a run by the uninsured exhaust the bank?
+  \item A market stress lowers $\lambda$ by 0.15 in every bank. Repeat the count and compute the average of $\bar n$. Then assume that, before the stress, each bank had moved 0.10 from long-term to liquid assets, and repeat both computations.
+  \item Compute the correlation of the margin with $\eta$ and with $\bar\eta$. What does the comparison imply for a supervisor who observes only the liquidity of each bank?
+\end{parts}
+
+\problem{Comparing remedies}{Chapter 4}{W2.3}{30 min}
+A bank has a run threshold $\hat n$ slightly above $\pi$, and 40\% of its deposits are uninsured. Some depositors have heard that part of the long-term assets may be worth less than their book value. The board considers three measures: a rule that suspends payments after a share $n_s$ of withdrawals, full deposit insurance offered by the government, and a larger share of liquid assets.
+
+In about 200 words, recommend one measure or a combination. State what each measure does in the model of the week, and which part of the problem lies outside the model.
+
+
+\end{document}

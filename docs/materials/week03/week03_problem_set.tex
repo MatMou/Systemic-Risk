@@ -1,0 +1,74 @@
+% Problem set / solution set wrapper (course-builder skill).
+% Filled by scripts/build_problem_set.py; do not edit the %%MARKERS%%.
+\documentclass[11pt,a4paper]{article}
+\usepackage[]{coursestyle}
+
+\setcourse{}{Systemic Risk}
+\setdocument{Week 3}{Problem set}
+\InputIfFileExists{solution_numbers.tex}{}{}
+
+\title{\textbf{Week 3: Solvency, information and the lender of last resort}\\[4pt]\large Problem set}
+\author{Mathis Mourey\thanks{The Hague University of Applied Sciences (THUAS), The Hague, The Netherlands; Universit\'e Grenoble Alpes, Grenoble, France.}}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\noindent This problem set practises the lecture notes of week 3. Show every step of your work. Data problems use the workbook \texttt{week03\_data.xlsx}; each problem names the sheet it uses.
+
+\problem{Failure condition}{Chapter 2}{W3.1}{35 min}
+A bank holds cash $C$ and risky assets with par value $I$. It owes uninsured short-term debt $D>C$ and stable debt $S$. A share $n$ of uninsured creditors withdraws at date 1. Risky assets sell at $\theta/(1+\kappa)$ per unit of par.
+\begin{parts}
+  \item For $nD>C$, compute the volume of assets sold and the value at date 2 of the assets that remain.
+  \item Derive the failure condition at date 2 and write it with $\theta_s$.
+  \item Show that a bank that cannot meet withdrawals at date 1 also satisfies the condition of part (b).
+  \item Suppose that the market buys at most half of the risky assets at the price above. Derive the additional condition under which the bank fails at date 1.
+\end{parts}
+
+\problem{Equilibrium threshold}{Chapter 3}{W3.1}{40 min}
+Creditors observe $x_j=\theta+\sigma_\varepsilon\varepsilon_j$ and withdraw if $x_j<x^*$. The prior is diffuse. A creditor withdraws if the probability of failure exceeds $g$. The bank fails for $\theta<\theta^*$.
+\begin{parts}
+  \item Without using the uniform belief of chapter 1, write the indifference condition of the creditor with signal $x^*$ and solve it for $x^*$.
+  \item Substitute the result in $n(\theta^*)$ and show that $n(\theta^*)=1-g$. Obtain $\theta^*$.
+  \item Assume $(1-g)D>C$. Derive the signs of the derivatives of $\theta^*$ with respect to $\kappa$ and $g$, and the effect of replacing one unit of $D$ by one unit of $S$.
+  \item Creditors gain $w$ if they stay and the bank survives, and lose $l$ if it fails. The bank raises the interest rate on its short-term debt, which increases $w$. Which two opposite effects does this have on $\theta^*$? One of them is absent from the model.
+\end{parts}
+
+\problem{Three banks}{Chapters 3 and 4}{W3.2}{30 min}
+Three banks have the following balance sheets, in EUR billion. For all of them, $\kappa=0.2$ and $g=0.3$.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Bank & $C$ & $I$ & $D$ & $S$ & $\theta$ \\
+\midrule
+A & 15 & 90 & 60 & 35 & 0.97 \\
+B & 5 & 100 & 85 & 12 & 0.96 \\
+C & 30 & 70 & 40 & 55 & 0.92 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{parts}
+  \item Compute equity at par, $\theta_s$ and $\theta^*$, and classify each bank as insolvent, solvent but illiquid, or sound.
+  \item Bank B converts part of its uninsured debt into stable debt. Down to which level must $D$ fall for $\theta^*=\theta_s$?
+  \item The risky assets of bank A have a duration of 4 years and are initially worth par. Compute the increase in the interest rate at which the bank fails and the increase at which it becomes insolvent.
+  \item Explain in two sentences why the bank with the largest cash holding is the one that is insolvent.
+\end{parts}
+
+\problem{Liquidity requirement}{Chapter 4}{W3.3}{50 min}
+Sheet \sheet{P4\_banks} describes 40 simulated banks, with cash \texttt{C}, risky assets \texttt{I}, uninsured debt \texttt{D} and stable debt \texttt{S} in EUR million, and the parameters \texttt{kappa}, \texttt{g} and \texttt{theta}.
+\begin{parts}
+  \item Compute $\theta_s$ and $\theta^*$ for each bank and count the banks in each class.
+  \item Compute the cash shortfall $[(1-g)D-C]^+$. Report the number of banks with a shortfall, the total, and the total as a share of all assets.
+  \item Cash earns 1.5\% per year less than risky assets. Compute the annual cost of removing the shortfall as a percentage of equity at par. Draw it against the uninsured share of debt, $D/(D+S)$, and report the correlation.
+  \item Suppose that each bank had removed its shortfall before the shock by selling risky assets at par. Repeat the classification. Explain why the number of insolvent banks changes.
+  \item Compare the requirement with last-resort loans to the solvent but illiquid banks only. How large are these loans in total, as a share of the total shortfall?
+\end{parts}
+
+\problem{Lending under uncertainty}{Chapter 4}{W3.3}{30 min}
+During a run, a central bank must decide within hours whether to lend to a bank. Its estimate of $\theta$ lies slightly above $\theta_s$, with an error of about the same size as the distance $\theta^*-\theta_s$.
+
+In about 200 words, state how this uncertainty changes the case for last-resort lending. Discuss both possible errors, the choice of the interest rate and collateral, and one measure that could have been taken before the run.
+
+
+\end{document}

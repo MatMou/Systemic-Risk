@@ -1,0 +1,86 @@
+% Problem set / solution set wrapper (course-builder skill).
+% Filled by scripts/build_problem_set.py; do not edit the %%MARKERS%%.
+\documentclass[11pt,a4paper]{article}
+\usepackage[]{coursestyle}
+
+\setcourse{}{Systemic Risk}
+\setdocument{Week 8}{Problem set}
+\InputIfFileExists{solution_numbers.tex}{}{}
+
+\title{\textbf{Week 8: Expected capital shortfall: MES and SRISK}\\[4pt]\large Problem set}
+\author{Mathis Mourey\thanks{The Hague University of Applied Sciences (THUAS), The Hague, The Netherlands; Universit\'e Grenoble Alpes, Grenoble, France.}}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\noindent This problem set practises the lecture notes of week 8. Show every step of your work. Data problems use the workbook \texttt{week08\_data.xlsx}; each problem names the sheet it uses.
+
+\problem{Euler decomposition}{Chapter 1}{W8.1}{35 min}
+\begin{parts}
+  \item Let $r_m=\sum_iw_ir_i$, where the weights are not restricted to a sum of one. Show that multiplying all weights by a constant $\theta>0$ multiplies $VaR_m^q$ and $ES_m^q$ by $\theta$.
+  \item Differentiate the identity $ES_m(\theta\bm w)=\theta ES_m(\bm w)$ with respect to $\theta$ and set $\theta=1$. Combine the result with $\partial ES_m/\partial w_i=MES_i$. What do you obtain?
+  \item A system consists of institutions A and B with weights 0.6 and 0.4. The table shows ten equally likely scenarios, in percent. Let $q=20\%$, so that the tail contains the two worst scenarios. Compute $ES_m$, both MES and the share of each institution in system risk.
+  \begin{center}\small
+  \begin{tabular}{@{}lrrrrrrrrrr@{}}
+  \toprule
+  Scenario & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+  \midrule
+  $r_A$ & 3 & 1 & $-2$ & 2 & $-6$ & 0 & 4 & 1 & $-5$ & 2 \\
+  $r_B$ & 1 & 4 & $-3$ & 0 & 1 & 3 & 1 & $-8$ & $-9$ & 5 \\
+  \bottomrule
+  \end{tabular}
+  \end{center}
+  \item Compute the individual ES of A and B. Compare their weighted sum with $ES_m$, and explain why B has the higher ES but the lower MES.
+\end{parts}
+
+\problem{Divergent rankings}{Chapter 4}{W8.3}{35 min}
+Returns are jointly normal with means of zero, $\sigma_m=1.5\%$ and $q=5\%$. Institution A has $\rho_{Am}=0.7$ and $\sigma_A=2\%$. Institution B has $\rho_{Bm}=0.5$ and $\sigma_B=3.5\%$.
+\begin{parts}
+  \item Compute $\Delta CoVaR$, MES and beta of both institutions and rank them.
+  \item Verify the condition of the notes for divergent rankings. For which values of $\sigma_B$ would both measures give the same order?
+  \item Show that MES and beta always give the same ranking in this setting. Does this also hold for MES and LRMES?
+  \item Suppose that A and B have the same $D_i$ and $V_i$. Which one has the higher SRISK? How can the order be reversed by different values of $D_i$ and $V_i$?
+\end{parts}
+
+\problem{SRISK for three banks}{Chapter 3}{W8.2}{30 min}
+Use $\bar k=8\%$ and $d=40\%$. Values are in EUR billion.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Bank & $D$ & $V$ & $\beta$ \\
+\midrule
+A & 1200 & 100 & 1.0 \\
+B & 500 & 100 & 1.4 \\
+C & 300 & 10 & 1.8 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{parts}
+  \item Compute LRMES, SRISK and the share $SRISK\%$ of each bank.
+  \item Which banks have a shortfall at current prices? For which bank does the crisis scenario change the sign?
+  \item How many new shares, in EUR billion, must A and C issue to bring their SRISK to zero if the proceeds repay debt? Why is this more than their SRISK?
+  \item B and C merge. The LRMES of the new bank is the average weighted by $V$. Compute its SRISK and the change of the sum of positive SRISK. Does the merger make the system safer?
+\end{parts}
+
+\problem{MES and volatility}{Chapter 2}{W8.2}{60 min}
+Sheet \sheet{P4\_returns} contains 1,500 simulated daily returns of an institution (\texttt{r\_i}) and of the system (\texttt{r\_m}), in percent. Use $q=5\%$.
+\begin{parts}
+  \item Compute the series of variances of $r_i$ for $c=(0.05,0.05,0.10,0.85)$, starting from the sample variance. Compute the log-likelihood without the constant.
+  \item Maximise the log-likelihood with Solver. Report the parameters, the persistence and the long-run volatility. How much more does the variance respond to a loss than to a gain?
+  \item Use the sample correlation of the two returns as a constant $\rho$. Compute the dynamic MES of each day. Report the highest and the lowest value.
+  \item Compute the historical MES, with its standard error, from the days on which $r_m$ is at or below its 5\% quantile. Compare it with the dynamic values. Which one would you report to a supervisor?
+\end{parts}
+
+\problem{Use in regulation}{Chapter 4}{W8.3}{30 min}
+A member of parliament proposes: ``Each bank shall hold additional capital in proportion to its SRISK at the end of every month.''
+\begin{parts}
+  \item Give one argument for using SRISK instead of a requirement based on size alone.
+  \item Describe how the requirement would change in a boom and in a crisis. Which consequence for lending do you expect?
+  \item Explain how a bank could lower its SRISK without lowering the risk that it creates for others.
+  \item Propose a modified use of SRISK that keeps some of its benefits. State one remaining weakness.
+\end{parts}
+
+
+\end{document}

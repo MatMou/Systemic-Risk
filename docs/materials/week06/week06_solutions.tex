@@ -1,0 +1,138 @@
+% Problem set / solution set wrapper (course-builder skill).
+% Filled by scripts/build_problem_set.py; do not edit the %%MARKERS%%.
+\documentclass[11pt,a4paper]{article}
+\usepackage[solutions]{coursestyle}
+
+\setcourse{}{Systemic Risk}
+\setdocument{Week 6}{Solution set}
+\InputIfFileExists{solution_numbers.tex}{}{}
+
+\title{\textbf{Week 6: Network structure and the limits of diversification}\\[4pt]\large Solution set}
+\author{Mathis Mourey\thanks{The Hague University of Applied Sciences (THUAS), The Hague, The Netherlands; Universit\'e Grenoble Alpes, Grenoble, France.}}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\noindent Worked solutions to the problem set of week 6. Equation numbers refer to the lecture notes. Numerical answers are computed from \texttt{week06\_data.xlsx}; final answers are highlighted.
+
+\problem{Ring against complete network}{Chapter 1}{W6.1}{35 min}
+Six identical banks have equity $E$. One bank loses $S>E$ on its external assets. The assumptions of chapter 1 hold.
+\begin{parts}
+  \item Derive the number of contagious defaults in the ring for $S=3.5E$ by following the loss from bank to bank. Verify the result with the formula of the notes.
+  \item Draw the number of contagious defaults as a function of $S/E$ for the ring and for the complete network. Mark the threshold at which each network starts to have contagion.
+  \item In a regular network of degree $d=2$, for which shocks does contagion start? A supervisor expects shocks of at most $4.5E$. What is the smallest degree that excludes contagion?
+  \item Show that no network can have more contagious defaults than the ring. Which part of the argument fails if a default also destroys a fixed amount of value?
+\end{parts}
+\begin{solution}
+\begin{parts}
+  \item The first bank absorbs $E$ and passes on $2.5E$. Its creditor absorbs $E$, fails and passes on $1.5E$. The next bank absorbs $E$, fails and passes on $0.5E$. The next bank loses $0.5E<E$ and survives. There are \textbf{two contagious defaults}. By \EqRing, $\min\{5,\lceil2.5\rceil-1\}=2$.
+  \item Contagion starts at $S=2E$ in the ring and at $S=6E$ in the complete network (\EqStart). For $S>6E$, all five other banks fail in both networks.
+  \begin{center}\includegraphics[width=0.7\linewidth]{figures/sol_p1.pdf}\end{center}
+  \item By \EqStart{} with $d=2$, contagion starts if $\boxed{S>3E}$. To exclude contagion for $S\le4.5E$, we need $(d+1)E\ge4.5E$, so $d\ge3.5$ and the smallest degree is $\bm{d=4}$.
+  \item Each defaulting bank loses its whole equity, so $n$ contagious defaults and the first default absorb $(n+1)E$. The last bank to default passes on a positive amount, so $(n+1)E<S$ and $n\le\lceil S/E\rceil-2$ (\EqWorst). The ring attains this value, up to the limit $N-1$. The argument uses the fact that the losses absorbed cannot exceed the initial loss $S$. If each default destroys additional value, total losses grow with the number of defaults, and \textbf{the bound no longer holds}. This is the role of default costs in week 5.
+\end{parts}
+\end{solution}
+
+\problem{The contagion window}{Chapter 2}{W6.1}{40 min}
+Consider a large random network with average degree $z$. Banks have a capital ratio of 5\% and interbank assets of 25\% of total assets. Recovery is zero unless stated otherwise.
+\begin{parts}
+  \item Compute $J$. Pay attention to the case of equality.
+  \item Explain in at most three sentences why the probability that a creditor is vulnerable uses $f_{j-1}$ and not $f_j$.
+  \item Compute $\hat v$ and $R_0$ for $z=2$, $z=4$ and $z=7$. For which values is a cascade possible?
+  \item Compute the probability of a cascade and the limit of its extent for $z=2$ and $z=4$. Solve the equation for $\zeta$ by iteration, starting from $\zeta=0$. Compare the two systems.
+  \item Which capital ratio closes the window? Which one is sufficient if the recovery rate is 50\%? Is the present capital ratio enough in this case?
+\end{parts}
+\begin{solution}
+\begin{parts}
+  \item A bank is vulnerable if $0.05<0.25/j$, that is, $j<5$. At $j=5$ the loss equals capital, equity is zero and the bank does not default. Hence $\bm{J=\SolTwoJ}$ (\EqVulnerable).
+  \item A bank with $j$ debtors has $j$ chances to be a creditor of the failed bank, so it is found with probability $jf_j/z$. For the Poisson distribution, this equals $f_{j-1}$ (\EqSizebias). The failed bank is one debtor, and the number of the others follows the original distribution.
+  \item By \EqVhat{} and \EqRzero, $\hat v=\Pr(\text{Poisson}(z)\le3)$ and $R_0=z\hat v$. A cascade is possible for $z=2$ and $z=4$ but not for $z=7$.
+  \begin{center}\small
+  \begin{tabular}{@{}lrrr@{}}
+  \toprule
+  & $z=2$ & $z=4$ & $z=7$ \\
+  \midrule
+  $\hat v$ & \SolTwoVTwo & \SolTwoVFour & \SolTwoVSeven \\
+  $R_0$ & \textbf{\SolTwoRTwo} & \textbf{\SolTwoRFour} & \textbf{\SolTwoRSeven} \\
+  \bottomrule
+  \end{tabular}
+  \end{center}
+  \item Repeated use of $\zeta\leftarrow e^{-R_0(1-\zeta)}$ converges to \SolTwoZTwo{} for $z=2$ and to \SolTwoZFour{} for $z=4$. By \EqProb, the probabilities are \textbf{\SolTwoPTwo\%} and \textbf{\SolTwoPFour\%}. By \EqExtent, the extent is at most \textbf{\SolTwoETwo\%} and \textbf{\SolTwoEFour\%}. The frequency of cascades is almost the same, but a cascade is larger in the system with more links. The two systems lie on different sides of the maximum of $R_0$.
+  \item By \EqKclose, $k\ge0.25/3=\bm{\SolTwoClose\%}$ closes the window. With a recovery rate of 50\%, $k\ge0.125/3=\bm{\SolTwoCloseRec\%}$ is sufficient. The present ratio of 5\% is enough: by \EqJrec, $J=\SolTwoJrec$ and $R_0$ is below one for every $z$.
+\end{parts}
+\end{solution}
+
+\problem{DebtRank by hand}{Chapter 3}{W6.2}{30 min}
+Three banks A, B and C have equity $\bm E=(10,8,10)$ and the interbank liabilities (debtor in the row, creditor in the column)
+\[
+  \bm L=\begin{pmatrix}0&4&2\\2&0&3\\3&1&0\end{pmatrix}.
+\]
+Bank B loses 50\% of its equity on external assets.
+\begin{parts}
+  \item Compute $\bm\Lambda$. State the creditor and the debtor of the element $\Lambda_{AB}$.
+  \item Show without computing an eigenvalue that the system is stable.
+  \item Compute $\bm h(2)$ and $\bm h(3)$.
+  \item Write down the linear system for $\bm h(\infty)$, solve it and compute DebtRank. Verify that no bank defaults.
+\end{parts}
+\begin{solution}
+\begin{parts}
+  \item $\Lambda_{ij}=L_{ji}/E_i$, so row $i$ contains the claims of bank $i$, taken from column $i$ of $\bm L$:
+  \[
+    \bm\Lambda=\begin{pmatrix}0&0.2&0.3\\0.5&0&0.125\\0.2&0.3&0\end{pmatrix}.
+  \]
+  In $\Lambda_{AB}=L_{BA}/E_A=2/10$, \textbf{A is the creditor and B is the debtor}.
+  \item The row sums are $\SolThreeRows$. By \EqEigbound, the largest eigenvalue is \textbf{at most 0.625}, below one. (Its value is \SolThreeEig.)
+  \item With $\bm h(1)=(0,50,0)\%$, bank A loses $0.2\times50\%=10\%$ and bank C loses $0.3\times50\%=15\%$, so $\bm h(2)=\bm{(10,50,15)\%}$. In the next round, only the new losses $(10,0,15)\%$ are transmitted. A loses $0.3\times15=4.5$ points, B loses $0.5\times10+0.125\times15=6.875$ points and C loses $0.2\times10=2$ points. Hence $\bm h(3)=\bm{(\SolThreeThreeA,\ \SolThreeThreeB,\ \SolThreeThreeC)\%}$ (\EqDr).
+  \item By \EqSeries, $(\bm I-\bm\Lambda)\bm h(\infty)=\bm h(1)$, that is,
+  \[
+    h_A=0.2h_B+0.3h_C,\qquad h_B=0.5+0.5h_A+0.125h_C,\qquad h_C=0.2h_A+0.3h_B .
+  \]
+  The solution is $(\SolThreeInfA,\ \SolThreeInfB,\ \SolThreeInfC)\%$. All values are below 100\%, so no bank defaults and the linear formula is valid. By \EqDRank, $DR=\bm{\SolThreeDR\%}$ of total equity.
+\end{parts}
+\end{solution}
+
+\problem{Clearing against DebtRank}{Chapter 3}{W6.2}{50 min}
+Sheet \sheet{P4\_network} contains the simulated network of twelve banks from week 5: external assets \texttt{e}, liabilities \texttt{L\_1} to \texttt{L\_12} (debtor in the row, creditor in the column), \texttt{outside\_debt} and equity \texttt{E}, in EUR billion. Bank 1 loses 10\% of its equity on external assets.
+\begin{parts}
+  \item Compute $\bm\Lambda$ and the interbank leverage of each bank. What do the bounds of the notes imply for the largest eigenvalue?
+  \item How large are the interbank losses under clearing? No computation is needed.
+  \item Compute the rounds of DebtRank with one column per round. In which round have all banks lost their whole equity?
+  \item Repeat (c) with the matrix $\rho_c\bm\Lambda$ and $\rho_c=0.1$. Report DebtRank and the bank with the largest loss apart from bank 1.
+  \item The largest eigenvalue of $\bm\Lambda$ is \SolFourEig. For which values of $\rho_c$ is the system stable? Which of the three results would you report to a supervisor?
+\end{parts}
+\begin{solution}
+\begin{parts}
+  \item Element $(i,j)$ of $\bm\Lambda$ is the liability of bank $j$ to bank $i$ divided by the equity of $i$. Transpose the block of liabilities with \texttt{TRANSPOSE} and divide each row by the equity of its bank. The row sums lie between \textbf{\SolFourMin} and \textbf{\SolFourMax}. By \EqEigbound, the largest eigenvalue lies between these values, so it is above one and \textbf{the system is unstable} under full revaluation.
+  \item The loss is EUR~\SolFourLoss{} billion, below the equity of bank 1. Bank 1 remains solvent and pays in full, so the interbank losses are \textbf{zero}.
+  \item Place $\bm h(0)=\bm0$ and $\bm h(1)$ in two columns. With $\bm\Lambda$ in the range \texttt{B2:M13} of the sheet \texttt{Lambda} and the two last rounds in columns P and Q, the next round is
+  \begin{center}\small\texttt{=LET(x,Q2:Q13+MMULT(Lambda!B2:M13,Q2:Q13-P2:P13),IF(x>1,1,x))}\end{center}
+  All \SolFourDef{} banks reach a loss of 100\% in \textbf{round \SolFourRound}. DebtRank is \SolFourDR\%, which is the whole equity of the system except for the initial loss of \SolFourDirectPct\%.
+  \item With $\rho_c=0.1$ the process converges. DebtRank is \textbf{\SolFourPart\%} of total equity, or EUR~\SolFourPartAmount{} billion, more than the initial loss of EUR~\SolFourLoss{} billion. After bank 1, \textbf{bank \SolFourPartBank} loses most, \SolFourPartMax\% of its equity. It has the largest interbank leverage.
+  \item Stability requires $\rho_c\lambda_1<1$, that is, $\boxed{\rho_c<1/\SolFourEig=\SolFourCrit}$. The figure shows DebtRank as a function of $\rho_c$.
+  \begin{center}\includegraphics[width=0.7\linewidth]{figures/sol_p4.pdf}\end{center}
+  No single result is sufficient. Clearing gives a lower limit, because it ignores revaluation. Full revaluation is an upper limit: it is not plausible that a loss of 10\% of the equity of one bank destroys a banking system. A useful report states the range, the critical value \SolFourCrit{} and the evidence on how strongly creditors revalue claims. The main result is that the outcome depends on a parameter that is not observed.
+\end{parts}
+\end{solution}
+
+\problem{Planning an experiment}{Chapter 4}{W6.4}{35 min}
+A supervisor asks whether a limit on single interbank exposures would reduce contagion. Lending in the model can be spread evenly over all debtors or concentrated on one main debtor, who receives a share $s$ of a bank's interbank lending. Write a design of one page. No simulation is required.
+\begin{parts}
+  \item State the question, the factors with their values, the variables held constant and the response with its cut-off.
+  \item Choose the number of replications. The supervisor wants to detect a difference of 5 percentage points between two frequencies near 50\%, and the standard error of the difference should be at most one point. Compare independent replications with common random numbers. You may assume that a cascade under the limit implies a cascade without it.
+  \item Name one result that is known from theory and can serve as a check of the code.
+  \item State the expected effect of $s$ for low and for high connectivity, with a reason. Is the assumption in (b) justified?
+\end{parts}
+\begin{solution}
+Designs differ, and the following elements are expected.
+\begin{parts}
+  \item \emph{Question.} Does a higher share $s$ raise the frequency or the extent of cascades, and does the effect depend on connectivity? \emph{Factors.} The share $s$ (for example even lending, 40\%, 60\% and 80\%) and the average degree $z$ (for example 2, 4, 6 and 8), in a full factorial design. \emph{Constant.} Capital ratio, interbank share, recovery rate and number of banks. \emph{Response.} Frequency of episodes with defaults of more than 5\% of banks, and average extent of these episodes. A second cut-off is reported.
+  \item With independent replications, the variance of the difference is about $2\times0.25/M$. A standard error of 0.01 requires $M=0.5/0.0001=\bm{5000}$ per scenario. With common random numbers and ordered outcomes, \EqCrn{} gives $M=0.05\times0.95/0.0001=\bm{475}$. The saving is more than a factor of ten, because the two frequencies are close.
+  \item With even lending, the frequency should agree with the theoretical probability (\EqProb) in the middle of the contagion window. A further check is that no contagion occurs if the capital ratio exceeds the interbank share.
+  \item At \textbf{high connectivity}, a bank with even lending survives one default. With a main debtor, one claim is large and the default of this debtor is fatal. Concentration should therefore \textbf{raise} the frequency. At \textbf{low connectivity}, most banks are vulnerable to every debtor anyway. Concentration makes the claims on the other debtors small, so that their default is no longer fatal, and it can \textbf{lower} the frequency. The assumption in (b) is therefore \textbf{not guaranteed}: the outcomes need not be ordered, and \EqCrn{} does not hold exactly. Common random numbers remain useful if the two outcomes are positively correlated. The variance should then be estimated from the differences between pairs.
+\end{parts}
+\end{solution}
+
+
+\end{document}

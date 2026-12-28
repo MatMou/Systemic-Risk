@@ -1,0 +1,153 @@
+% Problem set / solution set wrapper (course-builder skill).
+% Filled by scripts/build_problem_set.py; do not edit the %%MARKERS%%.
+\documentclass[11pt,a4paper]{article}
+\usepackage[solutions]{coursestyle}
+
+\setcourse{}{Systemic Risk}
+\setdocument{Week 7}{Solution set}
+\InputIfFileExists{solution_numbers.tex}{}{}
+
+\title{\textbf{Week 7: Tail risk and CoVaR}\\[4pt]\large Solution set}
+\author{Mathis Mourey\thanks{The Hague University of Applied Sciences (THUAS), The Hague, The Netherlands; Universit\'e Grenoble Alpes, Grenoble, France.}}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\noindent Worked solutions to the problem set of week 7. Equation numbers refer to the lecture notes. Numerical answers are computed from \texttt{week07\_data.xlsx}; final answers are highlighted.
+
+\problem{The quantile as an optimal reserve}{Chapter 2}{W7.2}{35 min}
+A firm holds a reserve $k$ against a loss $l$ with a continuous distribution. Each unit of reserve that is not needed costs $\kappa_h>0$. Each unit of loss above the reserve costs $\kappa_s>\kappa_h$. The expected cost is
+\[
+  C(k)=\kappa_h\,\mathbb E\left[\max(k-l,0)\right]+\kappa_s\,\mathbb E\left[\max(l-k,0)\right].
+\]
+\begin{parts}
+  \item Differentiate $C(k)$ and show that the optimal reserve satisfies $\Pr(l>k)=\kappa_h/(\kappa_h+\kappa_s)$.
+  \item With $r=-l$ and $c=-k$, write the cost as a multiple of an expected check loss. Which tail probability $q$ does the firm choose, and what is the name of the optimal reserve?
+  \item Let $\kappa_h=1$ and $\kappa_s=19$, and let $l$ be normal with mean $-0.2$ and standard deviation 3. Compute $q$ and $k$. Repeat for $\kappa_s=38$.
+  \item Ten observed losses are $-4,-2,-1,0,1,1,2,3,5,9$. Let $\kappa_h=1$ and $\kappa_s=3$. Compute the total cost for $k=2$, $k=3$ and $k=5$, and explain why $k=3$ is the minimiser.
+\end{parts}
+\begin{solution}
+\begin{parts}
+  \item The derivative of $\max(k-l,0)$ with respect to $k$ is 1 if $l<k$ and 0 if $l>k$. The derivative of $\max(l-k,0)$ is $-1$ if $l>k$ and 0 otherwise. Hence $C'(k)=\kappa_h\Pr(l<k)-\kappa_s\Pr(l>k)$. Setting this to zero and using $\Pr(l<k)=1-\Pr(l>k)$ gives $\boxed{\Pr(l>k)=\kappa_h/(\kappa_h+\kappa_s)}$. The second derivative, $(\kappa_h+\kappa_s)$ times the density of $l$ at $k$, is not negative.
+  \item Let $u=r-c=k-l$. The cost is $\kappa_hu$ if $u\ge0$ and $\kappa_s|u|$ if $u<0$. This is $(\kappa_h+\kappa_s)\,\chi_q(u)$ with $\bm{q=\kappa_h/(\kappa_h+\kappa_s)}$ (\EqCheck). The minimiser $c$ is the $q$-quantile of $r$ (\EqFoc), and the reserve $k=-c$ is \textbf{the VaR with tail probability $q$}. A VaR level therefore expresses a ratio of costs.
+  \item For $\kappa_s=19$, $q=1/20=\bm{\SolOneQA\%}$ and $k=-0.2+\SolOneZA\times3=\bm{\SolOneKA}$. For $\kappa_s=38$, $q=1/39=\bm{\SolOneQB\%}$ and $k=-0.2+\SolOneZB\times3=\bm{\SolOneKB}$. The reserve increases by much less than the cost of a shortfall.
+  \item The total costs are \SolOneCostTwo{} for $k=2$, \textbf{\SolOneCostThree} for $k=3$ and \SolOneCostFive{} for $k=5$. Here $q=1/4$ and $qT=2.5$. Just below $k=3$, three losses exceed the reserve, and a higher $k$ saves $3\times3=9$ and costs 7 per unit. Just above $k=3$, two losses exceed it, and a higher $k$ saves 6 and costs 8. The cost therefore falls before $k=3$ and rises after it. Because $qT$ is not an integer, the minimiser is unique.
+\end{parts}
+\end{solution}
+
+\problem{Gaussian CoVaR and two rankings}{Chapters 3 and 4}{W7.2}{40 min}
+Returns are jointly normal with means of zero, $\sigma_m=2\%$ and $q=5\%$. Institution A has $\sigma_A=2.5\%$ and $\rho_{Am}=0.8$. Institution B has $\sigma_B=6\%$ and $\rho_{Bm}=0.5$.
+\begin{parts}
+  \item Starting from the conditional distribution of $r_m$ given $r_i=x$, derive $CoVaR^{m\mid r_i=x}$ and $\Delta CoVaR_i$.
+  \item Compute VaR and $\Delta CoVaR$ of both institutions and rank them by each measure. Explain the difference.
+  \item Compute the slope $b_q$ of a quantile regression for each institution and verify the estimator of the notes.
+  \item Exchange the roles of institution and system. Compute $\Delta CoVaR^{\,i\mid m}$ and its ratio to $\Delta CoVaR_i$. What does the ratio show?
+\end{parts}
+\begin{solution}
+\begin{parts}
+  \item Given $r_i=x$, $r_m$ is normal with mean $(\rho_{im}\sigma_m/\sigma_i)x$ and standard deviation $\sigma_m\sqrt{1-\rho_{im}^2}$ (\EqDecomp). Its $q$-quantile is the mean minus $z_q$ times the standard deviation, so
+  \[
+    CoVaR^{m\mid r_i=x}=-\frac{\rho_{im}\sigma_m}{\sigma_i}x+z_q\sigma_m\sqrt{1-\rho_{im}^2}.
+  \]
+  With $x=-z_q\sigma_i$ for distress and $x=0$ for the median, the difference is $\boxed{\Delta CoVaR_i=z_q\,\rho_{im}\,\sigma_m}$.
+  \item The values are in percent.
+  \begin{center}\small
+  \begin{tabular}{@{}lrr@{}}
+  \toprule
+  & A & B \\
+  \midrule
+  $VaR_i=z_q\sigma_i$ & \SolTwoVaRA & \textbf{\SolTwoVaRB} \\
+  $\Delta CoVaR_i=z_q\rho_{im}\sigma_m$ & \textbf{\SolTwoDA} & \SolTwoDB \\
+  \bottomrule
+  \end{tabular}
+  \end{center}
+  B has the higher individual risk and A has the higher $\Delta CoVaR$. VaR depends on volatility and $\Delta CoVaR$ on correlation.
+  \item $b_q=\rho_{im}\sigma_m/\sigma_i$ is \textbf{\SolTwoBA} for A and \textbf{\SolTwoBB} for B. The median is zero, so \EqEst{} gives $\SolTwoBA\times\SolTwoVaRA=\SolTwoDA$ and $\SolTwoBB\times\SolTwoVaRB=\SolTwoDB$ up to rounding, as in (b).
+  \item By \EqReverse, the values are \textbf{\SolTwoRevA\%} for A and \textbf{\SolTwoRevB\%} for B. The ratios to the values in (b) are $\sigma_i/\sigma_m=\SolTwoRatioA$ and \SolTwoRatioB. They reflect only the volatilities. They do not show that the system affects the institutions more than the reverse.
+\end{parts}
+\end{solution}
+
+\problem{VaR, expected shortfall and a backtest}{Chapter 1}{W7.1}{50 min}
+Sheet \sheet{P3\_returns} contains 1,000 simulated daily returns of an institution (\texttt{r\_i}) and of the system (\texttt{r\_m}), in percent. Use days 1 to 500 for estimation and days 501 to 1,000 for the test, with $q=5\%$.
+\begin{parts}
+  \item Compute the historical VaR and ES of both series from the first 500 days.
+  \item Compute VaR and ES under a normal distribution with the mean and the standard deviation of the first 500 days.
+  \item Count the exceptions of both VaR forecasts in days 501 to 1,000 and apply the coverage test. State your decisions.
+  \item For which numbers of exceptions does the test not reject a model in 500 days? What do your results imply about the choice between the two methods?
+\end{parts}
+\begin{solution}
+\begin{parts}
+  \item The returns of the institution are in \texttt{B2:B501}. Enter VaR in cell F2 and ES in cell F3:
+  \begin{center}\small\texttt{=-PERCENTILE.INC(B2:B501,0.05)}\qquad\texttt{=-AVERAGEIF(B2:B501,"<="\&-F2)}\end{center}
+  Each tail contains \SolThreeITail{} observations. The results in percent are in the table under (b).
+  \item With $z_{0.05}=1.645$ and $\phi(z_{0.05})/0.05=2.063$, \EqVarnormal{} and \EqEsnormal{} give the normal values. The standard deviations are \SolThreeISd\% and \SolThreeMSd\%.
+  \begin{center}\small
+  \begin{tabular}{@{}lrrrrr@{}}
+  \toprule
+  & \multicolumn{2}{c}{Historical} & \multicolumn{2}{c}{Normal} & Historical \\
+  \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+  Series & VaR & ES & VaR & ES & ES/VaR \\
+  \midrule
+  Institution & \textbf{\SolThreeIVaR} & \textbf{\SolThreeIES} & \textbf{\SolThreeINorm} & \textbf{\SolThreeINormES} & \SolThreeIRatio \\
+  System & \textbf{\SolThreeMVaR} & \textbf{\SolThreeMES} & \textbf{\SolThreeMNorm} & \textbf{\SolThreeMNormES} & \SolThreeMRatio \\
+  \bottomrule
+  \end{tabular}
+  \end{center}
+  For both series, the normal model gives a higher VaR and a lower ES than the historical method. This is a sign of heavy tails: compared with a normal distribution of equal variance, moderate losses are less frequent and extreme losses are larger.
+  \item Count exceptions with \texttt{=COUNTIF(B502:B1001,"<"\&-F2)}. The expected number is 25. The test statistics follow from \EqKupiec, and the critical value is 3.84.
+  \begin{center}\small
+  \begin{tabular}{@{}llrrr@{}}
+  \toprule
+  Series & Method & Exceptions & $LR$ & $p$-value \\
+  \midrule
+  Institution & Historical & \SolThreeIX & \SolThreeILR & \SolThreeIP \\
+  Institution & Normal & \SolThreeIXn & \SolThreeILRn & \SolThreeIPn \\
+  System & Historical & \SolThreeMX & \SolThreeMLR & \SolThreeMP \\
+  System & Normal & \SolThreeMXn & \SolThreeMLRn & \SolThreeMPn \\
+  \bottomrule
+  \end{tabular}
+  \end{center}
+  \textbf{No model is rejected.}
+  \item The test does not reject for \textbf{\SolThreeLow{} to \SolThreeHigh} exceptions, that is, for shares between 3.4\% and 7\%. It has little power in a sample of this size. The absence of a rejection does not show that both models are correct. They cannot both be, because their ES differ. The coverage test examines only the number of exceptions and not their size, so it cannot detect that the normal model understates the losses beyond VaR.
+\end{parts}
+\end{solution}
+
+\problem{CoVaR by quantile regression}{Chapter 3}{W7.2}{50 min}
+Use all 1,000 observations of sheet \sheet{P3\_returns} and $q=5\%$. The returns were simulated from a bivariate Student distribution with 4 degrees of freedom and a correlation of 0.6.
+\begin{parts}
+  \item Compute the least squares line of $r_m$ on $r_i$. Then minimise the sum of check losses with Solver, starting from the least squares values. Report $\hat a_q$, $\hat b_q$ and the minimum.
+  \item How many observations lie below the line? Compare with the expected number.
+  \item Compute VaR and the median of the institution, CoVaR in both states and $\Delta CoVaR$.
+  \item Compute the Gaussian $\Delta CoVaR$ and explain the difference with the help of the two factors of the estimator.
+\end{parts}
+\begin{solution}
+\begin{parts}
+  \item Least squares gives a constant of \SolFourOlsA{} and a slope of \SolFourOls{} (\texttt{INTERCEPT}, \texttt{SLOPE}). Place $a$ and $b$ in H2 and H3, the residuals \texttt{=C2-\$H\$2-\$H\$3*B2} in column D and the check losses \texttt{=D2*(0.05-(D2<0))} in column E. Minimise \texttt{=SUM(E2:E1001)} by changing H2 and H3, with the GRG method and without the restriction to positive variables. The result is $\hat a_q=\bm{\SolFourA}$, $\hat b_q=\bm{\SolFourB}$ and a minimum of \textbf{\SolFourLoss}. The objective has kinks, so Solver can stop slightly above the minimum. Start it again from its last result. Small differences in the third digit are acceptable.
+  \item \textbf{\SolFourBelow} observations lie below the line, against an expected number of 50. The line passes through observations, which are not counted as below.
+  \item $VaR_i=\SolFourVaR\%$ and $\mathrm{med}(r_i)=\SolFourMed\%$. By \EqCondq{} and \EqCovar, CoVaR is $-(\hat a_q-\hat b_q\times\SolFourVaR)=\bm{\SolFourCoD\%}$ in distress and \textbf{\SolFourCoM\%} in the median state. The difference is $\Delta CoVaR_i=\bm{\SolFourD\%}$, as in \EqEst: $\SolFourB\times(\SolFourMed+\SolFourVaR)$.
+  \begin{center}\includegraphics[width=0.66\linewidth]{figures/sol_p4.pdf}\end{center}
+  \item With $\hat\rho_{im}=\SolFourRho$ and $\hat\sigma_m=\SolFourSm\%$, \EqGauss{} gives \textbf{\SolFourGauss\%}. Both factors are smaller in the quantile regression. The slope is \SolFourB{} instead of \SolFourOls. The distance between median and VaR is \SolFourDist\% instead of $1.645\times\SolFourSdi=\SolFourZs\%$. The second difference is typical of a heavy-tailed distribution at $q=5\%$, as in Problem 3. The first one is partly due to sampling error, which is about twice as large for the 5\% slope as for least squares (\EqRel).
+\end{parts}
+\end{solution}
+
+\problem{What CoVaR does not say}{Chapter 4}{W7.3}{25 min}
+A newspaper writes: ``The $\Delta CoVaR$ of Bank X is the highest in the country. Bank X is therefore the main source of systemic risk, and its capital requirement should be raised.''
+\begin{parts}
+  \item Specify two processes for $(r_i,r_m)$ with normal shocks. In the first, the bank affects the system, and in the second, the system affects the bank. Choose the parameters so that both have the same standard deviations and the same correlation.
+  \item Show that $\Delta CoVaR_i$ is the same in both processes. What would a higher capital requirement for Bank X achieve in each case?
+  \item Name two kinds of evidence that would help to distinguish the processes.
+  \item Rewrite the statement of the newspaper in one or two sentences so that it is correct.
+\end{parts}
+\begin{solution}
+\begin{parts}
+  \item \emph{Process 1.} $r_i=\eta$ and $r_m=b\,r_i+u$, with $b=\rho_{im}\sigma_m/\sigma_i$, $\mathrm{Var}(\eta)=\sigma_i^2$ and $\mathrm{Var}(u)=\sigma_m^2(1-\rho_{im}^2)$. \emph{Process 2.} $r_m=\xi$ and $r_i=c\,r_m+v$, with $c=\rho_{im}\sigma_i/\sigma_m$, $\mathrm{Var}(\xi)=\sigma_m^2$ and $\mathrm{Var}(v)=\sigma_i^2(1-\rho_{im}^2)$. The shocks are independent. In both processes, the standard deviations are $\sigma_i$ and $\sigma_m$ and the covariance is $\rho_{im}\sigma_i\sigma_m$.
+  \item Both processes are jointly normal with the same means, variances and covariance, so the joint distribution is identical. $\Delta CoVaR_i$ depends only on this distribution and equals $z_q\rho_{im}\sigma_m$ in \textbf{both} cases (\EqGauss). In process 1, more capital makes distress of Bank X less likely and \textbf{reduces} system losses. In process 2, it protects Bank X, but system losses are \textbf{unchanged}, because they do not originate in the bank.
+  \item Examples are balance sheet data on the exposures of other banks to Bank X (week 5), the reaction of other banks to news that concerns only Bank X, such as an operational loss, and the order of events in data of high frequency. Correlations of weekly returns are not sufficient. The share of Bank X in the index should also be removed (\EqMech).
+  \item A correct version is: ``When Bank X has large losses, the banking system tends to have large losses as well, more than for any other bank in the country. This association does not show whether Bank X causes the losses of the system or responds to the same shocks.'' A confidence interval for the ranking should be added.
+\end{parts}
+\end{solution}
+
+
+\end{document}

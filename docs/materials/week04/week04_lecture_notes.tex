@@ -1,0 +1,443 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{coursestyle}
+\setcourse{}{Systemic Risk}
+\setdocument{Week 4}{Lecture notes}
+\InputIfFileExists{numbers.tex}{}{}
+\InputIfFileExists{theory_numbers.tex}{}{}
+
+\title{\textbf{Week 4: Fire sales and liquidity spirals}\\[4pt]\large Lecture notes}
+\author{Mathis Mourey\thanks{The Hague University of Applied Sciences (THUAS), The Hague, The Netherlands; Universit\'e Grenoble Alpes, Grenoble, France.}}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{objectives}
+By the end of this week, you will be able to:
+\begin{enumerate}[label={W4.\arabic*},leftmargin=3.8em]
+  \item derive asset sales under a leverage target and the multiplier of a price spiral (Bloom: Analyse; serves CLO2);
+  \item compute fire-sale losses in a system with many banks and assets (Bloom: Apply; serves CLO3);
+  \item compare banks by their contribution to aggregate vulnerability (Bloom: Analyse; serves CLO5).
+\end{enumerate}
+\end{objectives}
+
+\paragraph{Prerequisites.}
+Week 1 derived the effect of an asset loss on leverage (week 1, eq.~(2.6)). Week 3 introduced a sale discount $\kappa$ and took it as given (week 3, eq.~(2.4)). This week derives the discount from the volume of sales. Chapter 4 uses matrix products and diagonal matrices.
+
+\paragraph{Notation.}
+\Cref{tab:notation} lists the symbols of the week. Bold capitals denote matrices and bold lower-case letters denote column vectors. A prime denotes a transpose for a matrix or a vector, and a value after the shock for a scalar.
+
+\begin{table}[H]
+\centering\small
+\caption{Notation introduced in week 4.}\label{tab:notation}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Symbol & Meaning & Unit or domain \\
+\midrule
+$s,\ \bm s$ & Proportional loss on an asset, vector over assets & ratio \\
+$Q$ & Value of assets sold & currency \\
+$\psi,\ \bm\Psi$ & Price impact: proportional price fall per unit sold; diagonal matrix & 1/currency \\
+$\delta_0,\ \delta$ & Initial and total proportional price fall & ratio \\
+$m,\ m'$ & Margin before and after the shock & ratio \\
+$\xi$ & Sensitivity of the margin to the price fall & ratio \\
+$K$ & Number of assets & integer \\
+$\bm W=(w_{ik})$ & Portfolio weights, banks in rows and assets in columns & share \\
+$\bm A,\ \bm B$ & Diagonal matrices of assets $A_i$ and of $\ell_i-1$ & currency; ratio \\
+$\bm E$ & Vector of equity & currency \\
+$H_k$ & Total holdings of asset $k$ in the system & currency \\
+$AV$ & Aggregate vulnerability & share of equity \\
+$SY_i,\ IV_i$ & Systemicness and indirect vulnerability of bank $i$ & share of equity \\
+$\nu_i$ & Linkage of bank $i$ & ratio \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{Leverage targeting}\label{sec:ch1}
+Week 1 showed that leverage rises after a loss if the bank does nothing. This chapter supposes that the bank reacts and derives the assets that it must sell.
+
+\begin{definition}[Leverage target]\label{def:target}
+A bank has a leverage target $\ell$ if it adjusts its balance sheet after each shock so that assets divided by equity return to $\ell$.
+\end{definition}
+
+A target can come from regulation, from an internal risk limit or from creditors. \citet{adrianshin2010} document that financial intermediaries adjust their balance sheets actively. For investment banks, they find that leverage is even procyclical: it rises when assets grow. A constant target is therefore a cautious assumption about the strength of the reaction.
+
+\begin{assumption}[Adjustment by sales]\label{ass:sales}
+The bank restores its target by selling assets and repaying debt with the proceeds. It does not issue equity. Equity remains positive after the shock.
+\end{assumption}
+
+\subsection{Sales after a loss}
+Before the shock, assets are $A=\ell E$. The assets lose a proportion $s$. By week 1, assets become $(1-s)A$ and equity becomes $E-sA$. The sale of assets at their current price does not change equity, because debt falls by the same amount. The bank therefore needs total assets of $\ell(E-sA)$ to restore the target. The amount to be sold is the difference:
+\begin{equation}\label{eq:sales1}
+  Q=(1-s)A-\ell(E-sA).
+\end{equation}
+We expand the product and use $\ell E=A$:
+\begin{align}
+  Q&=A-sA-A+\ell sA\notag\\
+  &=(\ell-1)\,s\,A.\label{eq:sales}
+\end{align}
+The product $sA$ is the loss in units of currency. Each unit of loss leads to $\ell-1$ units of sales.
+
+The same expression holds for a gain ($s<0$). The bank then buys $(\ell-1)|s|A$. Its demand for assets rises when prices rise and falls when prices fall. An ordinary investor who rebalances a portfolio behaves in the opposite way.
+
+\subsection{How much of the balance sheet is sold}
+Dividing \eqref{eq:sales} by assets after the shock gives the proportion of the portfolio that is sold:
+\begin{equation}\label{eq:propsold}
+  \frac{Q}{(1-s)A}=\frac{(\ell-1)s}{1-s}.
+\end{equation}
+Sales cannot exceed the assets held. The ratio is at most one if $(\ell-1)s\le1-s$, that is, if $s\le1/\ell$. This is the condition that equity is not negative (week 1, eq.~(2.5)). A solvent bank can therefore always restore its target by selling assets, if their price does not react.
+
+\begin{keyresult}[Key result 1: sales under a leverage target]
+A bank that restores its leverage target after a proportional loss $s$ sells assets worth
+\begin{equation*}
+  Q=(\ell-1)\,s\,A .
+\end{equation*}
+\end{keyresult}
+
+\paragraph{Reading the formula.}
+Sales are the product of three factors: the size of the bank $A$, the size of the shock $s$ and the ratio of debt to equity $\ell-1$. For a bank without debt, $\ell=1$ and nothing is sold. For $\ell=2$, sales equal the loss. For a leverage of 20, common in banking, a loss of one unit leads to sales of 19 units. The reason is that equity supports $\ell$ units of assets. When one unit of equity is lost, $\ell$ units of assets lose their support, and one of them has already disappeared through the loss itself.
+
+\begin{illustration}\label{ill:sales}
+Let $A=100$, $\ell=10$ and $s=1\%$. Equity falls from 10 to 9 and assets from 100 to 99. The target requires assets of 90, so the bank sells $9=(10-1)\times0.01\times100$. After a loss of 10\%, equity is zero and the bank must sell all its remaining assets, $9\times0.10\times100=90$.
+\end{illustration}
+
+\begin{checkpoint}
+How much does the bank sell if half of the adjustment comes from new equity? Which banks react more strongly to the same proportional shock?
+\end{checkpoint}
+
+% =====================================================================
+\section{Price impact and the spiral multiplier}\label{sec:ch2}
+Chapter 1 assumed that sales do not move the price. This chapter removes the assumption. Sales then lower the price, the lower price causes a further loss, and the loss causes further sales.
+
+\subsection{Price impact}
+\begin{definition}[Price impact]\label{def:impact}
+The price impact $\psi$ of an asset is the proportional fall in its price caused by the sale of one unit of currency of the asset.
+\end{definition}
+
+\begin{assumption}[Linear impact]\label{ass:linear}
+The sale of an amount $Q$ lowers the price by the proportion $\psi Q$, and $\psi$ does not depend on $Q$.
+\end{assumption}
+
+The price falls because buyers require compensation for holding a larger quantity, or because the best-informed buyers are themselves short of funds. A small $\psi$ describes a liquid market. The parameter gives a content to the discount of week 3. A seller obtained $\theta/(1+\kappa)$ per unit there. With linear impact the seller obtains $\theta(1-\psi Q)$, so $\kappa\approx\psi Q$ for a small discount. The discount is now the same for all sellers and depends on what all of them sell.
+
+\subsection{The spiral with one bank and one asset}
+Let an exogenous shock lower the price by a proportion $\delta_0$, and let $\delta$ be the total fall after all adjustments. By \eqref{eq:sales}, a bank that suffers the total loss $\delta A$ sells $(\ell-1)A\delta$. These sales lower the price by $\psi(\ell-1)A\delta$. The total fall is the sum of the exogenous part and the part caused by sales:
+\begin{equation}\label{eq:fixed}
+  \delta=\delta_0+\psi(\ell-1)A\,\delta .
+\end{equation}
+The unknown $\delta$ appears on both sides. Collecting the terms in $\delta$ gives $\delta\,[1-\psi(\ell-1)A]=\delta_0$, and therefore
+\begin{equation}\label{eq:mult}
+  \delta=\frac{\delta_0}{1-\psi(\ell-1)A}\qquad\text{if }\ \psi(\ell-1)A<1 .
+\end{equation}
+
+\subsection{The spiral as a sequence of rounds}
+Equation \eqref{eq:mult} gives the final outcome. The same result follows from the sequence of adjustments, which shows the role of the condition. Write $\omega=\psi(\ell-1)A$. The shock lowers the price by $\delta_0$ in round 0. The resulting sales lower it by $\omega\delta_0$ in round 1. This second fall causes new sales and a fall of $\omega^2\delta_0$ in round 2, and so on. The total is a geometric series:
+\begin{equation}\label{eq:series}
+  \delta=\delta_0\left(1+\omega+\omega^2+\dots\right)=\frac{\delta_0}{1-\omega}\qquad\text{for }\omega<1 .
+\end{equation}
+The ratio $\omega$ is the price fall caused by the sales that follow a price fall of one. If $\omega<1$, each round is smaller than the previous one and the spiral ends. If $\omega\ge1$, each round is at least as large as the previous one. The linear model then has no finite solution. In practice, the price falls until an investor without a leverage target buys the asset, or until the bank fails.
+
+\subsection{Many banks and one asset}
+Suppose now that $N$ banks hold the asset, with holdings $A_i$ and targets $\ell_i$. Each suffers the total price fall $\delta$ and sells $(\ell_i-1)A_i\delta$. The price reacts to the sum of all sales, so \eqref{eq:fixed} becomes
+\begin{equation}\label{eq:manybanks}
+  \delta=\delta_0+\psi\sum_{i=1}^N(\ell_i-1)A_i\,\delta\quad\Rightarrow\quad\delta=\frac{\delta_0}{1-\sum_i\omega_i},\qquad\omega_i=\psi(\ell_i-1)A_i .
+\end{equation}
+The contributions $\omega_i$ add up in the denominator. A bank that considers only its own sales would expect the multiplier $1/(1-\omega_i)$, which is close to one if the bank is small. The actual multiplier depends on the sum. With ten identical banks and $\omega_i=0.08$, each bank expects a multiplier of 1.09, whereas the system has a multiplier of 5. The difference is an externality of the type studied in week 1: each bank ignores the losses that its sales impose on the others.
+
+\begin{keyresult}[Key result 2: the spiral multiplier]
+With a leverage target $\ell$ and linear price impact $\psi$, an initial price fall $\delta_0$ leads to
+\begin{equation*}
+  \delta=\frac{\delta_0}{1-\psi(\ell-1)A}\quad\text{if}\quad\ell<\ell^{c}=1+\frac{1}{\psi A}.
+\end{equation*}
+For $\ell\ge\ell^c$, the spiral does not converge.
+\end{keyresult}
+
+\paragraph{Reading the formula.}
+The multiplier depends on the product of leverage, holdings and price impact. It equals one if any of the three channels is closed: no debt, no holdings or a perfectly liquid market. It is a convex function of leverage and has no upper bound as $\ell$ approaches $\ell^c$. A small increase in leverage therefore has a small effect in a system with low leverage and a large effect in a system close to the critical value. For a system of banks with the same target, the holdings $A$ in the formula are the sum of their holdings, by \eqref{eq:manybanks}. \Cref{fig:spiral} shows the rounds and the multiplier.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/theory_spiral.pdf}
+\caption{Left: cumulative price fall by round for $\delta_0=1\%$, $A=100$, $\ell=10$ and $\psi=0.0005$; the dashed line is the limit \eqref{eq:mult}. Right: multiplier as a function of leverage; the dashed line is the critical leverage $\ell^c$ and the dot marks $\ell=10$.}\label{fig:spiral}
+\end{figure}
+
+\begin{illustration}\label{ill:mult}
+Take the bank of Illustration~\ref{ill:sales} and $\psi=0.0005$ per unit sold. The first sale of 9 lowers the price by 0.45\%, so $\omega=0.45$. The next rounds add 0.20\% and 0.09\%. The multiplier is $1/(1-0.45)\approx\ToyMult$ and the total fall is \ToyTotal\%. The critical leverage is $1+1/(0.0005\times100)=\ToyCritL$. At $\ell=19$, $\omega=0.9$ and the multiplier would be 10.
+\end{illustration}
+
+\begin{checkpoint}
+What does $\psi(\ell-1)A\ge1$ mean economically? Two identical banks merge into one. Does the multiplier of the system change?
+\end{checkpoint}
+
+% =====================================================================
+\section{Margins and funding liquidity}\label{sec:ch3}
+In chapters 1 and 2, the leverage target is constant. This chapter studies investors whose leverage is limited by their creditors, and a limit that tightens when prices fall.
+
+\subsection{The margin constraint}
+\begin{definition}[Margin]\label{def:margin}
+The margin $m$ is the share of the value of a position that an investor must finance with equity. The rest can be borrowed against the asset.
+\end{definition}
+
+An investor with equity $E$ and a position $A$ must satisfy $mA\le E$. The largest position and the largest leverage are
+\begin{equation}\label{eq:margin}
+  A\le\frac Em,\qquad\ell^{\max}=\frac1m .
+\end{equation}
+A margin of 10\% permits a leverage of 10. If the constraint binds, the investor behaves exactly like a bank with a leverage target $\ell=1/m$.
+
+\begin{definition}[Market and funding liquidity]\label{def:liquidity}
+Market liquidity is the ease with which an asset can be sold without a price fall, and is high if $\psi$ is low. Funding liquidity is the ease with which an investor can borrow against the asset, and is high if $m$ is low.
+\end{definition}
+
+Creditors set the margin to protect themselves against a fall in the value of the collateral. A common rule sets it equal to a loss that is exceeded with a small probability. If returns are normal with volatility $\sigma$, this gives $m=\Phi^{-1}(0.99)\,\sigma\approx2.33\,\sigma$ for a probability of 1\%. The margin then rises whenever volatility rises. \citet{brunnermeier2009} show how this rule links the two forms of liquidity.
+
+\subsection{Sales when the margin rises}
+Let the constraint bind before the shock, $A=E/m$. The asset loses a proportion $s$, and the margin rises from $m$ to $m'$. The largest position after the shock is $(E-sA)/m'$. The investor must sell
+\begin{equation}\label{eq:qmargin}
+  Q=(1-s)A-\frac{E-sA}{m'} .
+\end{equation}
+To separate the two causes, we subtract and add $(E-sA)/m$:
+\begin{equation}\label{eq:split1}
+  Q=\left[(1-s)A-\frac{E-sA}{m}\right]+(E-sA)\left(\frac1m-\frac1{m'}\right).
+\end{equation}
+The bracket is the expression \eqref{eq:sales1} with $\ell=1/m$, so it equals $(1/m-1)sA$ by \eqref{eq:sales}. The result is
+\begin{equation}\label{eq:split}
+  Q=\underbrace{\left(\frac1m-1\right)sA}_{\text{loss}}+\underbrace{(E-sA)\left(\frac1m-\frac1{m'}\right)}_{\text{margin}}.
+\end{equation}
+The second term is positive even if $s=0$. An increase in margins alone forces sales, without any loss.
+
+\subsection{Two spirals}
+Suppose that the margin increases with the price fall, $m'=m+\xi\delta$ with $\xi\ge0$. For a small $\delta$, a first-order approximation gives $1/m-1/m'\approx\xi\delta/m^2$. The margin term of \eqref{eq:split} is then approximately $E\xi\delta/m^2$. Since $A=E/m$ and $\ell=1/m$, this equals $\xi\ell A\delta$. Total sales are $[(\ell-1)+\xi\ell]A\delta$, and the argument that led to \eqref{eq:mult} gives
+\begin{equation}\label{eq:multmargin}
+  \delta\approx\frac{\delta_0}{1-\psi A\left[(\ell-1)+\xi\ell\right]} .
+\end{equation}
+
+\begin{definition}[Loss spiral and margin spiral]\label{def:spirals}
+In a loss spiral, a price fall reduces equity and forces sales at constant leverage. In a margin spiral, a price fall raises margins and forces sales at constant equity.
+\end{definition}
+
+\begin{keyresult}[Key result 3: loss and margin spirals]
+An investor at the margin constraint sells
+\begin{equation*}
+  Q=\left(\frac1m-1\right)sA+(E-sA)\left(\frac1m-\frac1{m'}\right).
+\end{equation*}
+If margins react to prices, both spirals add up in the denominator of the multiplier \eqref{eq:multmargin}.
+\end{keyresult}
+
+\paragraph{Reading the formula.}
+The first term reacts to the size of the loss, and the second to the change in the terms of credit. With $m'=m$ the second term is zero and chapter 2 applies. The margin term is large when margins are low before the shock, because $1/m$ is then very sensitive to $m$: an increase from 2\% to 3\% reduces the largest leverage from 50 to 33, whereas an increase from 20\% to 21\% reduces it from 5 to 4.8. Low margins in calm periods thus permit high leverage and prepare large sales. Since the two spirals add up in the denominator, and not in the multiplier itself, their joint effect exceeds the sum of the separate effects. \Cref{fig:margin} compares sales with and without the reaction of the margin.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\linewidth]{figures/theory_margin.pdf}
+\caption{Sales after a loss for $A=100$ and an initial margin of 10\%, with a constant margin and with a margin that rises by half of the loss ($\xi=0.5$).}\label{fig:margin}
+\end{figure}
+
+\begin{illustration}\label{ill:margin}
+Let $A=100$, $m=10\%$ and $E=10$. A loss of 1\% leaves equity of 9. At a constant margin, sales are 9. If the margin rises to 12\%, the second term is $9\times(10-8.33)=\ToyMarg$, and sales rise to \ToyQm. In this case, 15 of the 24 units are sold because of the margin and only 9 because of the loss. With $\psi=0.0005$ and $\xi=0.5$, the multiplier \eqref{eq:multmargin} is $1/(1-0.05\times14)\approx\ToyMultM$, against \ToyMult{} without the reaction of the margin.
+\end{illustration}
+
+\begin{checkpoint}
+In the illustration, which share of sales comes from the loss and which from the margin? Why do higher margins in calm periods reduce the margin spiral?
+\end{checkpoint}
+
+% =====================================================================
+\section{Fire sales with many banks}\label{sec:ch4}
+The previous chapters used one investor and one asset. This chapter extends the argument to $N$ banks and $K$ assets, following \citet{greenwood2015}. It measures the vulnerability of the system and the contribution of each bank.
+
+\subsection{Portfolios and direct losses}
+Bank $i$ invests a share $w_{ik}$ of its assets $A_i$ in asset $k$, with $\sum_kw_{ik}=1$. The matrix $\bm W$ has $N$ rows and $K$ columns. Asset $k$ loses the proportion $s_k$. The proportional loss of bank $i$ is the weighted average $\sum_kw_{ik}s_k$, which is element $i$ of $\bm W\bm s$. In units of currency, the direct losses of all banks are
+\begin{equation}\label{eq:direct}
+  \bm A\bm W\bm s,\qquad \bm A=\operatorname{diag}(A_1,\dots,A_N).
+\end{equation}
+
+\subsection{Sales and prices}
+By \eqref{eq:sales}, bank $i$ sells $\ell_i-1$ units per unit of loss. With $\bm B=\operatorname{diag}(\ell_1-1,\dots,\ell_N-1)$, the vector of sales by bank is $\bm B\bm A\bm W\bm s$.
+
+\begin{assumption}[Proportional sales]\label{ass:prop}
+Each bank sells its assets in proportion to its portfolio weights. No bank defaults, and the adjustment takes place in one round.
+\end{assumption}
+
+Bank $i$ thus sells the share $w_{ik}$ of its total sales in asset $k$. The sum over banks is $\sum_iw_{ik}(\cdot)_i$, which corresponds to multiplication by $\bm W'$:
+\begin{equation}\label{eq:salesasset}
+  \text{sales by asset}=\bm W'\bm B\bm A\bm W\bm s .
+\end{equation}
+The dimensions confirm the order of the product: $(K\times N)(N\times N)(N\times N)(N\times K)(K\times1)$ gives a vector of length $K$. Linear price impact, asset by asset, gives the price falls
+\begin{equation}\label{eq:falls}
+  \text{price falls}=\bm\Psi\bm W'\bm B\bm A\bm W\bm s,\qquad\bm\Psi=\operatorname{diag}(\psi_1,\dots,\psi_K).
+\end{equation}
+
+\subsection{Second-round losses}
+The price falls cause losses for every bank that holds the assets, whether or not it sold them. Applying \eqref{eq:direct} to the new price falls gives the vector of second-round losses:
+\begin{equation}\label{eq:second}
+  \bm A\bm W\bm\Psi\bm W'\bm B\bm A\bm W\bm s .
+\end{equation}
+
+\begin{definition}[Aggregate vulnerability]\label{def:av}
+Aggregate vulnerability is the sum of second-round losses divided by the equity of the system:
+\begin{equation}\label{eq:av}
+  AV=\frac{\bm1'\bm A\bm W\bm\Psi\bm W'\bm B\bm A\bm W\bm s}{\bm1'\bm E}.
+\end{equation}
+\end{definition}
+
+The measure excludes direct losses. It answers the question: which share of the equity of the system is lost because banks react to the shock?
+
+\begin{definition}[Indirect vulnerability]\label{def:iv}
+The indirect vulnerability of bank $i$, $IV_i$, is element $i$ of \eqref{eq:second} divided by the equity $E_i$ of the bank.
+\end{definition}
+
+\subsection{The contribution of each bank}
+The numerator of \eqref{eq:av} can be read as a sum over sellers. Let $H_k=\sum_jA_jw_{jk}$ be the total holdings of asset $k$, which is element $k$ of $\bm1'\bm A\bm W$. Bank $i$ sells $(\ell_i-1)A_i(\bm w_i'\bm s)$ in total, where $\bm w_i'$ is row $i$ of $\bm W$, and a share $w_{ik}$ of it in asset $k$. The price of asset $k$ falls by $\psi_kw_{ik}(\ell_i-1)A_i(\bm w_i'\bm s)$, and this fall affects holdings of $H_k$. Summing over assets and dividing by the equity of the system gives the contribution of bank $i$.
+
+\begin{definition}[Systemicness]\label{def:sy}
+The systemicness of bank $i$ is its contribution to aggregate vulnerability through its own sales:
+\begin{equation}\label{eq:sy}
+  SY_i=\frac{A_i}{\bm1'\bm E}\,(\ell_i-1)\,(\bm w_i'\bm s)\,\nu_i,\qquad \nu_i=\sum_{k=1}^Kw_{ik}\psi_kH_k .
+\end{equation}
+The factor $\nu_i$ is the linkage of bank $i$.
+\end{definition}
+
+The contributions add up to the total, $\sum_iSY_i=AV$, because every sale has exactly one seller.
+
+\begin{keyresult}[Key result 4: aggregate vulnerability and systemicness]
+\begin{equation*}
+  AV=\sum_{i=1}^NSY_i,\qquad SY_i=\underbrace{\frac{A_i}{\bm1'\bm E}}_{\text{size}}\times\underbrace{(\ell_i-1)}_{\text{leverage}}\times\underbrace{(\bm w_i'\bm s)}_{\text{exposure}}\times\underbrace{\sum_kw_{ik}\psi_kH_k}_{\text{linkage}} .
+\end{equation*}
+\end{keyresult}
+
+\paragraph{Reading the formula.}
+The four factors multiply, so a bank is systemic only if none of them is close to zero. A large bank that holds none of the shocked assets does not sell and contributes nothing. A bank with a large exposure contributes little if its assets are liquid (small $\psi_k$) or if nobody else holds them (small $H_k$). The linkage $\nu_i$ is the loss suffered by the whole system per unit of currency that bank $i$ sells. It captures the interaction between portfolios: selling a widely held, illiquid asset does the most damage.
+
+Systemicness and vulnerability are different properties. $SY_i$ measures the losses that bank $i$ causes, and $IV_i$ the losses that it suffers from all sales. A bank without exposure to the shock has $SY_i=0$, but $IV_i>0$ if it holds an asset that others sell. This is contagion in the sense of week 1, without any contract between the banks.
+
+
+\begin{illustration}\label{ill:av}
+Two banks have $A=(100,80)$ and $E=(10,5)$, so that $\ell=(10,16)$. The weights are $\bm w_1'=(0.6,0.4)$ and $\bm w_2'=(0.2,0.8)$. Asset 1 loses 5\%, and $\psi=(0.0002,0.0005)$. Direct losses are $100\times3\%=3$ and $80\times1\%=0.8$. Sales are $9\times3=\ToyQone$ and $15\times0.8=\ToyQtwo$. Sales by asset are $0.6\times27+0.2\times12=\ToySaleOne$ and $0.4\times27+0.8\times12=\ToySaleTwo$, and prices fall by \ToyFallOne\% and \ToyFallTwo\%. Second-round losses are \ToyLossOne{} and \ToyLossTwo, so $AV\approx\ToyAV\%$. Bank 1 contributes \ToySysOne\% and bank 2 contributes \ToySysTwo\%. The indirect vulnerabilities are \ToyIVone\% and \ToyIVtwo\%. The price of asset 2, which was not shocked, falls more in the second round than that of asset 1. Bank 2 causes less damage than bank 1 and suffers more.
+\end{illustration}
+
+\subsection{Repeated rounds}
+Aggregate vulnerability stops after one round of sales. The price falls of \eqref{eq:falls} would lead to further sales, as in chapter 2. Let $\bm M=\bm\Psi\bm W'\bm B\bm A\bm W$, a matrix of dimension $K\times K$ that maps the price falls of one round into those of the next. The total price falls $\bm f$ satisfy the matrix form of \eqref{eq:fixed}:
+\begin{equation}\label{eq:rounds}
+  \bm f=\bm s+\bm M\bm f\quad\Rightarrow\quad\bm f=(\bm I-\bm M)^{-1}\bm s=\bm s+\bm M\bm s+\bm M^2\bm s+\dots
+\end{equation}
+The series converges if the largest eigenvalue of $\bm M$ in absolute value is below one. This eigenvalue takes the place of $\omega$. With one bank and one asset, $\bm M$ is the number $\psi(\ell-1)A$ and \eqref{eq:rounds} is \eqref{eq:mult}. For the system of Illustration~\ref{ill:av}, the largest eigenvalue is \ToyRadius, and the total price falls are \ToyFullOne\% and \ToyFullTwo\%, instead of 5\% and 0\% for the shock alone. Week 6 uses the same condition for the propagation of distress in networks.
+
+\subsection{Does diversification reduce fire-sale losses?}
+Consider two banks with equal assets $A$ and two assets, of which only the first is shocked, by $s$. We compare two systems.
+
+In the \emph{specialised} system, bank 1 holds only asset 1 and bank 2 holds only asset 2. Bank 1 sells $(\ell_1-1)sA$ of asset 1, whose price falls by $\psi_1(\ell_1-1)sA$. The holdings of asset 1 are $A$, so the second-round loss is
+\begin{equation}\label{eq:special}
+  \psi_1(\ell_1-1)\,s\,A^2 .
+\end{equation}
+In the \emph{diversified} system, each bank holds half of its portfolio in each asset. Bank $i$ loses $sA/2$ and sells $(\ell_i-1)sA/2$, one half in each asset. The sales of each asset are
+\begin{equation}\label{eq:divsales}
+  \frac12\left[\frac{(\ell_1-1)sA}{2}+\frac{(\ell_2-1)sA}{2}\right]=\frac{(\bar\ell-1)sA}{2},\qquad\bar\ell=\frac{\ell_1+\ell_2}{2}.
+\end{equation}
+The price of asset $k$ falls by $\psi_k(\bar\ell-1)sA/2$, and the holdings of each asset are again $A$. With $\bar\psi=(\psi_1+\psi_2)/2$, the sum over both assets is
+\begin{equation}\label{eq:diverse}
+  \bar\psi\,(\bar\ell-1)\,s\,A^2 .
+\end{equation}
+If both banks have the same leverage and both assets the same price impact, \eqref{eq:special} and \eqref{eq:diverse} are equal. Diversification then changes who bears the losses and not their total. It halves the direct loss of the most exposed bank, which makes default less likely, and it exposes the second bank, which was isolated before. If the characteristics differ, diversification replaces those of the shocked bank and asset by averages. It reduces fire-sale losses if the shock hits an illiquid asset or a highly leveraged bank, and increases them in the opposite case.
+
+As an example, let $A=100$, $s=2\%$, $\ell=(20,10)$ and $\psi=(0.0001,0.0005)$. The specialised system loses $0.0001\times19\times0.02\times100^2=\ToySpec$ in the second round. In the diversified system, $\bar\psi=0.0003$ and $\bar\ell=15$, and the loss is \ToyDiv. Diversification increases the loss here, because it leads banks to sell the illiquid asset 2 after a shock to the liquid asset 1. It still halves the direct loss of bank 1, from 40\% to 20\% of its equity. A supervisor who looks only at individual banks would record an improvement, whereas the system as a whole has become more vulnerable in the second round.
+
+\begin{checkpoint}
+Can a bank without a direct loss suffer an indirect one? Which of the four factors could a regulator change most easily?
+\end{checkpoint}
+
+\begin{summarybox}
+\begin{tabularx}{\linewidth}{@{}Xl@{}}
+Sales under a leverage target & \eqref{eq:sales} \\
+Spiral multiplier, series form, many banks & \eqref{eq:mult}, \eqref{eq:series}, \eqref{eq:manybanks} \\
+Margin constraint & \eqref{eq:margin} \\
+Sales caused by the loss and by the margin & \eqref{eq:split} \\
+Multiplier with both spirals & \eqref{eq:multmargin} \\
+Direct losses, sales and price falls & \eqref{eq:direct}, \eqref{eq:salesasset}, \eqref{eq:falls} \\
+Second-round losses and aggregate vulnerability & \eqref{eq:second}, \eqref{eq:av} \\
+Systemicness and its four factors & \eqref{eq:sy} \\
+Repeated rounds in matrix form & \eqref{eq:rounds} \\
+Specialised and diversified systems & \eqref{eq:special}, \eqref{eq:diverse} \\
+\end{tabularx}
+\end{summarybox}
+
+% =====================================================================
+\section{Study case: common sovereign exposures of European banks}\label{sec:case}
+
+\subsection{The question}
+Large European banks hold the debt of the same governments. A macroprudential authority wants to know which of them matter most for the others if the price of this debt falls. The question is: which banks would transmit the largest losses to others if sovereign bond prices fell and banks restored their leverage? Chapter 4 supplies the measure, and the four factors of \eqref{eq:sy} explain the ranking.
+
+\subsection{Data}
+The balance sheet data are real. Sheet \sheet{Case} of \texttt{week04\_data.xlsx} contains the \CaseBanks{} banks with the largest leverage exposure in the EU-wide transparency exercise of 2025, at 30 June 2025 \citep{ebatransparency}. For each bank, it gives Tier 1 capital, the leverage exposure and the direct exposure to the general governments of ten euro area countries. Sheet \sheet{Case\_debt} gives the debt of these governments \citep{eurostatdebt}. The banks have total exposures of EUR \CaseAssets{} trillion and an aggregate leverage of \CaseLev.
+
+We keep exposures with a residual maturity of at least one year, because the price of shorter claims hardly reacts to interest rates. This excludes \CaseExcluded\% of the exposures. The remaining EUR \CaseHold{} trillion equals \CaseHoldShare\% of assets and about \CaseHoldEq{} times Tier 1 capital (\cref{tab:holdings}). The notebook \texttt{week04\_case\_study.ipynb} contains all computations.
+
+\begin{table}[H]
+\centering\small
+\caption{Exposures of the 40 banks to ten euro area governments, residual maturity of one year or more, 30 June 2025. Holdings and debt are in EUR billion. The last column is the share of the largest holder in the holdings of the 40 banks.}\label{tab:holdings}
+\input{tables/case_holdings.tex}
+\end{table}
+
+\subsection{Method}
+\textbf{Step 1: matrices.} The leverage exposure is $A_i$, Tier 1 capital is $E_i$, and holdings divided by $A_i$ give the weights $w_{ik}$. The weights of a bank sum to less than one. The rest of its assets receives no shock and has no price impact.
+
+\textbf{Step 2: shocks.} A uniform shock lowers the price of all ten sovereign assets by 5\%. A concentrated shock lowers the prices of Italian, Spanish, Portuguese and Greek debt by 10\%. Both are assumptions.
+
+\textbf{Step 3: price impact.} The baseline follows \citet{greenwood2015}: the sale of EUR 10 billion lowers the price by 10 basis points, for every issuer. We halve and double this value. In a further variant, the impact is inversely proportional to the debt of the issuer, with the baseline value at the average debt.
+
+\textbf{Step 4: rule for sales.} The rule of \cref{sec:ch4} is that banks sell all assets proportionally. We compare it with the rule that banks sell their sovereign assets first, up to the amount they hold.
+
+\subsection{Results}
+The uniform shock causes direct losses of \CaseDirect\% of Tier 1 capital. Banks would have to sell assets of EUR \CaseSoldAll{} trillion to restore their leverage, of which EUR \CaseSoldBonds{} billion are sovereign assets under proportional sales. \Cref{tab:av} reports aggregate vulnerability. In the baseline, it is \CaseAV\% of Tier 1 capital with proportional sales and \CaseAVbonds\% if banks sell sovereign assets first, about \CaseRatio{} times as much. It is proportional to the price impact, as \eqref{eq:av} implies.
+
+\begin{table}[H]
+\centering\small
+\caption{Direct losses and aggregate vulnerability in percent of Tier 1 capital, by shock, rule for sales and price impact. ``Baseline'' is a price fall of 10 basis points per EUR 10 billion sold. In the last column, the impact is inversely proportional to the debt of the issuer.}\label{tab:av}
+\input{tables/case_av.tex}
+\end{table}
+
+\Cref{tab:banks} shows the ranking under the uniform shock and proportional sales. \CaseTopOne{} contributes most, with \CaseTopOneShare\% of aggregate vulnerability. The first three banks account for \CaseTopThree\% and the first ten for \CaseTopTen\%.
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{The ten banks with the largest systemicness, uniform shock and proportional sales. ``Share'' is $SY_i/AV$ in percent. ``Size rank'' is the rank by leverage exposure among the 40 banks. $\bm w_i'\bm s$ is in percent of assets, and the linkage $\nu_i$ in basis points. ``Direct'' (direct loss) and $IV_i$ are in percent of Tier 1 capital.}\label{tab:banks}
+\input{tables/case_banks.tex}
+\end{table}
+
+\Cref{fig:bars} compares the shares of these banks under both rules for sales, and \cref{fig:ranking} relates the shares to size.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{figures/case_ranking.pdf}
+\caption{Share of aggregate vulnerability of the ten banks of \cref{tab:banks}, uniform shock, for two rules for sales.}\label{fig:bars}
+\end{figure}
+
+Over all 40 banks, the ranking is less sensitive to assumptions than the level. The rank correlation of systemicness with the baseline is \CaseCorrCon{} for the concentrated shock, \CaseCorrImpact{} for the impact scaled by market size and \CaseCorrBonds{} if banks sell sovereign assets first. Between these variants, at least \CaseKeepMin{} of the ten banks of \cref{tab:banks} remain among the first ten. The order at the top does change, however. If sovereign assets are sold first, the three largest contributors are \CaseLeadOne, \CaseLeadTwo{} and \CaseLeadThree.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/case_size.pdf}
+\caption{Share of each bank in aggregate vulnerability against its leverage exposure, uniform shock and proportional sales. Labels identify the banks with a share above 4.5\% or an exposure above EUR 1.4 trillion.}\label{fig:ranking}
+\end{figure}
+
+\subsection{Interpretation}
+\textbf{Size is an incomplete guide to systemicness in this channel.} The rank correlation between systemicness and total exposure is \CaseCorrSize{} with proportional sales and \CaseSizeBonds{} if sovereign assets are sold first. Two of the first ten banks, Iccrea and Banco BPM, are among the smaller ones in the sample. They hold a large share of their assets in debt that other banks also hold, so their exposure and their linkage are high. The largest bank, BNP Paribas, ranks ninth: sovereign assets are a small part of its balance sheet.
+
+The four factors of \eqref{eq:sy} make the comparison precise. The assets of BNP Paribas are \CaseRatA{} times those of Iccrea, and its ratio of debt to equity is \CaseRatL{} times as high. Its exposure to the shock, however, is \CaseRatX{} times that of Iccrea and its linkage is \CaseRatN{} times as high. The product of the four ratios is \CaseRatS: the two banks contribute similar amounts for opposite reasons, one through its size and the other through the concentration of its portfolio. A measure based on size alone would treat them very differently.
+
+\textbf{Concentration of the shock compensates for its smaller size.} The concentrated shock causes smaller direct losses than the uniform one, \CaseDirectCon\% against \CaseDirect\% of Tier 1 capital. With proportional sales, aggregate vulnerability is almost the same, \CaseAVcon\% against \CaseAV\%. The banks that hold the shocked debt hold much of it, and they hold the same issuers, so the product of exposure and linkage is high exactly where the shock occurs. The largest direct loss is \CaseMaxDirectCon\% of capital under the concentrated shock and \CaseMaxDirect\% under the uniform one. No bank loses its entire capital in the first round, so the assumption that no bank defaults holds in both scenarios.
+
+\textbf{The rule for sales matters more than the price impact.} Doubling the impact doubles aggregate vulnerability, whereas selling sovereign assets first multiplies it by about \CaseRatio. The proportional rule places most of the sales in other assets, mainly loans, which cannot be sold quickly in practice, and assigns no price impact to them. The two rules can be seen as a low and a high value for this channel. A single number would hide a range from \CaseAV\% to \CaseAVbonds\%.
+
+\textbf{The choice of data changes the answer as well.} If all maturities are included, two banks, La Banque Postale and BPCE, account for \CaseAllTwo\% of aggregate vulnerability, instead of \CaseShareLBP\% and \CaseShareBPCE\%. The largest part of their French exposure matures within three months. A price fall of 5\% on such claims is not plausible, which is why the case excludes them.
+
+Several limits apply. The exposures include loans to governments, for which no market price exists. Much of the debt is carried at amortised cost, so a price fall does not reduce reported capital unless the asset is sold (see the study case of week 3). Banks can also react by issuing equity or by reducing lending. The results therefore rank banks under a stated mechanism. They are not a forecast.
+
+\subsection{Questions for discussion}
+\begin{enumerate}
+  \item How do central bank purchases of government bonds enter the model? Which matrix changes, and what is the effect on $AV$?
+  \item Why might banks sell liquid assets first? What does the comparison of the two rules imply for the liquidity requirement of week 3?
+  \item With proportional sales, the largest contributor to aggregate vulnerability is not the largest bank, and the answer changes with the rule for sales. Should the authority impose additional capital on the largest contributor, limit its sovereign exposure, or do neither?
+\end{enumerate}
+
+\bibliography{references}
+\end{document}

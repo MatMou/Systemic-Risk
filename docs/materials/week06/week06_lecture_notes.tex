@@ -1,0 +1,442 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{coursestyle}
+\setcourse{}{Systemic Risk}
+\setdocument{Week 6}{Lecture notes}
+\InputIfFileExists{numbers.tex}{}{}
+\InputIfFileExists{theory_numbers.tex}{}{}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+
+\title{\textbf{Week 6: Network structure and the limits of diversification}\\[4pt]\large Lecture notes}
+\author{Mathis Mourey\thanks{The Hague University of Applied Sciences (THUAS), The Hague, The Netherlands; Universit\'e Grenoble Alpes, Grenoble, France.}}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{objectives}
+By the end of this week, you will be able to:
+\begin{enumerate}[label={W6.\arabic*},leftmargin=3.8em]
+  \item derive the conditions for contagion in ring, complete and random networks (Bloom: Analyse; serves CLO2);
+  \item compute the propagation of distress with DebtRank (Bloom: Apply; serves CLO3);
+  \item explain why a densely connected system can be robust yet fragile (Bloom: Understand; serves CLO1);
+  \item design a simulation experiment on network structure (Bloom: Create; serves CLO7).
+\end{enumerate}
+\end{objectives}
+
+\paragraph{Prerequisites.}
+Week 5 defined contagious default and showed that it requires interbank assets above equity (week 5, eq.~(3.4)). It also showed that the concentration of claims changes the outcome for given totals. This week studies which network structures favour contagion. Chapter 3 uses the matrix series of week 4 (week 4, eq.~(4.7)).
+
+\paragraph{Notation.}
+\Cref{tab:notation} lists the symbols of the week. In chapters 1 and 2 all banks are identical, so equity $E$ and the capital ratio $k$ have no index.
+
+\begin{table}[H]
+\centering\small
+\caption{Notation introduced in week 6.}\label{tab:notation}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Symbol & Meaning & Unit or domain \\
+\midrule
+$S$ & Loss of the bank that is hit first & currency, $S>E$ \\
+$d$ & Number of creditors of each bank in a regular network & integer \\
+$j$ & Number of debtors of a bank (in-degree) & integer \\
+$z$ & Average number of debtors, equal to the average number of creditors & $z\ge0$ \\
+$a^{IB}$ & Interbank assets as a share of total assets & $[0,1]$ \\
+$J$ & Largest number of debtors at which one default is fatal & integer \\
+$f_j,\ \hat v$ & Share of banks with $j$ debtors, probability that a creditor is vulnerable & $[0,1]$ \\
+$R_0$ & Contagion number & $\ge0$ \\
+$\zeta$ & Probability that contagion dies out & $[0,1]$ \\
+$h_i(t)$ & Relative equity loss of bank $i$ in round $t$ & $[0,1]$ \\
+$\Lambda_{ij}$ & Claim of $i$ on $j$ divided by the equity of $i$ & ratio \\
+$\lambda_1$ & Largest eigenvalue of $\bm\Lambda$ & ratio \\
+$DR$ & DebtRank & share of equity \\
+$\varphi_r,\ \rho_c$ & Recovery rate, share of a debtor's loss that creditors revalue & $[0,1]$ \\
+$M,\ \hat f$ & Number of replications, estimated frequency & integer; $[0,1]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{Ring and complete networks}\label{sec:ch1}
+This chapter compares two simple structures with the same banks and the same total claims. Only the number of links differs.
+
+\subsection{Setting}
+\begin{definition}[Regular network]\label{def:regular}
+In a regular network of degree $d$, each of $N$ banks has $d$ creditors and $d$ debtors among the banks and owes the same amount to each creditor. The network is a ring for $d=1$, with links $1\to2\to\dots\to N\to1$, and complete for $d=N-1$.
+\end{definition}
+
+\begin{assumption}[Losses]\label{ass:loss}
+All banks have equity $E$. One bank suffers a loss $S>E$ on its external assets. The part of the loss that its equity does not cover, $S-E$, falls on its interbank creditors in equal parts. Interbank liabilities are large enough to pass on every loss, and default has no other cost.
+\end{assumption}
+
+The assumption gives interbank creditors a lower priority than outside creditors. It removes the leakage to outside creditors that weakened chains in week 5, so it describes a severe case.
+
+\subsection{When does contagion start?}
+Each creditor of the first bank loses $(S-E)/d$. It defaults if this amount exceeds its equity:
+\begin{equation}\label{eq:start}
+  \frac{S-E}{d}>E\iff S>(d+1)E .
+\end{equation}
+The threshold increases with $d$. In a network with more links, more banks share the loss, and a larger shock is needed to cause a second default. For the ring, the threshold is $2E$. For the complete network, it is $NE$.
+
+\subsection{How many banks fail?}
+In the ring, the loss passes from one bank to the next. The first creditor loses $S-E$. If it defaults, it absorbs $E$ and passes on $S-2E$. After $m$ contagious defaults, the next bank loses $S-(m+1)E$, and it defaults if this exceeds $E$. The number of contagious defaults is therefore the largest $m$ with $S-mE>E$, limited by the number of other banks:
+\begin{equation}\label{eq:ring}
+  n^{\text{ring}}=\min\left\{N-1,\ \left\lceil\frac{S-E}{E}\right\rceil-1\right\}.
+\end{equation}
+In the complete network, all other banks suffer the same loss, so they survive together or fail together. By \eqref{eq:start} with $d=N-1$,
+\begin{equation}\label{eq:complete}
+  n^{\text{complete}}=\begin{cases}0&\text{if }S\le NE,\\N-1&\text{if }S>NE.\end{cases}
+\end{equation}
+
+\subsection{The ring is the worst case}
+Consider any network that satisfies Assumption~\ref{ass:loss}. Every bank that defaults has lost all its equity $E$. The losses absorbed by all defaulting banks cannot exceed the initial loss $S$. With $n$ contagious defaults, this requires $(n+1)E<S$, where the inequality is strict because the last bank to default passes on a positive amount. Hence
+\begin{equation}\label{eq:worst}
+  n\le\left\lceil\frac SE\right\rceil-2=\left\lceil\frac{S-E}{E}\right\rceil-1 .
+\end{equation}
+The ring attains this bound for every $S$. No other structure causes more defaults. For $S>NE$, the loss exceeds the equity of the whole system, and all banks fail in both structures.
+
+\begin{keyresult}[Key result 1: diversification of claims]
+In a regular network of degree $d$, contagion starts if and only if $S>(d+1)E$. The ring has the largest possible number of defaults for every shock. The complete network has no contagious default for $S\le NE$ and a complete collapse for $S>NE$.
+\end{keyresult}
+
+\paragraph{Reading the formula.}
+The threshold $(d+1)E$ is the equity of the first bank plus that of its creditors: contagion starts when the banks that share the first loss cannot absorb it together. The degree $d$ determines how much of the equity of the system is used in the first round. In the complete network all of it is available at once, which gives the largest threshold. The same property explains the collapse beyond $NE$, because no bank remains outside the reach of the loss.
+
+\Cref{fig:ring} shows both cases. The ring fails gradually, and the complete network fails suddenly. A system that has shown no contagion for many moderate shocks may be of the second type. \citet{allen2000} show with a model of liquidity that a complete structure of claims is more resilient than an incomplete one. \citet{acemoglu2015} analyse general networks with outside creditors of higher priority. In their model, dense networks are the most stable for small shocks and among the least stable for large ones, because a weakly connected group of banks can then contain the loss.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\linewidth]{figures/theory_ring.pdf}
+\caption{Number of contagious defaults for $N=10$ identical banks, equations \eqref{eq:ring} and \eqref{eq:complete}.}\label{fig:ring}
+\end{figure}
+
+\begin{illustration}\label{ill:ring}
+Let $N=5$ and $E=4$. For $S=10$, the uncovered loss is 6. In the ring, the first creditor loses $6>4$ and fails, and the second loses 2 and survives: one contagious default. In the complete network, each of the four creditors loses 1.5 and survives. For $S=22$, the uncovered loss is 18. The ring gives $\min\{4,\lceil4.5\rceil-1\}=4$, and in the complete network each creditor loses $4.5>4$, so all fail. The threshold of the complete network is $5\times4=20$.
+\end{illustration}
+
+\begin{checkpoint}
+At which shock sizes do both networks give the same outcome? A regulator observes no contagion after ten shocks of size $3E$. What can it conclude about a shock of size $12E$?
+\end{checkpoint}
+
+% =====================================================================
+\section{Random networks and the cascade condition}\label{sec:ch2}
+Real networks are neither rings nor complete. This chapter studies a large network in which the number of links varies between banks. It follows \citet{gai2010} and derives how likely a single default is to spread.
+
+\subsection{A random network of banks}
+\begin{definition}[Random network]\label{def:random}
+In a random network with average degree $z$, each bank lends to every other bank with the same small probability, independently of all other links. In a large network, the number of debtors of a bank and the number of its creditors are independent and follow a Poisson distribution with mean $z$.
+\end{definition}
+
+\begin{assumption}[Balance sheets]\label{ass:bs}
+All banks have the same total assets and the same capital ratio $k$. A bank with at least one debtor has interbank assets equal to a share $a^{IB}$ of total assets, spread evenly over its debtors. Claims on a defaulted bank are lost entirely.
+\end{assumption}
+
+A bank with $j$ debtors loses the share $a^{IB}/j$ of its assets if one of them defaults. It defaults if this share exceeds its capital ratio, by the default condition of week 1.
+
+\begin{definition}[Vulnerable bank]\label{def:vulnerable}
+A bank is vulnerable if the default of one debtor causes its own default. This holds if
+\begin{equation}\label{eq:vulnerable}
+  k<\frac{a^{IB}}{j}\iff j\le J,\qquad J=\max\left\{j\ge1:\ k<\frac{a^{IB}}{j}\right\}.
+\end{equation}
+\end{definition}
+
+A bank with many debtors is not vulnerable, because each claim is small. A bank without debtors is not vulnerable, because it has nothing to lose.
+
+\subsection{The contagion number}
+Suppose that one bank defaults. We count the further defaults that it causes directly. The bank has $z$ creditors on average. A creditor defaults if it is vulnerable, and we need the probability of this event.
+
+The probability is not simply the share of banks with $j\le J$. A bank with $j$ debtors has $j$ chances to be a creditor of the failed bank. The probability that a given creditor has $j$ debtors is therefore proportional to $jf_j$, where $f_j$ is the share of banks with $j$ debtors. Since $\sum_jjf_j=z$, this probability is $jf_j/z$. For the Poisson distribution, $f_j=e^{-z}z^j/j!$, and
+\begin{equation}\label{eq:sizebias}
+  \frac{jf_j}{z}=\frac{j}{z}\cdot\frac{e^{-z}z^j}{j!}=\frac{e^{-z}z^{j-1}}{(j-1)!}=f_{j-1}.
+\end{equation}
+The creditor has one debtor that we already know, the failed bank, plus a Poisson number of others. The probability that it is vulnerable is
+\begin{equation}\label{eq:vhat}
+  \hat v=\sum_{j=1}^{J}f_{j-1}=\Pr\left(\text{Poisson}(z)\le J-1\right).
+\end{equation}
+
+\begin{definition}[Contagion number]\label{def:R0}
+The contagion number $R_0$ is the average number of defaults caused directly by one default:
+\begin{equation}\label{eq:R0}
+  R_0=z\,\hat v=z\,\Pr\left(\text{Poisson}(z)\le J-1\right).
+\end{equation}
+\end{definition}
+
+The name comes from the study of epidemics, where the same quantity describes the number of infections caused by one case. \citet{haldane2011} discuss this parallel for banking systems. If $R_0<1$, each default causes less than one further default on average, and contagion dies out. If $R_0>1$, it can spread to a large part of the system. The condition $R_0>1$ is the cascade condition of \citet{gai2010} for this network.
+
+\subsection{The contagion window}
+Equation \eqref{eq:R0} contains $z$ twice. The first factor, $z$, increases with connectivity: a failed bank has more creditors. The second factor, $\hat v$, decreases: each creditor is better diversified. For small $z$, $\hat v\approx1$ and $R_0\approx z$. For large $z$, $\hat v$ falls faster than $z$ rises and $R_0$ tends to zero.
+
+\begin{definition}[Contagion window]\label{def:window}
+The contagion window is the interval of $z$ on which $R_0>1$.
+\end{definition}
+
+Below the window, there are too few links for contagion to spread. Above it, there are too few vulnerable banks. If $J$ is small enough, $R_0$ never exceeds one and the window is empty. The left panel of \cref{fig:window} shows $R_0$ for four values of $J$.
+
+\subsection{Probability and extent of a cascade}
+The contagion number is an average. Even if $R_0>1$, the first default may by chance have no vulnerable creditor. Let $\zeta$ be the probability that contagion started by one default dies out. The number of defaults caused directly is Poisson with mean $R_0$, because a Poisson number of creditors is selected independently with probability $\hat v$. Contagion dies out if each of these defaults starts a chain that dies out. In a large network, these chains are independent, so
+\begin{equation}\label{eq:zeta}
+  \zeta=\sum_{m=0}^\infty\frac{e^{-R_0}R_0^m}{m!}\,\zeta^m=e^{-R_0}\,e^{R_0\zeta}=e^{-R_0(1-\zeta)} .
+\end{equation}
+The value $\zeta=1$ always solves \eqref{eq:zeta}. For $R_0>1$, a second solution below one exists, and it is the relevant one. The probability of a cascade after the default of a random bank is
+\begin{equation}\label{eq:prob}
+  1-\zeta,\qquad\zeta=e^{-R_0(1-\zeta)}.
+\end{equation}
+If the first bank is not random but has $c$ creditors, the same argument gives the probability $1-(1-\hat v+\hat v\zeta)^c$, which increases with $c$.
+
+The extent of a cascade is a different question. Once a large part of the system has failed, a bank may lose several debtors at once. Banks that are not vulnerable to one default then fail as well. If all debtors of a bank have failed, it loses $a^{IB}$, which exceeds $k$ in the cases of interest. Only banks without debtors are safe with certainty. Their share is $e^{-z}$, so the extent is at most
+\begin{equation}\label{eq:extent}
+  1-e^{-z}.
+\end{equation}
+This limit increases with $z$. At the upper end of the window, a cascade is rare, and if it occurs it affects almost every bank.
+
+\subsection{Closing the window}
+A regulator can influence $J$ but hardly the number of links. We therefore ask which capital ratio excludes a cascade for every $z$. The effect of recovery enters in the same way. If creditors recover a share $\varphi_r$ of their claims, one default costs a bank the share $(1-\varphi_r)a^{IB}/j$ of its assets, and
+\begin{equation}\label{eq:Jrec}
+  J=\max\left\{j\ge1:\ k<\frac{(1-\varphi_r)\,a^{IB}}{j}\right\}.
+\end{equation}
+For $J=2$, equation \eqref{eq:R0} gives $R_0=z(1+z)e^{-z}$. Its derivative is $(1+2z)e^{-z}-(z+z^2)e^{-z}=(1+z-z^2)e^{-z}$, which is zero at $z=(1+\sqrt5)/2\approx1.62$. The largest value is $1.62\times2.62\times e^{-1.62}\approx0.84$, below one. For $J=1$, $R_0=ze^{-z}$ is at most $e^{-1}\approx0.37$. For $J=3$, the maximum is about 1.37, above one. The window is therefore empty if and only if $J\le2$, that is, if a bank with three debtors survives the default of one of them:
+\begin{equation}\label{eq:kclose}
+  k\ge\frac{(1-\varphi_r)\,a^{IB}}{3}.
+\end{equation}
+With $a^{IB}=20\%$, the required ratio is 6.7\% at zero recovery and 4\% at a recovery rate of 40\%. The condition limits the ratio of interbank exposure to capital. A supervisor can satisfy it by a higher capital ratio, by a limit on interbank assets, or by collateral that raises recovery. It applies to large random networks with one initial default, and in a network of finite size a small frequency of cascades can remain. It does not protect against a shock that hits many banks at once.
+
+\begin{keyresult}[Key result 2: robust yet fragile]
+A cascade is possible in a large random network if
+\begin{equation*}
+  R_0=z\Pr\left(\text{Poisson}(z)\le J-1\right)>1,\qquad J=\max\{j:\ k<a^{IB}/j\}.
+\end{equation*}
+Its probability $1-\zeta$ first rises and then falls with $z$, whereas its extent, at most $1-e^{-z}$, increases with $z$. No cascade is possible for any $z$ if $k\ge(1-\varphi_r)a^{IB}/3$.
+\end{keyresult}
+
+\paragraph{Reading the formula.}
+Capital and the size of interbank claims act only through $J$, the largest number of debtors at which a bank is vulnerable. Since $J$ is approximately $a^{IB}/k$, doubling the capital ratio has the same effect as halving interbank assets. A lower $J$ lowers $R_0$ for every $z$, and the window shrinks, mainly from the right. Connectivity acts in two ways. It lowers the probability that a shock spreads and raises the damage if it does. A supervisor who judges a system by the frequency of crises will therefore regard a system near the upper end of the window as safe. This is the meaning of ``robust yet fragile''.
+
+The formula rests on two approximations. The network is large, and each creditor loses only one debtor in the early phase. The second is inaccurate when most banks need two failed debtors to default. The study case shows the consequence.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/theory_window.pdf}
+\caption{Contagion number \eqref{eq:R0} and probability of a cascade \eqref{eq:prob} as functions of the average number of links. $J$ is the largest number of debtors at which one default is fatal.}\label{fig:window}
+\end{figure}
+
+\begin{illustration}\label{ill:window}
+Let $k=4\%$ and $a^{IB}=20\%$. A bank is vulnerable if $j<5$, so $J=4$. For $z=3$, $\hat v=\Pr(\text{Poisson}(3)\le3)=\ToyPthree$ and $R_0=\ToyRthree$. Equation \eqref{eq:prob} gives $\zeta\approx\ToyQthree$, so a random default starts a cascade with a probability of about \ToyFthree\%. The extent is at most $1-e^{-3}\approx\ToyExtent\%$. The window reaches from $z\approx\ToyWlow$ to $z\approx\ToyWhigh$. At $z=6$, $R_0=\ToyRsix$ and the theory excludes a cascade.
+\end{illustration}
+
+\begin{checkpoint}
+Why does the window have a lower and an upper end? Which banks does a random failure reach more often than others, and why does this matter for $\hat v$?
+\end{checkpoint}
+
+% =====================================================================
+\section{Distress before default: DebtRank}\label{sec:ch3}
+In chapters 1 and 2, and in week 5, a bank transmits losses only when it defaults. This chapter studies losses that arise earlier, when a debtor is weakened and its creditors reduce the value of their claims.
+
+\subsection{Mechanism}
+Let $h_i(t)$ be the cumulative loss of bank $i$ in round $t$, as a share of its initial equity. It equals zero for a bank without losses and one for a bank in default.
+
+\begin{assumption}[Proportional revaluation]\label{ass:reval}
+If a debtor loses a share $\Delta h$ of its initial equity, its creditors reduce the value of their claims on it by the same share $\Delta h$.
+\end{assumption}
+
+The assumption links the quality of a claim to the capital of the debtor. Accounting rules and market prices produce such a link, because a debtor with less capital is more likely to default. The proportional form is a simplification.
+
+The claim of bank $i$ on bank $j$ is $L_{ji}$, since $L_{ji}$ is the liability of $j$ to $i$ (week 5). If it loses the share $\Delta h_j$, bank $i$ loses $L_{ji}\Delta h_j$. As a share of its own equity, the loss is $\Lambda_{ij}\Delta h_j$.
+
+\begin{definition}[Interbank leverage matrix]\label{def:Lambda}
+The interbank leverage matrix has the elements $\Lambda_{ij}=L_{ji}/E_i$. The sum of row $i$ is the interbank leverage of bank $i$, $a_i/E_i$.
+\end{definition}
+
+\subsection{Dynamics}
+In each round, the new losses of debtors cause new losses of creditors. Adding the losses over all debtors, and limiting the total loss to one, gives
+\begin{equation}\label{eq:dr}
+  h_i(t+1)=\min\left\{1,\ h_i(t)+\sum_j\Lambda_{ij}\left[h_j(t)-h_j(t-1)\right]\right\},\qquad h_i(0)=0 ,
+\end{equation}
+with $h_i(1)$ the initial shock. Only the change in the loss of a debtor is transmitted, so no loss is counted twice. The original version of \citet{battiston2012} lets each bank transmit distress only once. \citet{bardoscia2015} derive the version \eqref{eq:dr} from the balance sheet identity.
+
+\begin{definition}[DebtRank]\label{def:DR}
+DebtRank is the loss caused by the network, as a share of the equity of the system:
+\begin{equation}\label{eq:DR}
+  DR=\frac{\sum_i\left[h_i(\infty)-h_i(1)\right]E_i}{\sum_iE_i}.
+\end{equation}
+\end{definition}
+
+\subsection{Stability}
+As long as no bank reaches the limit of one, \eqref{eq:dr} is linear. Write $\Delta\bm h(t+1)=\bm h(t+1)-\bm h(t)$. Then $\Delta\bm h(t+1)=\bm\Lambda\Delta\bm h(t)$, and the total loss is the series
+\begin{equation}\label{eq:series}
+  \bm h(\infty)=\left(\bm I+\bm\Lambda+\bm\Lambda^2+\dots\right)\bm h(1)=(\bm I-\bm\Lambda)^{-1}\bm h(1).
+\end{equation}
+This is the matrix series of the fire-sale model in week 4, with $\bm\Lambda$ in the place of $\bm M$. It converges if the largest eigenvalue $\lambda_1$ of $\bm\Lambda$ is below one. If $\lambda_1>1$, a small shock grows from round to round until banks reach default and the limit of one applies.
+
+A bound on $\lambda_1$ follows from balance sheets alone. For a matrix without negative elements, the largest eigenvalue lies between the smallest and the largest row sum. The row sums of $\bm\Lambda$ are the ratios $a_i/E_i$, so
+\begin{equation}\label{eq:eigbound}
+  \min_i\frac{a_i}{E_i}\le\lambda_1\le\max_i\frac{a_i}{E_i}.
+\end{equation}
+If interbank assets are smaller than equity in every bank, the system is stable for every network. This is the condition that excluded contagious default in week 5. The same balance sheet ratio governs both mechanisms.
+
+\subsection{Comparison with clearing}
+Clearing (week 5) and DebtRank describe different moments. Clearing describes the settlement of claims. A bank that remains solvent pays in full, and its creditors lose nothing. DebtRank describes the value of claims before settlement. A bank that loses half of its equity is still able to pay, but its creditors already record a loss. DebtRank is therefore positive for shocks that cause no default, whereas the losses of clearing are zero. The two can be combined by letting creditors revalue claims by a fraction $\rho_c\in[0,1]$ of the loss of the debtor. The matrix becomes $\rho_c\bm\Lambda$, and the condition for stability becomes $\rho_c\lambda_1<1$. The assumption about revaluation thus decides whether a system is stable, and $\rho_c$ is difficult to observe.
+
+\begin{keyresult}[Key result 3: propagation of distress]
+Without defaults, an initial loss $\bm h(1)$ leads to $\bm h(\infty)=(\bm I-\bm\Lambda)^{-1}\bm h(1)$ if $\lambda_1<1$. A sufficient condition for stability, valid in every network, is $a_i<E_i$ for all banks.
+\end{keyresult}
+
+\paragraph{Reading the formula.}
+The element $(i,j)$ of $(\bm I-\bm\Lambda)^{-1}$ is the total loss of bank $i$ caused by a unit loss of bank $j$, through all direct and indirect paths. The matrix $\bm\Lambda$ contains the direct effect, $\bm\Lambda^2$ the effect through one intermediate bank, and so on. If $\bm\Lambda=\bm0$, only the initial loss remains. As $\lambda_1$ approaches one, the effect of long paths no longer fades and the total loss grows without bound in the linear model. More capital lowers every element of the corresponding row and lowers $\lambda_1$.
+
+\begin{illustration}\label{ill:dr}
+Three banks have equity $(10,5,5)$ and
+\begin{equation*}
+  \bm\Lambda=\begin{pmatrix}0&0.5&0.3\\0.4&0&0.4\\0.6&0.2&0\end{pmatrix},\qquad\bm h(1)=\begin{pmatrix}0.10\\0\\0\end{pmatrix}.
+\end{equation*}
+The row sums are $0.8$, $0.8$ and $0.8$, so $\lambda_1=\ToyEig$ by \eqref{eq:eigbound}. \Cref{tab:dr} shows the rounds. In round 2, bank 2 loses $0.4\times10\%=4\%$ and bank 3 loses $0.6\times10\%=6\%$. In round 3, bank 1 loses a further $0.5\times4\%+0.3\times6\%=3.8\%$. The limit is $(\ToyHone,\ToyHtwo,\ToyHthree)\%$. The initial loss is \ToyDirect\% of the equity of the system, and $DR=\ToyDR\%$. No bank defaults, so clearing would report no interbank loss.
+\end{illustration}
+
+\begin{table}[H]
+\centering\small
+\caption{Cumulative loss $h_i(t)$ in percent of equity, for the system of Illustration~\ref{ill:dr}.}\label{tab:dr}
+\input{tables/theory_debtrank.tex}
+\end{table}
+
+\begin{checkpoint}
+Why does DebtRank report losses where clearing reports none? All banks double their interbank claims and their equity. What happens to $\lambda_1$?
+\end{checkpoint}
+
+% =====================================================================
+\section{Designing a simulation experiment}\label{sec:ch4}
+The formulas of chapter 2 hold for large networks of identical banks. Other cases require simulation. This chapter explains how to plan a simulation so that its results answer a question with known precision.
+
+\subsection{Elements of a design}
+\begin{definition}[Factor, response, replication]\label{def:design}
+A factor is a variable that the experimenter sets, for example connectivity or capital. A response is the outcome that is measured, for example whether a cascade occurs. A replication is one independent run with given values of the factors.
+\end{definition}
+
+A design states the question, the factors and their values, the variables held constant, the response, the number of replications and the seed of the random number generator. In a full factorial design, all combinations of the values are simulated. This design reveals interactions. In chapter 2, for instance, the effect of capital depends on connectivity, which a design that varies one factor at a time could miss.
+
+The definition of the response deserves attention. A statement such as ``a cascade occurs'' needs a cut-off, for example defaults of more than 5\% of all banks. The result should not depend strongly on this choice. A good practice is to fix the cut-off before the simulation and to report the result for a second value.
+
+\subsection{Precision of a frequency}
+Let $b_r=1$ if a cascade occurs in replication $r$ and 0 otherwise, with $\Pr(b_r=1)=f$. The estimate from $M$ independent replications is $\hat f=M^{-1}\sum_rb_r$. The variance of an indicator is $f(1-f)$ (week 1, eq.~(3.8)), so the variance of the average is $f(1-f)/M$. Replacing $f$ by $\hat f$ gives the standard error
+\begin{equation}\label{eq:se}
+  \mathrm{se}(\hat f)=\sqrt{\frac{\hat f(1-\hat f)}{M}} .
+\end{equation}
+The number of replications that gives a chosen standard error $\bar s$ is
+\begin{equation}\label{eq:M}
+  M=\frac{f(1-f)}{\bar s^2}\le\frac{1}{4\bar s^2},
+\end{equation}
+where the bound holds because $f(1-f)$ is largest at $f=1/2$. The precision improves with the square root of $M$: halving the standard error requires four times as many replications.
+
+\subsection{Comparing two scenarios}
+Often the difference between two frequencies matters more than their levels. Let $f_1$ and $f_2$ be the frequencies for a low and a high capital ratio. With independent replications for each scenario, the variance of $\hat f_1-\hat f_2$ is the sum of the two variances. The experimenter can do better by using the same networks and the same initial defaults in both scenarios.
+
+\begin{definition}[Common random numbers]\label{def:crn}
+A comparison uses common random numbers if both scenarios are simulated with the same random draws in each replication.
+\end{definition}
+
+The two indicators $b_1$ and $b_2$ of one replication are then correlated. In the present model, more capital never creates a default, so a cascade at the high capital ratio implies one at the low ratio. Hence $b_1b_2=b_2$, and
+\begin{equation}\label{eq:cov}
+  \Cov(b_1,b_2)=\mathbb E[b_1b_2]-f_1f_2=f_2-f_1f_2=f_2(1-f_1).
+\end{equation}
+The variance of the difference is $\Var(b_1)+\Var(b_2)-2\Cov(b_1,b_2)$ divided by $M$. Inserting the three terms gives
+\begin{align}
+  \Var(\hat f_1-\hat f_2)&=\frac{f_1(1-f_1)+f_2(1-f_2)-2f_2(1-f_1)}{M}\notag\\
+  &=\frac{(f_1-f_2)-(f_1-f_2)^2}{M}=\frac{(f_1-f_2)\left[1-(f_1-f_2)\right]}{M}.\label{eq:crn}
+\end{align}
+The second line expands the products and collects terms. The variance depends on the difference only. If the two scenarios are close, it is close to zero, whereas independent replications would still have the variance of both levels.
+
+\subsection{Validity}
+Precision does not ensure that a result is correct. Three checks are useful. First, compare the simulation with a formula in a case where one exists. Agreement supports the code, and a deviation should have an explanation. Second, repeat the experiment for a different number of banks, since a formula for $N\to\infty$ may be inaccurate for a small system. Third, change one assumption at a time, for instance the recovery rate, and report whether the conclusion remains.
+
+\begin{keyresult}[Key result 4: precision of a simulated frequency]
+With $M$ replications, $\mathrm{se}(\hat f)=\sqrt{\hat f(1-\hat f)/M}$, and $M=1/(4\bar s^2)$ replications ensure a standard error of at most $\bar s$. With common random numbers and ordered outcomes, $\Var(\hat f_1-\hat f_2)=(f_1-f_2)[1-(f_1-f_2)]/M$.
+\end{keyresult}
+
+\paragraph{Reading the formula.}
+The standard error is largest for frequencies near one half and tends to zero at 0 and 1. For rare events, however, the relative error matters. If $f$ is small, $\mathrm{se}(\hat f)/f\approx1/\sqrt{fM}$, so the expected number of observed events $fM$ determines the relative precision. An experiment that observes no event in $M$ replications does not show that the event is impossible. This is relevant at the upper end of the contagion window, where cascades are rare and severe.
+
+\begin{illustration}\label{ill:se}
+For $\hat f=0.2$, the standard error is \ToySeHundred{} percentage points with $M=100$ and \ToySeThousand{} with $M=1000$. A standard error of at most one point requires $M=1/(4\times0.01^2)=2500$. For $f_1=0.92$, $f_2=0.78$ and $M=1000$, the standard error of the difference is \ToyInd{} points with independent replications and \ToyPair{} with common random numbers. The variance falls by a factor of \ToyGain{} at no additional cost.
+\end{illustration}
+
+\begin{checkpoint}
+How many replications give a standard error of half a percentage point for any frequency? An experiment with 1,000 replications finds no cascade. Which statement about the probability of a cascade is justified?
+\end{checkpoint}
+
+\begin{summarybox}
+\begin{tabularx}{\linewidth}{@{}Xl@{}}
+Start of contagion in a regular network & \eqref{eq:start} \\
+Defaults in the ring and in the complete network, worst case & \eqref{eq:ring}, \eqref{eq:complete}, \eqref{eq:worst} \\
+Vulnerable banks & \eqref{eq:vulnerable} \\
+Contagion number & \eqref{eq:R0} \\
+Probability and largest extent of a cascade & \eqref{eq:prob}, \eqref{eq:extent} \\
+Capital ratio that closes the contagion window & \eqref{eq:kclose} \\
+Dynamics of DebtRank and its definition & \eqref{eq:dr}, \eqref{eq:DR} \\
+Total loss and bound on the largest eigenvalue & \eqref{eq:series}, \eqref{eq:eigbound} \\
+Standard error and number of replications & \eqref{eq:se}, \eqref{eq:M} \\
+Variance of a difference with common random numbers & \eqref{eq:crn} \\
+\end{tabularx}
+\end{summarybox}
+
+% =====================================================================
+\section{Study case: robust yet fragile banking systems}\label{sec:case}
+
+\subsection{The question}
+The research unit of a central bank wants to use a simulation model in its discussions of capital requirements. Before applying the model, the unit reproduces the main experiment of \citet{gai2010}. The question is: how do the frequency and the extent of contagion change with the average number of links per bank? The formulas of chapter 2 provide a benchmark, and chapter 4 provides the design.
+
+\subsection{Data}
+All data of this study case are simulated. Sheet \sheet{Case} of \texttt{week06\_data.xlsx} contains the design and no results: 60 scenarios, formed by 20 values of $z$ between 0.5 and 10 and three capital ratios (3\%, 4\% and 5\%). Interbank assets are 20\% of total assets and the recovery rate is zero. Each scenario has 1,000 replications with $N=1000$ banks. The notebook \texttt{week06\_case\_study.ipynb} generates the networks with a fixed seed.
+
+\subsection{Method}
+\textbf{Step 1: networks.} For each value of $z$, we draw 1,000 random networks as in \cref{def:random}.
+
+\textbf{Step 2: cascades.} One random bank fails. Banks default when their losses on failed debtors exceed their capital, and the process continues until no further bank defaults. A cascade is an episode with defaults of more than 5\% of all banks.
+
+\textbf{Step 3: responses.} The frequency is the share of replications with a cascade. The extent is the average share of defaults among the episodes that are cascades. The same networks are used for the three capital ratios.
+
+\textbf{Step 4: benchmark.} We compare the frequency with \eqref{eq:prob} and the extent with \eqref{eq:extent}.
+
+\textbf{Step 5: a targeted failure.} We repeat the experiment at $k=4\%$ with the failure of the bank that has the most creditors.
+
+\subsection{Results}
+\Cref{tab:results,fig:frequency} report the results. At a capital ratio of 4\%, the frequency rises to \CasePeak\% at $z=\CasePeakZ$ and then falls, to \CaseFsix\% at $z=6$ and \CaseFseven\% at $z=7$. The extent rises from \CaseEtwo\% at $z=2$ to \CaseEsix\% at $z=6$ (rounded). It approaches the limit $1-e^{-z}$ as $z$ increases. The largest standard error of a frequency is \CaseMaxSe{} percentage points.
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Simulated frequency of cascades with its standard error in parentheses, theoretical probability for $N\to\infty$ and extent of cascades, all in percent. The extent is reported if at least 10 cascades occurred.}\label{tab:results}
+\input{tables/case_results.tex}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/case_frequency.pdf}
+\caption{Left: frequency and extent of cascades at a capital ratio of 4\%, with the theoretical probability and the contagion window (shaded). Bars are 95\% intervals. Right: frequency for three capital ratios.}\label{fig:frequency}
+\end{figure}
+
+For $z$ between 2 and 4 at this capital ratio, theory and simulation differ by at most \CaseGapMid{} percentage points. Near the upper end of the window, the simulated frequency is higher. At $z=6$, the theory gives zero and the simulation gives \CaseFsix\%. \Cref{fig:targeted} shows that the failure of the bank with the most creditors causes a cascade more often than that of a random bank, for example in \CaseTopSix\% of the networks at $z=6$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.76\linewidth]{figures/case_targeted.pdf}
+\caption{Frequency of cascades at a capital ratio of 4\% after the failure of a random bank and of the bank with the most creditors.}\label{fig:targeted}
+\end{figure}
+
+\subsection{Interpretation}
+\textbf{Frequency and extent move in opposite directions beyond the peak.} Between $z=3$ and $z=6$, the frequency falls from \CaseFthree\% to \CaseFsix\%, while the extent rises from \CaseEthree\% to almost all banks. A record without crises is weak evidence of safety in a system with many links. The policy question is then which of the two a regulator wants to reduce, since more links improve one and worsen the other.
+
+\textbf{Capital reduces the frequency but not the extent.} At $z=3$, the extent is \CaseEthree\% for all three capital ratios, whereas the peak frequency falls from \CasePeakThree\% at $k=3\%$ to \CasePeakFive\% at $k=5\%$. Higher capital also moves the upper end of the window from \CaseWhighThree{} to \CaseWhighFive{} links. In this model, capital prevents cascades from starting. Once a cascade has started, zero recovery and high interbank assets leave no protection. By \eqref{eq:kclose}, a ratio of 6.7\% would close the window in a large system of this type.
+
+\textbf{The formula fails where its assumption fails.} The theory counts only banks that fail after one default. Near the upper end of the window, many banks have five or more debtors and survive one default, but not two. As defaults accumulate by chance, some banks lose two debtors, and a cascade can start although $R_0<1$. The deviation has an explanation in the model and is not a sign of an error in the code. A user who relied on the formula alone would underestimate the risk precisely where cascades are most severe.
+
+\textbf{The identity of the first bank matters.} A bank with many creditors has more opportunities to reach a vulnerable one. This supports closer supervision of highly connected banks, in addition to large ones. Week 9 returns to this point with surcharges for systemically important banks.
+
+The model is deliberately simple. All banks have the same size, whereas real networks have a small core of large banks. Exposures are spread evenly, whereas week 5 showed the effect of concentration. Zero recovery overstates losses. The model also has no reaction by banks, creditors or the central bank during the cascade. The results describe a mechanism, and their levels should not be applied to an actual banking system.
+
+\subsection{Questions for discussion}
+\begin{enumerate}
+  \item What would a core and periphery structure change? Consider the failure of a core bank and that of a peripheral bank separately.
+  \item Which policy shifts the contagion window, and which one shrinks it? Consider capital requirements, limits on interbank assets and limits on single exposures.
+  \item A colleague proposes to infer the safety of a banking system from the absence of contagion over the last 20 years. Use \cref{fig:frequency} to respond.
+\end{enumerate}
+
+\bibliography{references}
+\end{document}

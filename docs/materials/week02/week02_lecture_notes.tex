@@ -1,0 +1,471 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{coursestyle}
+\setcourse{}{Systemic Risk}
+\setdocument{Week 2}{Lecture notes}
+\InputIfFileExists{numbers.tex}{}{}
+\InputIfFileExists{theory_numbers.tex}{}{}
+
+\title{\textbf{Week 2: Liquidity transformation and bank runs}\\[4pt]\large Lecture notes}
+\author{Mathis Mourey\thanks{The Hague University of Applied Sciences (THUAS), The Hague, The Netherlands; Universit\'e Grenoble Alpes, Grenoble, France.}}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{objectives}
+By the end of this week, you will be able to:
+\begin{enumerate}[label={W2.\arabic*},leftmargin=3.8em]
+  \item derive the optimal deposit contract and the condition for the existence of a run equilibrium (Bloom: Analyse; serves CLO2);
+  \item compute the withdrawal threshold beyond which waiting is no longer optimal (Bloom: Apply; serves CLO2);
+  \item evaluate suspension of convertibility and deposit insurance as remedies for runs (Bloom: Evaluate; serves CLO6).
+\end{enumerate}
+\end{objectives}
+
+\paragraph{Prerequisites.}
+Week 1 defined default as a loss that exceeds equity (week 1, eq.~(2.5)). This week keeps the value of assets certain and shows that a bank can still fail. The derivations use a constrained maximisation problem and the notion of a Nash equilibrium: a set of actions in which no agent gains by changing his or her own action alone.
+
+\paragraph{Notation.}
+\Cref{tab:notation} lists the symbols of the week. All quantities are per unit of deposits made at date 0.
+
+\begin{table}[H]
+\centering\small
+\caption{Notation introduced in week 2.}\label{tab:notation}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Symbol & Meaning & Unit or domain \\
+\midrule
+$\pi$ & Share of impatient consumers & $(0,1)$ \\
+$y$ & Investment in the liquid asset & $[0,1]$ \\
+$R$ & Return of the long asset at date 2 & gross return, $R>1$ \\
+$\lambda$ & Liquidation value of the long asset at date 1 & ratio, $0<\lambda\le1$ \\
+$c_1,\ c_2$ & Consumption (payment) at date 1 and at date 2 & goods \\
+$c_1^*,\ c_2^*$ & Optimal deposit contract & goods \\
+$u(\cdot),\ \gamma$ & Utility function, relative risk aversion & $\gamma>0$ \\
+$U$ & Expected utility at date 0 & utility \\
+$n$ & Share of depositors who withdraw at date 1 & $[\pi,1]$ \\
+$c_2(n)$ & Payoff from waiting if a share $n$ withdraws & goods \\
+$\hat n$ & Share at which waiting and withdrawing pay the same & share \\
+$\bar n$ & Share that exhausts the bank at date 1 & share \\
+$n_s$ & Share after which payments are suspended & share \\
+$\eta$ & Uninsured share of depositors & $[0,1]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{Demand for liquidity}\label{sec:ch1}
+This chapter describes consumers who do not know when they will need their funds, and assets that are costly to sell early. It then shows what a consumer can achieve alone.
+
+\subsection{Consumers and assets}
+There are three dates, 0, 1 and 2, and many identical consumers. Each has one unit of a good at date 0 and nothing later.
+
+\begin{definition}[Impatient and patient consumers]\label{def:types}
+At date 1, each consumer learns a type. An impatient consumer needs to consume at date 1. A patient consumer consumes at date 2 and can store goods from date 1 to date 2.
+\end{definition}
+
+\begin{assumption}[Types]\label{ass:types}
+A known share $\pi$ of consumers is impatient. The type of a consumer is private information: nobody else can observe it.
+\end{assumption}
+
+Two assets are available at date 0.
+
+\begin{definition}[Liquid and long asset]\label{def:assets}
+One unit of the liquid asset pays 1 at the next date. One unit of the long asset pays $R>1$ at date 2, or $\lambda\le1$ if it is liquidated at date 1.
+\end{definition}
+
+The liquid asset is safe and has no return. The long asset has a higher return and a cost of early sale $1-\lambda$. \citet{diamond1983} study the case $\lambda=1$, and \citet{cooper1998} analyse costly liquidation.
+
+\begin{assumption}[Preferences]\label{ass:pref}
+Consumers maximise expected utility
+\begin{equation}\label{eq:utility}
+  U=\pi\,u(c_1)+(1-\pi)\,u(c_2),\qquad u(c)=\frac{c^{1-\gamma}}{1-\gamma},\quad \gamma>0,\ \gamma\neq1,
+\end{equation}
+with $u(c)=\ln c$ for $\gamma=1$.
+\end{assumption}
+
+The parameter $\gamma$ is the coefficient of relative risk aversion. Marginal utility is $u'(c)=c^{-\gamma}$. A large $\gamma$ means that marginal utility falls quickly, so the consumer dislikes differences between $c_1$ and $c_2$.
+
+\subsection{What a consumer achieves alone}
+Suppose that a consumer invests $y$ in the liquid asset and $1-y$ in the long asset, without any contact with others. This situation is called autarky. If the consumer turns out to be impatient, he or she liquidates the long asset. If patient, he or she stores the liquid asset and waits. Consumption is
+\begin{align}
+  c_1&=y+\lambda(1-y),\label{eq:aut1}\\
+  c_2&=y+R(1-y).\label{eq:aut2}
+\end{align}
+Since $\lambda\le1$, equation \eqref{eq:aut1} implies $c_1\le1$. Since $R>1$, equation \eqref{eq:aut2} implies $c_2\le R$. Both bounds cannot be reached together when $\lambda<1$: $c_1=1$ requires $y=1$, and $c_2=R$ requires $y=0$.
+
+The problem is one of timing. The impatient consumer regrets having invested in the long asset, because it must be liquidated at a loss. The patient consumer regrets having held the liquid asset, because it earned nothing. Every choice of $y$ leaves one of the two regrets.
+
+\subsection{What a group can achieve}
+Consider now a large group that pools its goods. The law of large numbers implies that exactly a share $\pi$ is impatient, although nobody knows who. The group can hold the liquid asset for the impatient members only and the long asset for the patient members only:
+\begin{equation}\label{eq:group}
+  \pi c_1=y,\qquad (1-\pi)c_2=R(1-y).
+\end{equation}
+No long asset is liquidated and no liquid asset is stored. To combine the two equations, we divide the second by $R$ and add the first:
+\begin{equation}\label{eq:budget}
+  \pi c_1+\frac{(1-\pi)c_2}{R}=1 .
+\end{equation}
+Equation \eqref{eq:budget} is the resource constraint of the group. The payments are weighted by the share of each type, and payments at date 2 are discounted by $R$. The allocation $(c_1,c_2)=(1,R)$ satisfies it, since $\pi+(1-\pi)=1$. The group therefore attains both upper bounds of autarky at once.
+
+\begin{keyresult}[Key result 1: gains from pooling]
+If $\lambda<1$, an individual investor cannot obtain $c_1=1$ and $c_2=R$ together. A group that knows the share $\pi$ can offer every payment pair on
+\begin{equation*}
+  \pi c_1+\frac{(1-\pi)c_2}{R}=1,\qquad\text{which includes }(1,R).
+\end{equation*}
+\end{keyresult}
+
+\paragraph{Reading the formula.}
+The gain comes from the difference between individual and aggregate uncertainty. Each member is uncertain about his or her type. The group is not uncertain about the share $\pi$. It can therefore match the maturity of its assets with its payments. If $\lambda=1$, the long asset is as liquid as the liquid one at date 1, and an individual who invests $y=0$ obtains $(1,R)$ alone. The gain from pooling to reach $(1,R)$ is then zero, but a second gain, the choice of a better point on \eqref{eq:budget}, remains. Chapter 2 derives it.
+
+\begin{illustration}\label{ill:autarky}
+Let $R=1.5$, $\lambda=0.6$, $\pi=0.25$ and $\gamma=2$, so that $u(c)=-1/c$. An individual who invests $y=0.4$ obtains $c_1=0.4+0.6\times0.6=\ToyAutOne$ and $c_2=0.4+1.5\times0.6=\ToyAutTwo$. The group offers $(1,\,1.5)$, which is higher for both types. To compare the two on one scale, we compute the certain consumption that gives the same expected utility, $c^{e}=-1/U$. It equals \ToyCEaut{} for the individual and \ToyCEmid{} for the group.
+\end{illustration}
+
+\begin{checkpoint}
+Why is autarky inefficient even though each consumer invests optimally? Which assumption would fail in a group of only four members?
+\end{checkpoint}
+
+% =====================================================================
+\section{The optimal deposit contract}\label{sec:ch2}
+Chapter 1 showed which payments a group can offer. This chapter finds the best of them and interprets it as a deposit contract.
+
+\subsection{The planner's problem}
+The group chooses the payments that maximise the expected utility \eqref{eq:utility} of a member at date 0, subject to the resource constraint \eqref{eq:budget}. The Lagrangian is
+\begin{equation}\label{eq:lagr}
+  \mathcal L=\pi u(c_1)+(1-\pi)u(c_2)+\mu\left[1-\pi c_1-\frac{(1-\pi)c_2}{R}\right],
+\end{equation}
+where $\mu$ is the multiplier of the constraint. Setting the derivatives with respect to $c_1$ and $c_2$ equal to zero gives
+\begin{align}
+  \pi u'(c_1)&=\mu\pi,\notag\\
+  (1-\pi)u'(c_2)&=\mu\,\frac{1-\pi}{R}.\notag
+\end{align}
+The shares $\pi$ and $1-\pi$ cancel. Eliminating $\mu$ gives the first-order condition
+\begin{equation}\label{eq:foc}
+  u'(c_1)=R\,u'(c_2).
+\end{equation}
+One unit moved from date 2 to date 1 costs $R$ units at date 2. At the optimum, the marginal utility gained at date 1 equals the marginal utility lost at date 2, multiplied by $R$. Since $u$ is strictly concave and the constraint is linear, the condition identifies the unique maximum.
+
+\subsection{Closed form}
+With $u'(c)=c^{-\gamma}$, condition \eqref{eq:foc} becomes $c_1^{-\gamma}=R\,c_2^{-\gamma}$. Raising both sides to the power $-1/\gamma$ and rearranging gives
+\begin{equation}\label{eq:ratio}
+  c_2=R^{1/\gamma}\,c_1 .
+\end{equation}
+We substitute \eqref{eq:ratio} in the resource constraint \eqref{eq:budget}:
+\begin{equation}\label{eq:subst}
+  \pi c_1+(1-\pi)\,R^{1/\gamma-1}\,c_1=1 .
+\end{equation}
+Solving for $c_1$, and using \eqref{eq:ratio} for $c_2$, gives the optimal contract
+\begin{equation}\label{eq:dd}
+  c_1^*=\frac{1}{\pi+(1-\pi)R^{1/\gamma-1}},\qquad c_2^*=R^{1/\gamma}c_1^* .
+\end{equation}
+The investment in the liquid asset follows from \eqref{eq:group}: $y=\pi c_1^*$.
+
+\subsection{Properties of the contract}
+Three inequalities describe the contract for $\gamma>1$.
+
+First, $c_1^*>1$. If $\gamma>1$, the exponent $1/\gamma-1$ is negative, so $R^{1/\gamma-1}<1$. The denominator of $c_1^*$ is then smaller than $\pi+(1-\pi)=1$.
+
+Second, $c_2^*<R$. Multiplying the numerator and the denominator of $c_2^*$ by $R^{1-1/\gamma}$ gives
+\begin{equation}\label{eq:c2star}
+  c_2^*=\frac{R}{\pi R^{1-1/\gamma}+(1-\pi)} ,
+\end{equation}
+and the denominator exceeds 1 because $R^{1-1/\gamma}>1$.
+
+Third, $c_2^*>c_1^*$, by \eqref{eq:ratio} and $R^{1/\gamma}>1$. This inequality has a special role. Types are private information, so the bank cannot refuse a payment at date 1 to a patient consumer who claims to be impatient. Such a consumer would obtain $c_1^*$, store it, and consume $c_1^*$ at date 2. Waiting gives $c_2^*$. Since $c_2^*>c_1^*$, a patient consumer prefers to wait.
+
+\begin{definition}[Incentive compatibility]\label{def:ic}
+A contract $(c_1,c_2)$ is incentive compatible if a patient consumer prefers $c_2$ at date 2 to $c_1$ at date 1, that is, if $c_2\ge c_1$, given that all other patient consumers wait.
+\end{definition}
+
+The last part of the definition is essential. The comparison assumes that the bank can still pay $c_2^*$, which is true only if the other patient consumers wait. Chapter 3 removes this assumption.
+
+\begin{definition}[Demand deposit]\label{def:deposit}
+A demand deposit is a contract that takes one unit at date 0 and gives the depositor the choice between $c_1$ at date 1 and $c_2$ at date 2.
+\end{definition}
+
+A bank that offers the demand deposit $(c_1^*,c_2^*)$ and invests $y=\pi c_1^*$ in the liquid asset implements the optimum without knowing the type of any depositor. The types reveal themselves through the choice of date.
+
+\begin{keyresult}[Key result 2: the optimal deposit contract]
+With $\gamma>1$, the optimal contract satisfies $u'(c_1^*)=R\,u'(c_2^*)$ and
+\begin{equation*}
+  c_1^*=\frac{1}{\pi+(1-\pi)R^{1/\gamma-1}},\qquad 1<c_1^*<c_2^*<R .
+\end{equation*}
+\end{keyresult}
+
+\paragraph{Reading the formula.}
+The contract offers insurance. Compared with $(1,R)$, it pays more to those who are impatient and less to those who are patient. Risk aversion sets the amount of insurance. For $\gamma=1$, equation \eqref{eq:dd} gives $c_1^*=1$ and $c_2^*=R$: a consumer with logarithmic utility does not want to pay for it. As $\gamma$ grows without bound, $1/\gamma$ tends to zero and both payments tend to $1/[\pi+(1-\pi)/R]$: insurance becomes complete. For $\gamma<1$, the ranking reverses and $c_1^*<1$. \Cref{fig:contract} shows the optimum as the point where an indifference curve touches the resource constraint.
+
+The insurance has a consequence for the balance sheet. The bank promises $c_1^*>1$ to every depositor at date 1, but one unit of deposits is worth at most 1 at that date. The bank creates liquidity: its liabilities are more liquid than its assets.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\linewidth]{figures/theory_contract.pdf}
+\caption{The optimal deposit contract for $R=1.5$, $\gamma=2$ and $\pi=0.25$. The point ``Autarky'' uses $y=0.4$ and $\lambda=0.6$. The contract is incentive compatible because it lies above the line $c_2=c_1$.}\label{fig:contract}
+\end{figure}
+
+\begin{illustration}\label{ill:contract}
+With $R=1.5$, $\gamma=2$ and $\pi=0.25$, the exponent is $1/2-1=-1/2$ and $1.5^{-1/2}\approx0.8165$. Hence $c_1^*=1/(0.25+0.75\times0.8165)\approx\ToyCone$ and $c_2^*=\sqrt{1.5}\times\ToyCone\approx\ToyCtwo$. The bank invests $y=0.25\times\ToyCone\approx\ToyY$ in the liquid asset. The certain consumption with the same expected utility is \ToyCEopt, against \ToyCEmid{} for $(1,\,1.5)$ and \ToyCEaut{} for the individual of \cref{sec:ch1}.
+\end{illustration}
+
+\begin{checkpoint}
+What happens to $c_1^*$ as $\gamma\to1$? Why does the bank not need to know who is impatient in order to pay the right amounts?
+\end{checkpoint}
+
+% =====================================================================
+\section{Runs as a second equilibrium}\label{sec:ch3}
+Chapter 2 assumed that patient depositors wait. This chapter asks what a patient depositor should do if others do not wait.
+
+\subsection{Withdrawals above the expected share}
+Let $n$ be the share of depositors who withdraw at date 1. All impatient depositors withdraw, so $n\ge\pi$.
+
+\begin{assumption}[Sequential service]\label{ass:seq}
+At date 1, the bank pays $c_1$ to depositors in the order of their arrival until it has no resources left. Those who wait share the remaining assets equally at date 2.
+\end{assumption}
+
+The bank first uses the liquid asset $y$. If $nc_1>y$, it liquidates long assets. Each unit yields $\lambda$, so the number of units sold is
+\begin{equation}\label{eq:liq}
+  \frac{nc_1-y}{\lambda}.
+\end{equation}
+The bank keeps $1-y-(nc_1-y)/\lambda$ units of the long asset, if this number is positive. Each pays $R$ at date 2, and the proceeds are divided among the share $1-n$ who waited. The payoff from waiting is therefore
+\begin{equation}\label{eq:wait}
+  c_2(n)=\frac{R}{1-n}\left[1-y-\frac{nc_1-y}{\lambda}\right]^+,
+\end{equation}
+where $[x]^+=\max(x,0)$. At $n=\pi$, the liquid asset covers all withdrawals, since $y=\pi c_1$. Nothing is liquidated and \eqref{eq:wait} returns the promised $c_2=R(1-y)/(1-\pi)$.
+
+\subsection{The bank is exhausted}
+If all long assets are liquidated, the bank has $y+\lambda(1-y)$ at date 1. The share of depositors that it can pay in full is
+\begin{equation}\label{eq:nbar}
+  \bar n=\frac{y+\lambda(1-y)}{c_1}.
+\end{equation}
+For $n\ge\bar n$, the bracket in \eqref{eq:wait} is zero and those who wait receive nothing. If $\bar n<1$, the bank cannot pay everyone who may ask at date 1. This is the condition
+\begin{equation}\label{eq:runcond}
+  c_1>y+\lambda(1-y).
+\end{equation}
+
+\subsection{The payoff from waiting falls with withdrawals}
+We now show that condition \eqref{eq:runcond} also determines the slope of $c_2(n)$. For $n<\bar n$, let $G(n)$ be the value of the remaining assets at date 2:
+\begin{equation}\label{eq:G}
+  G(n)=R\left[1-y-\frac{nc_1-y}{\lambda}\right],\qquad G'(n)=-\frac{Rc_1}{\lambda}.
+\end{equation}
+The payoff from waiting is $c_2(n)=G(n)/(1-n)$. The quotient rule gives
+\begin{equation}\label{eq:slope1}
+  c_2'(n)=\frac{G'(n)(1-n)+G(n)}{(1-n)^2}.
+\end{equation}
+We insert $G$ and $G'$ in the numerator. The terms in $nc_1$ cancel:
+\begin{align}
+  G'(n)(1-n)+G(n)&=-\frac{Rc_1}{\lambda}+\frac{Rnc_1}{\lambda}+R(1-y)-\frac{Rnc_1}{\lambda}+\frac{Ry}{\lambda}\notag\\
+  &=\frac{R}{\lambda}\left[y+\lambda(1-y)-c_1\right].\label{eq:slope2}
+\end{align}
+The sign does not depend on $n$. Under condition \eqref{eq:runcond}, the bracket is negative and $c_2(n)$ is strictly decreasing until it reaches zero. Each withdrawal takes $c_1$ from a bank whose resources at date 1 are worth less than $c_1$ per depositor, so it harms those who stay.
+
+\begin{definition}[Strategic complementarity]\label{def:sc}
+Actions are strategic complements if the gain from an action increases with the number of others who choose it.
+\end{definition}
+
+The gain from withdrawing compared with waiting is $c_1-c_2(n)$ for $n<\bar n$. It increases with $n$, so withdrawals are strategic complements.
+
+\subsection{The threshold}
+Let $\hat n$ be the share at which a patient depositor is indifferent, $c_2(\hat n)=c_1$. By \eqref{eq:wait},
+\begin{equation}\label{eq:indiff}
+  R\left[1-y-\frac{\hat nc_1-y}{\lambda}\right]=(1-\hat n)c_1 .
+\end{equation}
+We collect the terms in $\hat n$ on one side and the others on the other side:
+\begin{equation}\label{eq:collect}
+  R(1-y)+\frac{Ry}{\lambda}-c_1=\hat n\,c_1\left(\frac R\lambda-1\right).
+\end{equation}
+Dividing by the positive factor $c_1(R/\lambda-1)$ gives
+\begin{equation}\label{eq:nhat}
+  \hat n=\frac{R(1-y)+Ry/\lambda-c_1}{c_1\,(R/\lambda-1)}.
+\end{equation}
+Two properties place $\hat n$ on the axis. First, $\hat n>\pi$ if and only if $c_2>c_1$. This holds because $c_2(\pi)=c_2$ and $c_2(n)$ is decreasing. Second, $\hat n<1$ if and only if \eqref{eq:runcond} holds. To verify it, set the numerator of \eqref{eq:nhat} smaller than the denominator, add $c_1$ to both sides and multiply by $\lambda/R$:
+\begin{equation}\label{eq:equiv}
+  \lambda(1-y)+y<c_1 .
+\end{equation}
+A run threshold inside the unit interval thus exists exactly when the bank cannot pay everyone at date 1. Moreover, $\hat n<\bar n$: waiting already pays less than withdrawing before the bank is exhausted, because $c_2(\bar n)=0<c_1$.
+
+\subsection{Two equilibria}
+Consider the choice of one patient depositor, who is too small to change $n$. If all other patient depositors wait, then $n=\pi<\hat n$, and waiting is best. If all others withdraw, then $n=1>\hat n$. Waiting yields zero, whereas withdrawing gives $c_1$ to those who arrive early enough, so withdrawing is best. Both situations are Nash equilibria.
+
+\begin{definition}[Bank run]\label{def:run}
+A bank run is an equilibrium in which patient depositors withdraw at date 1 because they expect others to do so.
+\end{definition}
+
+It remains to determine whether the optimal contract of chapter 2 satisfies \eqref{eq:runcond}. With $\gamma>1$, we have $c_1^*>1$. With $\lambda\le1$, we have $y+\lambda(1-y)\le1$. The condition always holds.
+
+\begin{keyresult}[Key result 3: existence and threshold of a run]
+A run equilibrium exists if and only if
+\begin{equation*}
+  c_1>y+\lambda(1-y)\iff\hat n<1,\qquad\text{with}\qquad \hat n=\frac{R(1-y)+Ry/\lambda-c_1}{c_1\,(R/\lambda-1)} .
+\end{equation*}
+For $\gamma>1$ and $\lambda\le1$, the optimal deposit contract always admits a run.
+\end{keyresult}
+
+\paragraph{Reading the formula.}
+The condition compares the promise at date 1 with the resources available at date 1. The promise $c_1$ increases with insurance, and the resources increase with liquid holdings $y$ and with the liquidation value $\lambda$. The threshold $\hat n$ measures the distance to a run: a patient depositor waits as long as he or she expects fewer than $\hat n$ withdrawals. A lower $\lambda$ reduces $\hat n$. The last statement of the key result links chapters 2 and 3. The feature that makes the contract valuable, $c_1^*>1$, is the feature that makes the bank fragile. \citet{diamond1983} obtain the two equilibria for $\lambda=1$, and \citet{cooper1998} study how a bank changes its contract and its liquid holdings when it anticipates runs.
+
+The model does not say which equilibrium occurs. Fundamentals are the same in both. A run needs no bad news about assets, only a change in what depositors expect of one another.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{figures/theory_run.pdf}
+\caption{Payoff from waiting, equation \eqref{eq:wait}, and payoff from withdrawing for $R=1.5$, $\gamma=2$, $\pi=0.25$ and $\lambda=0.6$. Beyond $\hat n$ a patient depositor prefers to withdraw. Beyond $\bar n$ the bank is exhausted at date 1, and only the first depositors in line receive $c_1$.}\label{fig:run}
+\end{figure}
+
+\begin{illustration}\label{ill:run}
+Take the contract of Illustration~\ref{ill:contract} and $\lambda=0.6$. Resources at date 1 are $\ToyY+0.6\times0.710\approx\ToyRes$, below $c_1^*\approx\ToyCone$, so a run equilibrium exists. By \eqref{eq:nhat}, the threshold is $\hat n\approx\ToyNhat$, and by \eqref{eq:nbar}, $\bar n\approx\ToyRes/\ToyCone\approx\ToyNbar$. If a share 0.30 withdraws, waiting pays $c_2(0.30)\approx\ToyWaitThree$, more than $c_1^*$. If a share 0.50 withdraws, it pays \ToyWaitFive, less than $c_1^*$, although the bank can still pay everyone in the queue. \Cref{fig:run} shows the complete payoff.
+\end{illustration}
+
+\begin{checkpoint}
+Why is it rational for a patient depositor to withdraw when others do? Between $\hat n$ and $\bar n$, the bank can serve every withdrawal. Why do patient depositors leave nevertheless?
+\end{checkpoint}
+
+% =====================================================================
+\section{Suspension, insurance and uninsured deposits}\label{sec:ch4}
+A run in chapter 3 is a failure of coordination. This chapter studies two rules that change what a patient depositor expects: a limit on withdrawals and a guarantee of deposits.
+
+\subsection{Suspension of convertibility}
+\begin{definition}[Suspension]\label{def:susp}
+Under suspension of convertibility, the bank stops payments at date 1 once a share $n_s$ of depositors has withdrawn. The others are paid at date 2.
+\end{definition}
+
+The number of withdrawals can no longer exceed $n_s$, whatever depositors expect. In the worst case, a patient depositor who waits receives $c_2(n_s)$. Since $c_2(n)$ is decreasing, $c_2(n_s)\ge c_1$ holds if and only if $n_s\le\hat n$. All impatient depositors are served if $n_s\ge\pi$. A suspension rule therefore removes the run and serves all impatient depositors if
+\begin{equation}\label{eq:susp}
+  \pi\le n_s\le\hat n .
+\end{equation}
+The interval is not empty, because $\hat n>\pi$. Under such a rule, waiting is the best action of a patient depositor whatever the others do. No run occurs, and the suspension is never used beyond $\pi$.
+
+The argument depends on a known $\pi$. Suppose instead that the share of impatient depositors can take a low value $\pi_L$ or a high value $\pi_H$, and that the bank cannot observe which one occurred. If the bank sets $n_s<\pi_H$, some impatient depositors remain unpaid in the high state. Their share is
+\begin{equation}\label{eq:unserved}
+  \frac{\pi_H-n_s}{\pi_H}.
+\end{equation}
+If $\pi_H>\hat n$, no value of $n_s$ satisfies both sides of \eqref{eq:susp} in the high state. The bank must choose between unpaid impatient depositors and the possibility of a run. \citet{ennis2009} study a further difficulty: once withdrawals have started, a bank or a government may prefer to continue payments, so an announced suspension may lack credibility.
+
+\subsection{Deposit insurance}
+\begin{definition}[Deposit insurance]\label{def:insurance}
+Deposit insurance is a commitment by a third party to pay the depositor the promised amount if the bank cannot.
+\end{definition}
+
+If all deposits are insured, a patient depositor who waits receives $c_2\ge c_1$ for every $n$. Waiting is then the best action whatever the others do, and the only equilibrium is $n=\pi$. The guarantee is not used in equilibrium, because it removes the reason for the run. In contrast to suspension, it does not require the bank to know $\pi$. It requires that the guarantor has the resources to pay, for instance through taxation.
+
+Insurance has a cost outside the model. Insured depositors have no reason to monitor the bank, which may then take more risk. \citet{demirguc2002} examine this effect empirically.
+
+\subsection{Partial insurance}
+Suppose now that only a share $1-\eta$ of depositors is insured. The uninsured share is $\eta$, and both groups contain the same proportion $\pi$ of impatient consumers. Insured patient depositors wait. Withdrawals are largest if every uninsured depositor withdraws:
+\begin{equation}\label{eq:nmax}
+  n^{\max}=\eta+(1-\eta)\pi .
+\end{equation}
+The first term contains all uninsured depositors, and the second contains the insured impatient ones.
+
+An uninsured patient depositor who expects the others in the group to leave compares $c_1$ with $c_2(n^{\max})$. Leaving is best if $n^{\max}>\hat n$. A run by the uninsured is therefore an equilibrium if and only if $\eta+(1-\eta)\pi>\hat n$. Solving for $\eta$ gives the critical share
+\begin{equation}\label{eq:etahat}
+  \hat\eta=\frac{\hat n-\pi}{1-\pi}.
+\end{equation}
+The same reasoning with $\bar n$ in place of $\hat n$ gives the uninsured share above which such a run exhausts the bank at date 1:
+\begin{equation}\label{eq:etabar}
+  \bar\eta=\frac{\bar n-\pi}{1-\pi}.
+\end{equation}
+Since $\hat n<\bar n$, we have $\hat\eta<\bar\eta$, and three regions follow. For $\eta\le\hat\eta$, the only equilibrium is the one without a run. For $\hat\eta<\eta\le\bar\eta$, the uninsured can run and the bank can pay them all at date 1, but it has fewer assets left for date 2. For $\eta>\bar\eta$, a run by the uninsured exhausts the bank.
+
+\begin{keyresult}[Key result 4: remedies]
+Suspension after $n_s$ withdrawals removes the run if $\pi\le n_s\le\hat n$ and $\pi$ is known. Full insurance removes it for any $\pi$. With an uninsured share $\eta$, a run is excluded if and only if
+\begin{equation*}
+  \eta\le\hat\eta=\frac{\hat n-\pi}{1-\pi}.
+\end{equation*}
+\end{keyresult}
+
+\paragraph{Reading the formula.}
+The numerator $\hat n-\pi$ is the margin of the bank: the share of withdrawals beyond the normal level that patient depositors tolerate. The denominator $1-\pi$ is the share of depositors who are patient. The critical uninsured share is thus the fraction of patient depositors who may leave before the others want to follow. It is zero if $\hat n=\pi$, in which case only full insurance excludes a run. It equals one if $\hat n=1$, in which case no insurance is needed. The rule concerns the uninsured share of the bank and not the insured amount per account: a generous limit per account does not exclude a run if a large part of the funding comes from creditors outside the scheme.
+
+\begin{illustration}\label{ill:eta}
+With $\pi=0.25$, $\hat n\approx\ToyNhat$ and $\bar n\approx\ToyNbar$, equations \eqref{eq:etahat} and \eqref{eq:etabar} give $\hat\eta\approx\ToyEtaRun\%$ and $\bar\eta\approx\ToyEtaFail\%$. A bank with 30\% uninsured depositors is exposed to a run that it could pay at date 1. A bank with 60\% is exposed to one that it could not. For suspension, any $n_s$ between 0.25 and \ToyNhat{} works if $\pi=0.25$ is certain. If $\pi$ can also be 0.40, a rule with $n_s=0.36$ leaves $(0.40-0.36)/0.40=10\%$ of the impatient unpaid in that state.
+\end{illustration}
+
+\begin{checkpoint}
+Why does suspension fail to give the best outcome when $\pi$ is random? Why is an insurance scheme that everyone trusts never used in this model?
+\end{checkpoint}
+
+\begin{summarybox}
+\begin{tabularx}{\linewidth}{@{}Xl@{}}
+Consumption in autarky & \eqref{eq:aut1}, \eqref{eq:aut2} \\
+Resource constraint of a group & \eqref{eq:budget} \\
+First-order condition and optimal contract & \eqref{eq:foc}, \eqref{eq:dd} \\
+Payoff from waiting & \eqref{eq:wait} \\
+Share that exhausts the bank & \eqref{eq:nbar} \\
+Condition for a run equilibrium & \eqref{eq:runcond} \\
+Withdrawal threshold & \eqref{eq:nhat} \\
+Suspension without a run & \eqref{eq:susp} \\
+Critical uninsured shares & \eqref{eq:etahat}, \eqref{eq:etabar} \\
+\end{tabularx}
+\end{summarybox}
+
+% =====================================================================
+\section{Study case: Northern Rock, 2007}\label{sec:case}
+
+\subsection{The question}
+Northern Rock was a British mortgage bank. On 13 September 2007, the press reported that it had asked the Bank of England for support, and queues formed at its branches on the next day \citep{treasury2008}. Depositors withdrew about GBP 4.6 billion within a few days, and on 17 September the government announced a guarantee of deposits \citep{nao2009}. A supervisor reviews the episode and asks: which depositors and creditors ran on Northern Rock, and does the model of the week describe them? The images of the queues suggest a run by retail depositors. The balance sheet permits a check.
+
+\subsection{Data}
+The data are real. Sheet \sheet{Case} of \texttt{week02\_data.xlsx} contains the consolidated balance sheet at 30 June 2007 \citep{nr2007interim} and at 31 December 2007, the latter from the comparative figures of the annual report for 2008 \citep{nr2008annual}. The notebook \texttt{week02\_case\_study.ipynb} contains all computations. We group the liabilities by type. Wholesale funding consists of deposits by banks, other customer accounts and other debt securities. Our totals agree with those of \citet{shin2009}.
+
+\subsection{Method}
+\textbf{Step 1: classification.} Retail deposits are payable on demand or at short notice. Wholesale creditors can decline to renew their claims when these mature. Both groups choose between leaving and staying, as in \cref{sec:ch1}. Securitised notes and covered bonds have longer maturities and are backed by specific mortgages, so we assume that their holders cannot leave within a few months.
+
+\textbf{Step 2: resources.} In \eqref{eq:nbar}, we replace the quantities per unit of deposits by amounts. Let $Y$ be liquid assets, $X$ the long-term assets that the bank is free to sell, and $B$ the claims that can run. The share that exhausts the bank is
+\begin{equation}\label{eq:nbarcase}
+  \bar n=\frac{Y+\lambda X}{B}.
+\end{equation}
+Three definitions of $Y$ and $X$ test the sensitivity of the result. Definition A counts cash, loans to banks and securities as liquid, and assumes that each pound of notes and covered bonds is backed by one pound of mortgages. Definition B treats securities as long-term assets that must be sold at $\lambda$. Definition C is definition A with 1.2 pounds of mortgages behind each pound of notes and bonds, an illustrative value.
+
+\textbf{Step 3: critical liquidation value.} Setting $\bar n=1$ in \eqref{eq:nbarcase} gives the value $\lambda=(B-Y)/X$ below which the withdrawal of all claims exhausts the bank. We compute it for all claims and for wholesale claims alone. The second case describes a bank whose retail deposits are fully insured.
+
+\textbf{Step 4: comparison.} We compare $\bar n$ with the observed fall in retail and wholesale funding between the two dates.
+
+\subsection{Results}
+\Cref{fig:funding,tab:funding} show the funding of the bank. In June, retail deposits covered \CaseRetailShare\% of a balance sheet of GBP \CaseTotal{} billion. In the second half of the year, retail deposits fell by GBP \CaseRetailFall{} billion and wholesale funding by GBP \CaseWholeFall{} billion. Both declines equal \CaseRetailPct\% of the June amount. Wholesale creditors account for \CaseWholeOfOutflow\% of the total outflow of GBP \CaseOutflow{} billion. Securitised notes fell by only \CaseSecPct\%, and covered bonds rose by \CaseCoverPct\%. The loan from the Bank of England reached GBP \CaseBoE{} billion, or \CaseBoEShare\% of the outflow.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/case_funding.pdf}
+\caption{Liabilities and equity of Northern Rock at 30 June and 31 December 2007, in GBP billion.}\label{fig:funding}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Funding of Northern Rock at 30 June and 31 December 2007, in GBP million. The lower part splits retail deposits by product.}\label{tab:funding}
+\input{tables/case_funding.tex}
+\end{table}
+
+\Cref{tab:coverage,fig:critical} report the share $\bar n$. Claims that could run amounted to GBP \CaseClaims{} billion. Without any sale of long-term assets, the bank could pay \CaseZeroA\% of them under definition A and \CaseZeroB\% under definition B. To survive the withdrawal of all claims, it needed to sell its free assets at \CaseCritA{} or \CaseCritB{} of their book value. Under definition C, it could not survive even at $\lambda=1$. If only wholesale creditors could run, the critical value would fall to between \CaseInsA{} and \CaseInsB.
+
+\begin{table}[H]
+\centering\small
+\caption{Share of retail and wholesale claims that Northern Rock could pay in June 2007, in percent, by liquidation value and definition of free assets (equation \eqref{eq:nbarcase}). The last two rows give the liquidation value below which the withdrawal of the stated claims exhausts the bank.}\label{tab:coverage}
+\input{tables/case_coverage.tex}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.66\linewidth]{figures/case_critical.pdf}
+\caption{Share of retail and wholesale claims that exhausts Northern Rock, by liquidation value, balance sheet of 30 June 2007. The horizontal line at \CaseObserved\% is the observed fall in these claims between June and December 2007. The dotted line marks 100\%.}\label{fig:critical}
+\end{figure}
+
+\subsection{Interpretation}
+\textbf{Wholesale creditors ran at least as much as retail depositors.} The two groups withdrew the same proportion of their claims, and the wholesale outflow was the larger amount. The sequence of events supports the view that wholesale funding came first. According to \citet{shin2009}, short-term funding markets had almost stopped on 9 August 2007, five weeks before the queues.
+
+\textbf{The queues were not representative of retail withdrawals.} Branch accounts fell by \CaseBranchPct\%, less than postal (\CasePostalPct\%), internet (\CaseInternetPct\%) and offshore accounts (\CaseOffshorePct\%). Depositors who could leave without a visit to a branch left in larger proportions.
+
+\textbf{The structure of the bank satisfied the condition for a run.} The bank could pay all claims at short notice only if its mortgages sold close to book value, at a time when funding markets had almost stopped. This corresponds to condition \eqref{eq:runcond}. The observed outflow of \CaseObserved\% was below 100\%. The guarantee and the central bank loan were in place for part of the period, so this figure does not measure an unassisted run. Without the loan, the bank would have needed a liquidation value of at least \CaseNeeded{} under definition A to pay the same outflow.
+
+\textbf{Deposit insurance covered the smaller problem.} At the time, British insurance covered the first GBP 2,000 in full and 90\% of the next GBP 33,000 \citep{shin2009}. A depositor who waited could lose money, so $\eta$ in \eqref{eq:etahat} was high even within the retail group. Full insurance would have reduced the critical liquidation value from \CaseCritA{} to \CaseInsA{} under definition A. It would not have changed the choice of wholesale creditors.
+
+Two limits apply. The balance sheets are six months apart, so they do not date the withdrawals or separate those before the guarantee from those after it. In addition, the model excludes doubts about the value of assets, whereas creditors in 2007 may have had such doubts. The data show that the bank was exposed to a coordination failure. They do not prove that beliefs alone caused the outflow.
+
+\subsection{Questions for discussion}
+\begin{enumerate}
+  \item Was partial insurance of retail deposits relevant to the outcome? Use the critical values of \cref{tab:coverage}.
+  \item Which assumption of the model fits wholesale funding least well? Consider maturity, the size of each creditor and the information that creditors hold.
+  \item The balance sheets are six months apart. What does this imply for the claim that the retail queue caused the failure, or that it followed it? Which data would settle the question?
+\end{enumerate}
+
+\bibliography{references}
+\end{document}

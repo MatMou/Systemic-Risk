@@ -1,0 +1,468 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{coursestyle}
+\setcourse{}{Systemic Risk}
+\setdocument{Week 8}{Lecture notes}
+\InputIfFileExists{numbers.tex}{}{}
+\InputIfFileExists{theory_numbers.tex}{}{}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+
+\title{\textbf{Week 8: Expected capital shortfall: MES and SRISK}\\[4pt]\large Lecture notes}
+\author{Mathis Mourey\thanks{The Hague University of Applied Sciences (THUAS), The Hague, The Netherlands; Universit\'e Grenoble Alpes, Grenoble, France.}}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{objectives}
+By the end of this week, you will be able to:
+\begin{enumerate}[label={W8.\arabic*},leftmargin=3.8em]
+  \item derive marginal expected shortfall as a component of system expected shortfall (Bloom: Apply; serves CLO4);
+  \item estimate time-varying MES and SRISK (Bloom: Apply; serves CLO4);
+  \item compare the rankings given by different measures and explain their divergence (Bloom: Analyse; serves CLO5).
+\end{enumerate}
+\end{objectives}
+
+\paragraph{Prerequisites.}
+CoVaR (week 7) conditions on the distress of an institution. The measures of this week condition on the distress of the system. They use expected shortfall (week 7, eq.~(1.2)) and the Gaussian decomposition of two returns (week 7, eq.~(3.3)). Week 1 defined the capital ratio, which reappears in the definition of a capital shortfall.
+
+\paragraph{Notation.}
+\Cref{tab:notation} lists the symbols of the week. Returns are in percent, and MES is a positive number for a loss. LRMES is a share of equity.
+
+\begin{table}[H]
+\centering\small
+\caption{Notation introduced in week 8.}\label{tab:notation}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Symbol & Meaning & Unit or domain \\
+\midrule
+$w_i$ & Weight of institution $i$ in the system & $\sum_iw_i=1$ \\
+$MES_i$ & Marginal expected shortfall & percent \\
+$\beta_i$ & Beta, $\rho_{im}\sigma_i/\sigma_m$ & ratio \\
+$\sigma_t^2,\ \epsilon_t$ & Conditional variance, standardised return & percent$^2$; none \\
+$c_0,\dots,c_3$ & Parameters of the variance equation & non-negative \\
+$\varpi$ & Persistence of the variance & $[0,1)$ \\
+$\bm Q_t,\ d_1,\ d_2$ & Matrix and parameters of the correlation equation & \\
+$V_i,\ D_i$ & Market value of equity, book value of liabilities & currency \\
+$\bar k$ & Prudential capital ratio & usually 8\% \\
+$d$ & Market decline that defines a crisis & usually 40\% \\
+$LRMES_i$ & Long-run marginal expected shortfall & $(-\infty,1)$ \\
+$SRISK_i$ & Expected capital shortfall in a crisis & currency \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{Marginal expected shortfall}\label{sec:ch1}
+This chapter splits the tail risk of a system into the contributions of its members.
+
+\subsection{Decomposition of system risk}
+Let the return of the system be the weighted average of the returns of its $N$ institutions:
+\begin{equation}\label{eq:rm}
+  r_m=\sum_{i=1}^Nw_i\,r_i .
+\end{equation}
+The expected shortfall of the system is the average loss on the days on which the system return is in its tail. Because the expectation is linear,
+\begin{equation}\label{eq:decomp}
+  ES_m^q=-\mathbb E\left[r_m\mid r_m\le-VaR_m^q\right]=\sum_{i=1}^Nw_i\left(-\mathbb E\left[r_i\mid r_m\le-VaR_m^q\right]\right).
+\end{equation}
+
+\begin{definition}[Marginal expected shortfall]\label{def:mes}
+The marginal expected shortfall of institution $i$ is its average loss when the system is in its tail:
+\begin{equation}\label{eq:mes}
+  MES_i^q=-\mathbb E\left[r_i\mid r_m\le-VaR_m^q\right].
+\end{equation}
+\end{definition}
+
+The definition follows \citet{acharya2017}. By \eqref{eq:decomp}, the weighted values add up to the risk of the system: $ES_m=\sum_iw_iMES_i$. The conditioning event is the same for all institutions, which is why the terms can be added. The individual values $ES_i$ use a different event for each institution, and their weighted sum is at least $ES_m$, because expected shortfall is subadditive (week 7).
+
+\subsection{MES as a derivative}
+The word ``marginal'' refers to a derivative. Suppose that the weight of institution $i$ increases slightly. Write $v=VaR_m^q$ and
+\begin{equation*}
+  ES_m=-\frac1q\,\mathbb E\left[r_m\,\mathbf 1\{r_m\le-v\}\right].
+\end{equation*}
+The weight $w_i$ acts in two ways: through $r_m$ inside the expectation and through the set $\{r_m\le-v\}$. The first effect is $-\frac1q\mathbb E[r_i\,\mathbf 1\{r_m\le-v\}]=MES_i$. For the second, a change of the set adds or removes outcomes at its boundary, where $r_m=-v$. Its contribution is $\frac vq$ times the change in $\Pr(r_m\le-v)$. This probability is equal to $q$ for every $w_i$ by the definition of VaR, so its change is zero. Therefore,
+\begin{equation}\label{eq:grad}
+  \frac{\partial ES_m^q}{\partial w_i}=MES_i^q .
+\end{equation}
+
+\begin{assumption}[Continuity]\label{ass:cont}
+The returns have a continuous joint distribution, so that the quantile is unique and the derivative exists.
+\end{assumption}
+
+Equation \eqref{eq:grad} holds for a small change in one weight, with the others fixed. It does not describe the removal of a large institution, which changes the tail event itself.
+
+\subsection{The Gaussian case}
+Let the returns be jointly normal with means of zero. Exchanging the roles of $i$ and $m$ in the decomposition of week 7 gives $r_i=\beta_ir_m+u_i$ with $\beta_i=\rho_{im}\sigma_i/\sigma_m$ and $u_i$ independent of $r_m$ with mean zero. The conditional mean of $u_i$ is zero, so
+\begin{equation}\label{eq:mesnormal}
+  MES_i^q=-\beta_i\,\mathbb E\left[r_m\mid r_m\le-VaR_m^q\right]=\beta_i\,ES_m^q=\frac{\phi(z_q)}q\,\rho_{im}\,\sigma_i .
+\end{equation}
+The last step inserts $ES_m^q=\sigma_m\phi(z_q)/q$. The first two equalities do not need normality. They hold whenever $r_i=\beta_ir_m+u_i$ and the mean of $u_i$ is zero for every value of $r_m$.
+
+\subsection{Estimation}
+The simplest estimator is the average of $-r_{i,t}$ over the days on which $r_{m,t}$ is at or below its empirical $q$-quantile. It needs no model, but it uses only $qT$ days and assumes that the joint distribution is constant over time. Chapter 2 relaxes the second assumption.
+
+The precision of this estimator follows from that of a sample mean. If the returns are independent over time and $s_i$ is the standard deviation of $r_i$ on the tail days,
+\begin{equation}\label{eq:semes}
+  \mathrm{se}\left(\widehat{MES}_i\right)\approx\frac{s_i}{\sqrt{qT}} .
+\end{equation}
+With $q=5\%$ and $T=1000$, there are 50 tail days. If $s_i=3\%$, the standard error is $3/\sqrt{50}\approx0.42$ percentage points. The approximation treats the threshold $-VaR_m^q$ as known. A smaller $q$ moves the measure closer to a crisis but leaves fewer observations: at $q=1\%$, only 10 days remain, and the standard error rises to about 0.95. A direct estimate of the loss in a crisis that occurs once in several decades is therefore not possible. Such a loss must be extrapolated with a model, as chapter 3 does.
+
+\begin{keyresult}[Key result 1: contribution to system risk]
+The expected shortfall of the system is the weighted sum of marginal expected shortfalls, and each is the derivative of system risk with respect to a weight:
+\begin{equation*}
+  ES_m^q=\sum_iw_i\,MES_i^q,\qquad MES_i^q=\frac{\partial ES_m^q}{\partial w_i}.
+\end{equation*}
+For normal returns with mean zero, $MES_i^q=\beta_iES_m^q$.
+\end{keyresult}
+
+\paragraph{Reading the formula.}
+The product $w_iMES_i$ is the contribution of institution $i$ to system risk, and $w_iMES_i/ES_m$ is its share. In the Gaussian case, the share is $w_i\beta_i$, and these shares sum to one. An institution with $\beta_i<1$ contributes less than its weight, and one with $\beta_i>1$ contributes more. If $\beta_i<0$, the institution gains on average when the system loses, and its contribution is negative.
+
+\begin{illustration}\label{ill:euler}
+Two institutions have equal weights, standard deviations of 2\% and 4\% and a correlation of 0.25. Their covariance is 2. The variance of the system is $0.25\times4+0.25\times16+2\times0.25\times2=\ToyVarm$, and $\sigma_m=\ToySm\%$. The covariances with the system are $0.5\times4+0.5\times2=\ToyCovA$ and $0.5\times2+0.5\times16=\ToyCovB$, so the betas are $\ToyBetaA$ and $\ToyBetaB$. For $q=5\%$, $ES_m=\ToyFactor\times\ToySm\%=\ToyESm\%$. The MES are \ToyMESA\% and \ToyMESB\%, and $0.5\times\ToyMESA+0.5\times\ToyMESB=\ToyESm$ up to rounding. The second institution has half of the weight and three quarters of the risk. The individual ES are \ToyESA\% and \ToyESB\%, with an average of \ToyESsum\%, above $ES_m$.
+\end{illustration}
+
+\begin{checkpoint}
+Why do the values $w_iMES_i$ add up to $ES_m$, whereas the values $w_iES_i$ do not? Can an institution with a high individual ES have a low MES?
+\end{checkpoint}
+
+% =====================================================================
+\section{Dynamic volatility and correlation}\label{sec:ch2}
+Volatility and correlation change over time. A measure of current risk needs their current values. This chapter presents two models that estimate them from past returns.
+
+\subsection{Conditional variance}
+Let $r_t$ be a return with a mean of zero, and write
+\begin{equation}\label{eq:ret}
+  r_t=\sigma_t\,\epsilon_t,
+\end{equation}
+where $\epsilon_t$ has mean zero and variance one and is independent over time, and $\sigma_t$ is known at the end of period $t-1$.
+
+\begin{definition}[GJR-GARCH model]\label{def:gjr}
+In the model of \citet{glosten1993}, the conditional variance follows
+\begin{equation}\label{eq:gjr}
+  \sigma_t^2=c_0+\left(c_1+c_2\,\mathbf 1\{r_{t-1}<0\}\right)r_{t-1}^2+c_3\,\sigma_{t-1}^2 ,
+\end{equation}
+with $c_0>0$ and $c_1,c_2,c_3\ge0$.
+\end{definition}
+
+The new variance combines three elements: a constant, the last squared return and the previous variance. A positive $c_2$ makes the variance respond more to a loss than to a gain of the same size (\cref{fig:garch}, left panel).
+
+Assume that $\epsilon_t$ is symmetric. Then a return is negative with probability $1/2$, independently of its size, and $\mathbb E_{t-2}[\mathbf 1\{r_{t-1}<0\}r_{t-1}^2]=\sigma_{t-1}^2/2$. Taking the expectation of \eqref{eq:gjr} at the end of period $t-2$ gives $\mathbb E_{t-2}[\sigma_t^2]=c_0+\varpi\,\sigma_{t-1}^2$ with
+\begin{equation}\label{eq:persist}
+  \varpi=c_1+\frac{c_2}2+c_3,\qquad\bar\sigma^2=\frac{c_0}{1-\varpi}.
+\end{equation}
+The parameter $\varpi$ is the persistence of the variance. If $\varpi<1$, the variance has the constant long-run mean $\bar\sigma^2$. This value solves $\bar\sigma^2=c_0+\varpi\bar\sigma^2$. Subtracting this equation and iterating the expectation,
+\begin{equation}\label{eq:forecast}
+  \mathbb E_t\left[\sigma_{t+h}^2\right]=\bar\sigma^2+\varpi^{h-1}\left(\sigma_{t+1}^2-\bar\sigma^2\right).
+\end{equation}
+The expected variance returns to its long-run mean at the rate $\varpi$ (\cref{fig:garch}, right panel).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/theory_garch.pdf}
+\caption{Left: response of the variance to the last return for $c=(0.02,0.02,0.12,0.90)$ and $\sigma_{t-1}^2=1$; the dashed line is the symmetric model with the same persistence. Right: expected variance after a high and a low starting value.}\label{fig:garch}
+\end{figure}
+
+\subsection{Estimation}
+If $\epsilon_t$ is standard normal, the density of $r_t$ given the past is normal with variance $\sigma_t^2$. The log-likelihood is, up to a constant,
+\begin{equation}\label{eq:lik}
+  \ln\mathcal L(c_0,c_1,c_2,c_3)=-\frac12\sum_{t=1}^T\left(\ln\sigma_t^2+\frac{r_t^2}{\sigma_t^2}\right).
+\end{equation}
+For given parameters, \eqref{eq:gjr} produces all variances from a starting value, for example the sample variance. A numerical search then finds the parameters that maximise \eqref{eq:lik}. The first term penalises high variances, and the second penalises variances that are too low for the observed returns.
+
+Two checks of the estimated model use the standardised returns $\hat\epsilon_t=r_t/\hat\sigma_t$. Their variance should be close to one, and their squares should not be correlated over time. Correlation in $\hat\epsilon_t^2$ means that the model has not captured all volatility clusters. The standardised returns of financial series usually have heavier tails than a normal distribution. The estimates of $c_0,\dots,c_3$ remain consistent in this case if the variance equation is correct, but \eqref{eq:mesnormal} then understates losses far in the tail.
+
+\subsection{Conditional correlation}
+\begin{definition}[Dynamic conditional correlation]\label{def:dcc}
+Let $\bm\epsilon_t=(\epsilon_{i,t},\epsilon_{m,t})'$ be the standardised returns. In the model of \citet{engle2002},
+\begin{align}
+  \bm Q_t&=(1-d_1-d_2)\,\bar{\bm Q}+d_1\,\bm\epsilon_{t-1}\bm\epsilon_{t-1}'+d_2\,\bm Q_{t-1},\label{eq:dcc}\\
+  \rho_t&=\frac{Q_{im,t}}{\sqrt{Q_{ii,t}\,Q_{mm,t}}},\label{eq:rho}
+\end{align}
+where $\bar{\bm Q}$ is the sample average of $\bm\epsilon_t\bm\epsilon_t'$, $d_1,d_2\ge0$ and $d_1+d_2<1$.
+\end{definition}
+
+Equation \eqref{eq:dcc} has the same structure as a variance equation. A day on which both standardised returns are large and have the same sign raises $Q_{im}$ and thus the correlation. The division in \eqref{eq:rho} ensures that $\rho_t$ lies between $-1$ and $1$.
+
+The model is estimated in two steps. The first step estimates \eqref{eq:gjr} for each series and computes $\epsilon_{i,t}=r_{i,t}/\sigma_{i,t}$. The second step maximises the likelihood of a bivariate normal distribution with unit variances and correlation $\rho_t$. The determinant of its covariance matrix is $1-\rho_t^2$, and
+\begin{equation}\label{eq:dcclik}
+  \ln\mathcal L(d_1,d_2)=-\frac12\sum_{t=1}^T\left[\ln\left(1-\rho_t^2\right)+\frac{\epsilon_{i,t}^2+\epsilon_{m,t}^2-2\rho_t\,\epsilon_{i,t}\,\epsilon_{m,t}}{1-\rho_t^2}\right].
+\end{equation}
+
+\subsection{Dynamic MES}
+Applying \eqref{eq:mesnormal} to the conditional distribution of each day gives
+\begin{equation}\label{eq:mest}
+  MES_{i,t}=\frac{\phi(z_q)}q\,\rho_t\,\sigma_{i,t},\qquad\beta_{i,t}=\rho_t\,\frac{\sigma_{i,t}}{\sigma_{m,t}} .
+\end{equation}
+
+\begin{keyresult}[Key result 2: time-varying MES]
+With conditional normality, $MES_{i,t}=\frac{\phi(z_q)}q\,\rho_t\,\sigma_{i,t}$, where $\sigma_{i,t}$ follows \eqref{eq:gjr} and $\rho_t$ follows \eqref{eq:dcc} and \eqref{eq:rho}.
+\end{keyresult}
+
+\paragraph{Reading the formula.}
+MES rises if the institution becomes more volatile or more correlated with the system. In a crisis both usually occur. The value of beta depends on the \emph{relative} volatility $\sigma_{i,t}/\sigma_{m,t}$. If the volatility of the institution and that of the system double, MES doubles and beta does not change. MES therefore moves strongly over time, whereas beta moves less. The formula inherits the assumption of normality within a day. The conditional variance creates heavy tails in the long run, but a jump within one day is not captured.
+
+\begin{illustration}\label{ill:garch}
+Let $c=(0.02,0.02,0.12,0.90)$. The persistence is $0.02+0.06+0.90=\ToyKappa$, and the long-run variance is $0.02/0.02=\ToyBar$. If $\sigma_{t-1}^2=1$, a return of $+2\%$ gives $\sigma_t^2=0.02+0.02\times4+0.90=\ToyUp$. A return of $-2\%$ gives $0.02+0.14\times4+0.90=\ToyDown$. The volatility rises from 1\% to \ToyDownVol\%. After 20 further days, the expected variance is still \ToyForecast. The excess over the long-run mean is halved in about \ToyHalf{} days. With $\rho_t=0.6$, the MES at $q=5\%$ rises from \ToyMESlow\% to \ToyMEShigh\%.
+\end{illustration}
+
+\begin{checkpoint}
+Which parameter makes the variance respond more to losses than to gains? The correlation estimated for a day is higher than the sample correlation. Which past returns could have caused this?
+\end{checkpoint}
+
+% =====================================================================
+\section{SRISK}\label{sec:ch3}
+MES describes the loss of equity on a bad day. This chapter translates a longer market decline into the capital that an institution would lack.
+
+\subsection{Capital shortfall}
+Week 1 defined the capital ratio with book values. The measures of this chapter use the market value of equity, $V_i$. The assets of the institution are measured as $D_i+V_i$, the sum of the book value of liabilities and the market value of equity. A prudential rule requires equity of at least a share $\bar k$ of assets.
+
+\begin{definition}[Capital shortfall]\label{def:cs}
+The capital shortfall is the difference between required and available equity:
+\begin{equation}\label{eq:cs}
+  CS_i=\bar k\left(D_i+V_i\right)-V_i=\bar k\,D_i-(1-\bar k)\,V_i .
+\end{equation}
+\end{definition}
+
+A negative value is a capital surplus. An institution with a shortfall can fail to raise new equity in a crisis, because investors are then short of capital as well. \citet{acharya2012} argue that a shortfall is costly for the economy when the whole financial sector is undercapitalised, since other institutions cannot take over the activity.
+
+\subsection{Long-run marginal expected shortfall}
+\begin{definition}[LRMES]\label{def:lrmes}
+A crisis is a decline of the market by the share $d$ over a long period, for example six months. $LRMES_i$ is the expected share of its equity value that institution $i$ loses in a crisis.
+\end{definition}
+
+\citet{brownlees2017} compute LRMES by simulation of a dynamic model. An approximation avoids the simulation. Assume that the log return of the institution over the whole period is $\beta_i$ times the log return of the market, and ignore the specific part. A market decline by the share $d$ is a log return of $\ln(1-d)$. The equity value is then multiplied by $\exp(\beta_i\ln(1-d))=(1-d)^{\beta_i}$, and
+\begin{equation}\label{eq:lrmes}
+  LRMES_i=1-\exp\left(\beta_i\ln(1-d)\right)=1-(1-d)^{\beta_i}.
+\end{equation}
+For $\beta_i=1$ the institution loses the share $d$, like the market. For $\beta_i>1$ it loses more, but never more than its whole value.
+
+The approximation has three limits. It ignores the specific risk of the institution, which matters because equity cannot fall below zero. It uses the current beta for the whole period, although beta can rise in a crisis. It also evaluates the loss at a decline of exactly $d$, whereas a crisis includes larger declines. The simulation of \citet{brownlees2017} addresses these points. It draws many paths of the two returns from the estimated GJR-GARCH and DCC models, keeps the paths on which the market falls by more than $d$, and averages the loss of the institution over these paths.
+
+\subsection{Definition of SRISK}
+\begin{assumption}[Constant debt]\label{ass:debt}
+The book value of liabilities does not change during the crisis.
+\end{assumption}
+
+\begin{definition}[SRISK]\label{def:srisk}
+SRISK is the expected capital shortfall of an institution, conditional on a crisis:
+\begin{equation}\label{eq:srisk}
+  SRISK_i=\mathbb E\left[CS_i\mid\text{crisis}\right]=\bar k\,D_i-(1-\bar k)\,V_i\left(1-LRMES_i\right).
+\end{equation}
+\end{definition}
+
+The second equality uses Assumption~\ref{ass:debt}: only $V_i$ changes, and its expected value in the crisis is $V_i(1-LRMES_i)$. Inserting \eqref{eq:cs} separates the present from the crisis:
+\begin{equation}\label{eq:split}
+  SRISK_i=\underbrace{CS_i}_{\text{shortfall today}}+\underbrace{(1-\bar k)\,V_i\,LRMES_i}_{\text{effect of the crisis}} .
+\end{equation}
+
+SRISK is positive if required equity exceeds the expected value of equity. Dividing \eqref{eq:srisk} by $V_i$ gives a condition for leverage:
+\begin{equation}\label{eq:break}
+  SRISK_i>0\iff\frac{D_i}{V_i}>\frac{1-\bar k}{\bar k}\left(1-LRMES_i\right).
+\end{equation}
+For $\bar k=8\%$, an institution has a shortfall at current prices if $D_i/V_i>\ToyBreakNow$. In a crisis with $d=40\%$, the threshold for $\beta_i=1$ falls to \ToyBreakOne{} (\cref{fig:srisk}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.70\linewidth]{figures/theory_srisk.pdf}
+\caption{SRISK per unit of market value as a function of leverage, for $\bar k=8\%$ and $d=40\%$.}\label{fig:srisk}
+\end{figure}
+
+\subsection{Closing the shortfall}
+How much equity must an institution raise so that its SRISK is zero? Suppose that it issues new shares worth $x$ and uses the proceeds to repay debt. Its liabilities fall to $D_i-x$ and its market value rises to $V_i+x$, if the issue does not change the value of the existing shares or LRMES. The new SRISK is
+\begin{equation*}
+  \bar k(D_i-x)-(1-\bar k)(V_i+x)(1-LRMES_i)=SRISK_i-x\left[\bar k+(1-\bar k)(1-LRMES_i)\right].
+\end{equation*}
+Setting this to zero gives
+\begin{equation}\label{eq:close}
+  x_i=\frac{SRISK_i}{\bar k+(1-\bar k)(1-LRMES_i)} .
+\end{equation}
+The denominator is below one, so the required issue \emph{exceeds} SRISK. The new shares also lose value in the crisis, and only the part that remains counts. In a crisis that has already occurred, $LRMES_i=0$ applies to the new shares and the denominator is one: an amount of $CS_i$ is sufficient. Capital raised before a crisis must therefore be larger than the shortfall that it is meant to prevent. This does not make early action more expensive for society, because shares are difficult to sell during a crisis.
+
+\subsection{Aggregation}
+For the system, only positive values count, because the surplus of one institution is usually not available to another in a crisis. With $x^+=\max(x,0)$, the share of institution $i$ is
+\begin{equation}\label{eq:share}
+  SRISK\%_i=\frac{SRISK_i^+}{\sum_jSRISK_j^+}.
+\end{equation}
+This treatment has a consequence for mergers. Suppose that two institutions merge, that $D$ and $V$ are added and that the LRMES of the new institution is the average weighted by $V$. By \eqref{eq:srisk}, the SRISK of the new institution is $SRISK_i+SRISK_j$. Since $(x+y)^+\le x^++y^+$, the aggregate never rises, and it falls if one of the two has a surplus. The merger creates no new capital. It makes the surplus of one part available to the other.
+
+The positive part also matters for a single institution. SRISK is the shortfall at the expected equity value. The expected amount that is actually missing is $\mathbb E[CS_i^+\mid\text{crisis}]$. Because $x^+$ is convex, Jensen's inequality gives
+\begin{equation}\label{eq:jensen}
+  \mathbb E\left[CS_i^+\mid\text{crisis}\right]\ge\left(\mathbb E\left[CS_i\mid\text{crisis}\right]\right)^+=SRISK_i^+ .
+\end{equation}
+An institution with an SRISK of zero still lacks capital in some crises. The difference is largest for institutions near the threshold \eqref{eq:break} and for those with a high specific risk.
+
+\begin{keyresult}[Key result 3: expected capital shortfall]
+With constant debt and a crisis defined by a market decline $d$,
+\begin{equation*}
+  SRISK_i=\bar k\,D_i-(1-\bar k)\,V_i\,(1-LRMES_i),\qquad LRMES_i=1-(1-d)^{\beta_i}.
+\end{equation*}
+\end{keyresult}
+
+\paragraph{Reading the formula.}
+SRISK increases with liabilities, with beta and with the two policy parameters $\bar k$ and $d$. It decreases with the market value of equity. Its unit is a currency, so it grows with the size of the institution: if $D_i$ and $V_i$ double, SRISK doubles. If the market does not fall ($d=0$) or if $\beta_i=0$, SRISK is the shortfall today. If $d$ tends to one, all equity is lost and SRISK tends to $\bar kD_i$ for every positive beta. The formula uses book liabilities as a measure of what is owed and ignores their maturity. An institution with stable deposits and one with overnight funding have the same SRISK if the other values agree, although weeks 2 to 4 showed that their risks differ.
+
+\begin{illustration}\label{ill:srisk}
+Let $D=900$, $V=60$, $\beta=1.5$, $\bar k=8\%$ and $d=40\%$. Then $LRMES=1-0.6^{1.5}=\ToyLR\%$, and the equity value in the crisis is \ToyVafter. $SRISK=72-0.92\times\ToyVafter=\ToySRISK$. By \eqref{eq:split}, \ToyNow{} is the shortfall at current prices and \ToyCrisis{} is the effect of the crisis. Leverage is \ToyLev, far above the threshold \ToyBreak{} from \eqref{eq:break}. An issue of new shares that repays debt must amount to $\ToySRISK/(0.08+0.92\times0.465)=\ToyIssue$ to close the shortfall.
+\end{illustration}
+
+\begin{checkpoint}
+Which part of SRISK would be unchanged if the market did not fall? An institution issues new debt and pays the proceeds to its shareholders. How do $D_i$, $V_i$ and SRISK change?
+\end{checkpoint}
+
+% =====================================================================
+\section{Comparing measures}\label{sec:ch4}
+Three measures now rank institutions: $\Delta CoVaR$, MES and SRISK. This chapter shows when their rankings must differ.
+
+\subsection{A common structure}
+\begin{assumption}[Joint normality]\label{ass:normal}
+The returns of each institution and of the system are jointly normal with means of zero, and all measures use the same $q$ and the same system return.
+\end{assumption}
+
+Collecting the results of week 7 and of this week,
+\begin{equation}\label{eq:common}
+\begin{gathered}
+  \Delta CoVaR_i=z_q\,\sigma_m\,\rho_{im},\qquad MES_i=\frac{\phi(z_q)}q\,\rho_{im}\,\sigma_i,\\
+  SRISK_i=\bar kD_i-(1-\bar k)V_i(1-d)^{\beta_i}.
+\end{gathered}
+\end{equation}
+The factors $z_q\sigma_m$ and $\phi(z_q)/q$ are the same for all institutions and do not affect a ranking. $\Delta CoVaR$ ranks by $\rho_{im}$. MES ranks by $\rho_{im}\sigma_i$, which gives the same order as beta. SRISK adds liabilities and market value to beta. The survey of \citet{benoit2017} discusses these measures as part of a wider class based on market data.
+
+Two institutions $i$ and $j$ are ranked in opposite order by $\Delta CoVaR$ and MES if $\rho_{im}>\rho_{jm}$ and $\rho_{im}\sigma_i<\rho_{jm}\sigma_j$. For positive correlations, both conditions hold together if
+\begin{equation}\label{eq:diverge}
+  1<\frac{\rho_{im}}{\rho_{jm}}<\frac{\sigma_j}{\sigma_i}.
+\end{equation}
+The institution with the lower correlation must be sufficiently more volatile. If all institutions had the same volatility, both rankings would be identical.
+
+\subsection{Rank correlation}
+\begin{definition}[Rank correlation]\label{def:spearman}
+Let $R_i$ and $R_i'$ be the ranks of institution $i$ under two measures, without ties, and $N$ the number of institutions. The coefficient of Spearman is the correlation of the ranks:
+\begin{equation}\label{eq:spearman}
+  \rho_S=1-\frac{6\sum_i\left(R_i-R_i'\right)^2}{N\left(N^2-1\right)} .
+\end{equation}
+\end{definition}
+
+It equals one for identical and minus one for opposite rankings. The formula follows from the ordinary correlation because the ranks $1,\dots,N$ have a known variance, $(N^2-1)/12$. The variance of a difference is $\Var(R-R')=2\Var(R)(1-\rho_S)$, and since both means are equal, it is also $\frac1N\sum_i(R_i-R_i')^2$. Solving for $\rho_S$ gives \eqref{eq:spearman}.
+
+A rank correlation from few institutions is imprecise. For independent rankings, its standard deviation is $1/\sqrt{N-1}$. With $N=8$, this is 0.38, so values up to about 0.7 can occur by chance.
+
+\subsection{Which measure for which question?}
+The divergence of the rankings is not a defect. The measures answer different questions. $\Delta CoVaR$ asks how the system is distributed when the institution is in distress. MES asks how much the institution loses when the system is in distress. SRISK asks how much capital it would then lack. None of them identifies a cause, for the reasons given in week 7. All of them depend on market prices, so they react quickly, but they also reflect any mispricing of risk by the market. If investors underestimate a risk, volatility and correlation are low and the measures are low as well.
+
+\begin{keyresult}[Key result 4: divergent rankings]
+For normal returns, $\Delta CoVaR$ ranks institutions by $\rho_{im}$ and MES by $\rho_{im}\sigma_i$. The two orders differ for institutions $i$ and $j$ if
+\begin{equation*}
+  1<\frac{\rho_{im}}{\rho_{jm}}<\frac{\sigma_j}{\sigma_i}.
+\end{equation*}
+SRISK also depends on size and leverage.
+\end{keyresult}
+
+\paragraph{Reading the formula.}
+The left inequality states that $i$ is more correlated with the system. The right one states that the volatility of $j$ more than compensates for this. A large, diversified bank with a low volatility has a high $\Delta CoVaR$ and a low MES. A small and volatile institution has the opposite profile. Neither measure knows the size of the institution, because both use returns. SRISK includes size and can therefore be high for a large bank with an average beta.
+
+\begin{illustration}\label{ill:ranks}
+\Cref{tab:ranks} shows three institutions with $\sigma_m=1.2\%$. Each measure selects a different institution as the first. A has the highest correlation, B the highest volatility, and C combines large liabilities with little equity. The rank correlation between $\Delta CoVaR$ and MES is $\ToySpearCM$, that between $\Delta CoVaR$ and SRISK is \ToySpearCS, and that between MES and SRISK is $\ToySpearMS$.
+\end{illustration}
+
+\begin{table}[H]
+\centering\small
+\caption{Three measures for three institutions ($q=5\%$, $\bar k=8\%$, $d=40\%$), with ranks in parentheses. Volatilities, $\Delta CoVaR$ and MES are in percent.}\label{tab:ranks}
+\input{tables/theory_ranks.tex}
+\end{table}
+
+\begin{checkpoint}
+Which measure would identify a large, stable and highly leveraged bank? Two institutions have the same beta. Do MES and SRISK give them the same rank?
+\end{checkpoint}
+
+\begin{summarybox}
+\begin{tabularx}{\linewidth}{@{}Xl@{}}
+Marginal expected shortfall and decomposition of system risk & \eqref{eq:mes}, \eqref{eq:decomp} \\
+MES as a derivative and in the Gaussian case & \eqref{eq:grad}, \eqref{eq:mesnormal} \\
+Conditional variance, persistence and forecast & \eqref{eq:gjr}, \eqref{eq:persist}, \eqref{eq:forecast} \\
+Conditional correlation & \eqref{eq:dcc}, \eqref{eq:rho} \\
+Dynamic MES and beta & \eqref{eq:mest} \\
+Capital shortfall, LRMES and SRISK & \eqref{eq:cs}, \eqref{eq:lrmes}, \eqref{eq:srisk} \\
+Leverage at which SRISK is zero and share issue that closes it & \eqref{eq:break}, \eqref{eq:close} \\
+Share in the system & \eqref{eq:share} \\
+Condition for divergent rankings and rank correlation & \eqref{eq:diverge}, \eqref{eq:spearman} \\
+\end{tabularx}
+\end{summarybox}
+
+% =====================================================================
+\newpage
+\section{Study case: capital shortfalls before and during 2008}\label{sec:case}
+
+\subsection{The question}
+A supervisor evaluates whether a market-based indicator would have added information before a crisis. The question is: did SRISK, measured at the end of June 2007 and of June 2008, identify the banks that lacked most capital at the end of 2008?
+
+\subsection{Data}
+The banks are fictitious. Prices of individual shares need a licensed source, so sheet \sheet{Case} of \texttt{week08\_data.xlsx} contains simulated returns, market values and book liabilities of eight banks, A to H, for \CaseDays{} days from 2005 to 2010. Only the market return is real \citep{frenchdata}. The simulated return of a bank is its beta times the real market return plus a specific shock. The betas rise by up to 45\% when the market is volatile. The case shows how the measures work in a system with known properties. It is not evidence about actual banks. The notebook also runs with real prices if they are inserted in the sheet.
+
+\subsection{Method}
+\textbf{Step 1: dynamics.} We estimate \eqref{eq:gjr} for each bank and for the market, and \eqref{eq:dcc} for each pair of a bank and the market. For each of the two dates, only data up to that date are used.
+
+\textbf{Step 2: measures.} We compute $\Delta CoVaR$ and MES at $q=5\%$ from \eqref{eq:common} with current volatilities and correlations, and SRISK with $\bar k=8\%$ and $d=40\%$.
+
+\textbf{Step 3: benchmark.} The realised shortfall is \eqref{eq:cs} at the end of 2008. We compare the rankings with \eqref{eq:spearman}. Three simple indicators serve as a comparison: the shortfall at current prices, leverage and liabilities.
+
+\textbf{Step 4: sensitivity.} We vary $\bar k$ and $d$.
+
+\subsection{Results}
+\Cref{tab:caseranks} shows the measures. At the end of June 2007, bank A has the highest SRISK (USD~\CaseASriskSeven{} billion), followed by bank D (\CaseDSriskSeven{} billion). Bank D is much smaller, but its leverage is \CaseDLevSeven. Banks E, F and H have a surplus even in a crisis. The sum of the positive values is \CaseTotalSeven{} billion, whereas the shortfall at current prices is only \CaseTodaySeven{} billion. One year later, the sum is \CaseTotalEight{} billion. The realised shortfall at the end of 2008 is \CaseRealised{} billion.
+
+\begin{table}[H]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Measures of the eight simulated banks, with ranks in parentheses. $\Delta CoVaR$ and MES are in percent per day, SRISK and the shortfall in USD billion.}\label{tab:caseranks}
+\input{tables/case_ranks.tex}
+\end{table}
+
+\Cref{tab:spearman} compares the rankings. SRISK has a rank correlation of \CaseRhoSRISKSeven{} with the realised shortfall 18 months ahead and of \CaseRhoSRISKEight{} six months ahead. The values for MES (\CaseRhoMESSeven{} and \CaseRhoMESEight) and $\Delta CoVaR$ (\CaseRhoDCoVaRSeven{} and \CaseRhoDCoVaREight) are lower. Among the simple indicators, liabilities reach \CaseRhoSizeSeven{} and leverage \CaseRhoLeverageSeven{} in 2007. \Cref{fig:realised} shows the same comparison without ranks.
+
+\begin{table}[H]
+\centering\small
+\caption{Rank correlations of each measure with MES, with SRISK and with the realised shortfall at the end of 2008 (eight simulated banks).}\label{tab:spearman}
+\input{tables/case_spearman.tex}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\linewidth]{figures/case_realised.pdf}
+\caption{SRISK (left) and MES (right) at two dates against the capital shortfall at the end of 2008, for the eight simulated banks.}\label{fig:realised}
+\end{figure}
+
+\Cref{fig:aggregate} shows aggregate SRISK over time. It is well above the shortfall at current prices before 2008 and reaches its maximum of \CasePeak{} billion in \CasePeakDate. \Cref{tab:sens} reports the sensitivity for June 2008.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\linewidth]{figures/case_aggregate.pdf}
+\caption{Sum of positive SRISK and of positive shortfalls at current prices for the eight simulated banks. Parameters are estimated from the whole sample. The dotted lines mark the two evaluation dates.}\label{fig:aggregate}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\small
+\caption{SRISK at the end of June 2008 for different policy parameters: sum of positive values in USD billion, and rank correlation with the ranking for $\bar k=8\%$ and $d=40\%$.}\label{tab:sens}
+\input{tables/case_sensitivity.tex}
+\end{table}
+
+\subsection{Interpretation}
+\textbf{SRISK ranks well because it measures the object that is evaluated.} The benchmark is a capital shortfall in USD, and SRISK is a forecast of the same quantity. MES and $\Delta CoVaR$ contain neither size nor leverage and cannot be expected to rank shortfalls. Their low correlations show that they answer a different question. They do not show that they are poor measures.
+
+\textbf{Each component of SRISK contributes.} Liabilities alone give a rank correlation of \CaseRhoSizeSeven{} in 2007, and leverage alone gives \CaseRhoLeverageSeven. The shortfall at current prices gives only \CaseRhoTodaySeven, because most banks still have a surplus and the largest surplus belongs to banks with a large market value. The scenario of a market decline turns these values into a more useful order. An evaluation of SRISK should always report such simple benchmarks.
+
+\textbf{The level was too low in 2007.} The real market lost \CaseDeclineSeven\% between the end of June 2007 and the end of 2008, close to the assumed 40\%. The realised shortfall is nevertheless higher than the predicted sum. Betas estimated in a calm period were too low for the crisis, and liabilities continued to grow until 2008, which contradicts Assumption~\ref{ass:debt}. Both effects are built into the simulation. Whether they are present in actual data is an empirical question.
+
+\textbf{The policy parameters determine the level more than the order.} In \cref{tab:sens}, the sum varies between \CaseSensLow{} and \CaseSensHigh{} billion, whereas the rank correlation with the base case is at least \CaseSensRank. The level of SRISK is not a precise estimate of the public funds that a crisis would require. The ranking is more robust, but not invariant.
+
+Two limits are essential. The simulated banks follow a model in which beta drives crisis losses, which is also the assumption behind SRISK. The case therefore favours SRISK by construction. Moreover, eight banks and one crisis do not allow statistical inference: under independence, rank correlations up to about 0.7 can occur by chance. A test of predictive power needs real prices, many institutions and several crises.
+
+\subsection{Questions for discussion}
+\begin{enumerate}
+  \item Is a high SRISK before a crisis evidence of prediction or of size? Use the simple indicators in \cref{tab:spearman}.
+  \item Banks A and G merge. How does the sum of positive SRISK change? How does it change if A merges with E?
+  \item A bank reports that its SRISK is low because its share price has risen. Which circumstances would make this argument misleading?
+\end{enumerate}
+
+\bibliography{references}
+\end{document}
